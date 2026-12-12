@@ -17,9 +17,17 @@ test('Next.js + FastAPI + SQLite full flow: landing -> name -> language -> lesso
     if (msg.type() === 'error') errors.push(`${page.url()} :: ${msg.text()}`);
   });
 
-  // 1. Landing Page -> click Get Started -> /onboarding
+  // 1. Landing Page -> test UI language switching (EN -> HI -> ES -> EN) & morphing mascot -> /onboarding
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /actually speak/i })).toBeVisible();
+  const langSelect = page.locator('header select');
+  await langSelect.selectOption('hi');
+  await expect(page.getByRole('button', { name: /शुरू करें/i }).first()).toBeVisible();
+  await langSelect.selectOption('es');
+  await expect(page.getByRole('button', { name: /Empezar ahora/i }).first()).toBeVisible();
+  await langSelect.selectOption('en');
+  await expect(page.getByRole('heading', { name: /actually speak/i })).toBeVisible();
+  await page.getByRole('button', { name: /Play with Kriko mascot/i }).click();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'landing.png') });
   await page.getByRole('link', { name: /^Get Started$/i }).first().click();
 
@@ -128,7 +136,7 @@ test('Next.js + FastAPI + SQLite full flow: landing -> name -> language -> lesso
 
   await expect(page).toHaveURL(/\/learn/);
   await page.reload();
-  await expect(page.getByText(/1 of 12 lessons completed · 15 Total XP/i)).toBeVisible();
+  await expect(page.getByText(/1 \/ 12 lessons completed · 15 Total XP/i)).toBeVisible();
   await expect(page.getByRole('button', { name: /Polite Expressions — Ready to start/i })).toBeVisible();
   await expect(page.getByRole('button', { name: /Legendary Sprint/i })).toBeVisible();
 
@@ -138,12 +146,17 @@ test('Next.js + FastAPI + SQLite full flow: landing -> name -> language -> lesso
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'dark-dashboard.png') });
   await page.getByRole('button', { name: /Switch to light mode/i }).click();
 
-  // 10. Secondary Pages + Coming Soon Placeholders + Streak Simulation + Screenshots
+  // 10. Secondary Pages + Dynamic Leaderboard + Clean UI Copy + Streak Simulation + Screenshots
   await page.goto('/settings');
+  await expect(page.getByText(/SQLite|FastAPI/i)).toHaveCount(0);
   await page.getByRole('button', { name: /Simulate \+1 Day/i }).click();
   await expect(page.getByText(/Streak incremented to 2 days!/i)).toBeVisible();
   await page.goto('/leaderboard');
   await expect(page.getByRole('heading', { name: /Bronze League Standings/i })).toBeVisible();
+  await page.getByRole('button', { name: /Simulate Live Rivals/i }).click();
+  await expect(page.getByText(/League standings updated/i)).toBeVisible();
+  await page.getByRole('button', { name: /All Time/i }).click();
+  await expect(page.getByText(/Arjun Mehta/i).first()).toBeVisible();
   await expect(page.getByText(/Friends & Study Clubs/i)).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'leaderboard.png') });
 

@@ -10,9 +10,11 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { useDashboardSnapshot } from '@/hooks/useLearningData';
+import { useUiTranslations } from '@/lib/i18n';
 
 export default function LearnDashboardPage() {
   const { data: snapshot, isLoading, error } = useDashboardSnapshot(true);
+  const { t } = useUiTranslations();
 
   if (isLoading) {
     return (
@@ -34,7 +36,9 @@ export default function LearnDashboardPage() {
             Could not load your learning path
           </h1>
           <p className="mt-2 text-sm text-slate-600">
-            {error instanceof Error ? error.message : 'Please ensure the FastAPI backend is running.'}
+            {error instanceof Error
+              ? error.message
+              : 'Unable to load your learning path right now. Please try again shortly.'}
           </p>
         </Card>
       </AppShell>
@@ -62,8 +66,8 @@ export default function LearnDashboardPage() {
                   {snapshot.activeCourse.title}
                 </h1>
                 <p className="text-xs font-bold text-slate-500 mt-0.5">
-                  {completedCount} of {snapshot.lessons.length} lessons completed ·{' '}
-                  {snapshot.stats.totalXp} Total XP
+                  {completedCount} / {snapshot.lessons.length} {t.learn.lessonsCompleted} ·{' '}
+                  {snapshot.stats.totalXp} {t.learn.totalXp}
                 </p>
               </div>
             </div>
@@ -73,7 +77,7 @@ export default function LearnDashboardPage() {
                 <Link href={`/lesson/${completedLesson.id}?mode=timed`}>
                   <Button variant="outline" size="sm">
                     <Timer className="h-4 w-4 text-[#CE82FF]" />
-                    Legendary Sprint
+                    {t.learn.legendarySprint}
                   </Button>
                 </Link>
               )}
@@ -81,7 +85,7 @@ export default function LearnDashboardPage() {
                 <Link href={`/lesson/${nextLesson.id}`}>
                   <Button size="sm">
                     <Sparkles className="h-4 w-4" />
-                    Continue Lesson
+                    {t.learn.continueLesson}
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                 </Link>

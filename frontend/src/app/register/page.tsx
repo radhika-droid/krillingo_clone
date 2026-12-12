@@ -62,7 +62,7 @@ export default function RegisterPage() {
             <p className="mt-1 text-sm text-slate-500">
               {isUpgradingGuest
                 ? 'Lock in your earned XP, daily streak, and unlocked lessons with a free profile.'
-                : 'Save your XP, daily streak, and unlocked lessons in SQLite.'}
+                : 'Save your XP, daily streak, and unlocked lessons across every session.'}
             </p>
           </div>
 

@@ -136,3 +136,24 @@ export function useSimulateDayMutation() {
     onSuccess: () => invalidate(),
   });
 }
+
+export function useLeaderboard(sort: 'weekly' | 'all_time' = 'weekly', enabled = true) {
+  return useQuery({
+    queryKey: ['leaderboard', sort] as const,
+    queryFn: () => api.getLeaderboard(sort),
+    enabled,
+    refetchInterval: 15_000,
+  });
+}
+
+export function usePulseLeaderboardMutation(sort: 'weekly' | 'all_time' = 'weekly') {
+  const qc = useQueryClient();
+  const invalidate = useInvalidateLearning();
+  return useMutation({
+    mutationFn: () => api.pulseLeaderboardRivals(sort),
+    onSuccess: (rows) => {
+      qc.setQueryData(['leaderboard', sort], rows);
+      invalidate();
+    },
+  });
+}

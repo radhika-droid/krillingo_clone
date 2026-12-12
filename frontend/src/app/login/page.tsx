@@ -143,7 +143,7 @@ export default function LoginPage() {
               Quick Demo Login (Maya)
             </Button>
             <p className="mt-2 text-center text-xs text-slate-500">
-              Seeded SQLite sample learner with 3-day streak & Spanish Unit 1 progress.
+              Demo learner with a 3-day streak & Spanish Unit 1 progress.
             </p>
           </div>
 

@@ -154,7 +154,7 @@ function LessonResultInner() {
                 Save your +{result.xpEarned} XP!
               </p>
               <p className="text-xs font-medium text-slate-600">
-                Create a free profile to keep your streak and SQLite progress synced.
+                Create a free profile to keep your streak and lesson progress synced.
               </p>
             </div>
             <Link href="/register" className="shrink-0">

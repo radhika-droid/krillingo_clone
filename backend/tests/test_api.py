@@ -149,3 +149,23 @@ def test_shop_practice_quests_settings_and_course_switch(client: TestClient):
     assert sim.status_code == 200
     assert sim.json()["streak"]["currentStreak"] == 4
 
+    # Dynamic multi-user leaderboard (includes registered learners + live rival pulse)
+    reg2 = client.post(
+        "/api/auth/register",
+        json={
+            "displayName": "Priya Nair",
+            "email": "priya_lb@krillingo.app",
+            "password": "password123",
+        },
+    )
+    assert reg2.status_code == 200
+    lb = client.get("/api/leaderboard?sort=all_time", headers=headers)
+    assert lb.status_code == 200
+    lb_names = {entry["displayName"] for entry in lb.json()}
+    assert "Priya Nair" in lb_names
+    assert "Maya R." in lb_names
+
+    pulsed = client.post("/api/leaderboard/pulse", headers=headers)
+    assert pulsed.status_code == 200
+    assert len(pulsed.json()) >= 7
+

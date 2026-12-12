@@ -243,16 +243,27 @@ def build_quests(db: Session, user: UserProfile) -> list[QuestSchema]:
     return result
 
 
-def build_leaderboard(db: Session, current_user_id: str) -> list[LeaderboardEntrySchema]:
+def build_leaderboard(
+    db: Session, current_user_id: str, sort_by: str = "weekly"
+) -> list[LeaderboardEntrySchema]:
+    order_cols = (
+        (UserStats.total_xp.desc(), UserStats.weekly_xp.desc())
+        if sort_by == "all_time"
+        else (UserStats.weekly_xp.desc(), UserStats.total_xp.desc())
+    )
     users = (
         db.query(UserProfile)
         .join(UserStats, UserProfile.id == UserStats.user_id)
         .join(UserStreak, UserProfile.id == UserStreak.user_id)
-        .filter((UserProfile.is_seeded_peer.is_(True)) | (UserProfile.id == current_user_id))
-        .order_by(UserStats.weekly_xp.desc(), UserStats.total_xp.desc())
+        .filter(
+            (UserProfile.is_seeded_peer.is_(True))
+            | (UserProfile.is_guest.is_(False))
+            | (UserProfile.id == current_user_id)
+        )
+        .order_by(*order_cols, UserProfile.created_at.asc())
         .all()
     )
-    return [
+    ranked = [
         LeaderboardEntrySchema(
             userId=u.id,
             displayName=u.display_name,
@@ -261,12 +272,17 @@ def build_leaderboard(db: Session, current_user_id: str) -> list[LeaderboardEntr
             weeklyXp=u.stats.weekly_xp,
             totalXp=u.stats.total_xp,
             currentStreak=u.streak.current_streak,
-            leagueTier=u.stats.league_tier,
+            leagueTier=compute_league_tier(u.stats.weekly_xp),
             rank=idx + 1,
             isCurrentUser=(u.id == current_user_id),
         )
         for idx, u in enumerate(users)
     ]
+    top_slice = ranked[:15]
+    if any(r.isCurrentUser for r in top_slice):
+        return top_slice
+    current_row = next((r for r in ranked if r.isCurrentUser), None)
+    return top_slice + ([current_row] if current_row else [])
 
 
 def get_ordered_course_lessons(db: Session, course_id: str) -> list[Lesson]:

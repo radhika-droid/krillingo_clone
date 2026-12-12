@@ -725,9 +725,42 @@ def claim_quest(
 
 
 @app.get("/api/leaderboard", response_model=list[LeaderboardEntrySchema])
-def get_leaderboard(x_user_id: str | None = Header(default=None), db: Session = Depends(get_db)):
+def get_leaderboard(
+    sort: str = "weekly",
+    x_user_id: str | None = Header(default=None),
+    db: Session = Depends(get_db),
+):
     user = _resolve_user(db, x_user_id)
-    return build_leaderboard(db, user.id)
+    sort_mode = "all_time" if sort == "all_time" else "weekly"
+    return build_leaderboard(db, user.id, sort_by=sort_mode)
+
+
+@app.post("/api/leaderboard/pulse", response_model=list[LeaderboardEntrySchema])
+def pulse_leaderboard_rivals(
+    sort: str = "weekly",
+    x_user_id: str | None = Header(default=None),
+    db: Session = Depends(get_db),
+):
+    """Simulate real-time rival lesson completions among seeded league peers."""
+    import random
+
+    user = _resolve_user(db, x_user_id)
+    peers = (
+        db.query(UserProfile)
+        .join(UserStats, UserProfile.id == UserStats.user_id)
+        .filter(UserProfile.is_seeded_peer.is_(True))
+        .all()
+    )
+    if peers:
+        chosen = random.sample(peers, k=min(2, len(peers)))
+        for peer in chosen:
+            gain = random.choice([10, 15, 20])
+            peer.stats.weekly_xp += gain
+            peer.stats.total_xp += gain
+            peer.stats.league_tier = compute_league_tier(peer.stats.weekly_xp)
+        db.commit()
+    sort_mode = "all_time" if sort == "all_time" else "weekly"
+    return build_leaderboard(db, user.id, sort_by=sort_mode)
 
 
 @app.get("/api/achievements", response_model=list[AchievementSchema])

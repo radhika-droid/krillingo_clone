@@ -35,7 +35,7 @@ export default function CoursesPage() {
           Choose your language adventure
         </h1>
         <p className="mt-2 text-slate-600">
-          Switch languages anytime — your XP, streaks, and progress stay safely saved in SQLite.
+          Switch languages anytime — your XP, streaks, and progress always stay synced.
         </p>
       </div>
 

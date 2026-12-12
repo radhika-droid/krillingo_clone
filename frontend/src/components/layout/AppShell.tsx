@@ -22,7 +22,9 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import { useDashboardSnapshot } from '@/hooks/useLearningData';
 import { api } from '@/lib/api';
+import { useUiTranslations } from '@/lib/i18n';
 import { KrillingoLogo } from '../ui/KrillingoLogo';
+import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -30,17 +32,18 @@ interface AppShellProps {
 }
 
 const NAV_ITEMS = [
-  { to: '/learn', label: 'Learn', icon: BookOpen, color: 'text-[#58CC02]' },
-  { to: '/quests', label: 'Quests', icon: Target, color: 'text-[#FF9600]' },
-  { to: '/leaderboard', label: 'Leaderboard', icon: Trophy, color: 'text-[#FFC800]' },
-  { to: '/achievements', label: 'Badges', icon: Award, color: 'text-[#CE82FF]' },
-  { to: '/shop', label: 'Shop', icon: ShoppingBag, color: 'text-[#1CB0F6]' },
-  { to: '/profile', label: 'Profile', icon: UserIcon, color: 'text-rose-500' },
-  { to: '/settings', label: 'Settings', icon: Settings, color: 'text-slate-500' },
+  { to: '/learn', key: 'learn' as const, icon: BookOpen, color: 'text-[#58CC02]' },
+  { to: '/quests', key: 'quests' as const, icon: Target, color: 'text-[#FF9600]' },
+  { to: '/leaderboard', key: 'leaderboard' as const, icon: Trophy, color: 'text-[#FFC800]' },
+  { to: '/achievements', key: 'badges' as const, icon: Award, color: 'text-[#CE82FF]' },
+  { to: '/shop', key: 'shop' as const, icon: ShoppingBag, color: 'text-[#1CB0F6]' },
+  { to: '/profile', key: 'profile' as const, icon: UserIcon, color: 'text-rose-500' },
+  { to: '/settings', key: 'settings' as const, icon: Settings, color: 'text-slate-500' },
 ];
 
 export const AppShell: React.FC<AppShellProps> = ({ children, rightRail }) => {
   const { data: snapshot } = useDashboardSnapshot(true);
+  const { t } = useUiTranslations();
   const qc = useQueryClient();
   const router = useRouter();
   const pathname = usePathname();
@@ -98,18 +101,19 @@ export const AppShell: React.FC<AppShellProps> = ({ children, rightRail }) => {
                 ].join(' ')}
               >
                 <Icon className={`h-5 w-5 ${item.color}`} aria-hidden="true" />
-                <span>{item.label}</span>
+                <span>{t.nav[item.key]}</span>
               </Link>
             );
           })}
         </nav>
 
-        <div className="mt-4 border-t-2 border-[#E5E7EB] pt-4 space-y-2">
+        <div className="mt-4 border-t-2 border-[#E5E7EB] pt-4 space-y-2.5">
+          <LanguageSwitcher variant="compact" />
           <Link
             href="/courses"
             className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100"
           >
-            <span>Switch Course</span>
+            <span>{t.nav.switchCourse}</span>
             <span>{snapshot?.activeCourse.flagEmoji ?? '🌍'}</span>
           </Link>
           {snapshot?.user.isGuest ? (
@@ -117,7 +121,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, rightRail }) => {
               href="/register"
               className="flex w-full items-center justify-center rounded-xl bg-[#58CC02] px-3 py-2 text-xs font-extrabold uppercase text-white hover:brightness-105"
             >
-              Create Profile
+              {t.nav.createProfile}
             </Link>
           ) : (
             <button
@@ -126,7 +130,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, rightRail }) => {
               className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-xs font-bold text-slate-500 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
             >
               <LogOut className="h-4 w-4" />
-              <span>Sign Out</span>
+              <span>{t.nav.signOut}</span>
             </button>
           )}
         </div>
@@ -167,7 +171,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children, rightRail }) => {
       {/* Main Content + Optional Right Rail */}
       <div className="lg:pl-64">
         <div className="mx-auto flex max-w-6xl justify-center gap-8 px-4 pt-6 pb-24 sm:px-6 lg:pb-12">
-          <main className="w-full max-w-[680px] min-w-0">{children}</main>
+          <main key={pathname} className="w-full max-w-[680px] min-w-0 animate-krill-page-in">
+            {children}
+          </main>
           {rightRail && (
             <aside className="hidden xl:block w-[336px] shrink-0 space-y-5">{rightRail}</aside>
           )}
@@ -192,7 +198,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, rightRail }) => {
               ].join(' ')}
             >
               <Icon className={`h-5 w-5 ${item.color}`} aria-hidden="true" />
-              <span>{item.label}</span>
+              <span>{t.nav[item.key]}</span>
             </Link>
           );
         })}
@@ -204,7 +210,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, rightRail }) => {
           ].join(' ')}
         >
           <UserIcon className="h-5 w-5 text-rose-500" aria-hidden="true" />
-          <span>Profile</span>
+          <span>{t.nav.profile}</span>
         </Link>
       </nav>
     </div>

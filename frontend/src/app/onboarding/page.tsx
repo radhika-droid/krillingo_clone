@@ -16,9 +16,11 @@ import {
 } from 'lucide-react';
 import { KrikoMascot } from '@/components/mascot/KrikoMascot';
 import { Button } from '@/components/ui/Button';
+import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { QUERY_KEYS, useCourses } from '@/hooks/useLearningData';
 import { api } from '@/lib/api';
+import { useUiTranslations } from '@/lib/i18n';
 
 const LEARNER_COUNTS: Record<string, string> = {
   'es-en': '41.8M learners',
@@ -50,6 +52,7 @@ const DAILY_GOALS = [
 
 function OnboardingInner() {
   const router = useRouter();
+  const { t } = useUiTranslations();
   const searchParams = useSearchParams();
   const preselectedCourse = searchParams.get('course');
   const qc = useQueryClient();
@@ -123,9 +126,10 @@ function OnboardingInner() {
         )}
         <ProgressBar value={step} max={4} label="Onboarding progress" />
         <span className="text-xs font-extrabold text-slate-400 shrink-0">{step} / 4</span>
+        <LanguageSwitcher variant="compact" className="hidden sm:flex shrink-0" />
       </header>
 
-      <main className="mx-auto flex-1 w-full max-w-2xl px-4 pb-32 pt-2">
+      <main key={step} className="mx-auto flex-1 w-full max-w-2xl px-4 pb-32 pt-2 animate-krill-page-in">
         <div className="flex items-center gap-4 mb-8">
           <KrikoMascot mood={step === 4 ? 'cheering' : 'happy'} size={76} className="shrink-0" />
           <div className="rounded-2xl border-2 border-[#E5E7EB] bg-slate-50 px-4 py-3 font-display text-lg font-extrabold text-slate-900">
@@ -286,7 +290,7 @@ function OnboardingInner() {
           {step < 4 ? (
             <div className="ml-auto">
               <Button size="lg" onClick={() => setStep((s) => (s === 1 ? 2 : s === 2 ? 3 : 4))}>
-                Continue
+                {t.onboarding.continue}
               </Button>
             </div>
           ) : (

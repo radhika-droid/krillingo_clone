@@ -16,8 +16,10 @@ import {
   useUpdateSettingsMutation,
 } from '@/hooks/useLearningData';
 import { api } from '@/lib/api';
+import { useUiTranslations } from '@/lib/i18n';
 import { settingsSchema, type SettingsFormValues } from '@/lib/validationSchemas';
 import { useToastStore } from '@/stores/toastStore';
+import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
 
 const TIMEZONES = [
   'UTC',
@@ -35,6 +37,7 @@ export default function SettingsPage() {
   const updateMutation = useUpdateSettingsMutation();
   const simulateDayMutation = useSimulateDayMutation();
   const pushToast = useToastStore((s) => s.pushToast);
+  const { t } = useUiTranslations();
   const qc = useQueryClient();
   const router = useRouter();
   const [savedBanner, setSavedBanner] = useState(false);
@@ -65,7 +68,7 @@ export default function SettingsPage() {
     setSavedBanner(false);
     await updateMutation.mutateAsync(values);
     setSavedBanner(true);
-    pushToast('Settings saved to SQLite!', 'green');
+    pushToast(t.settings.savedSuccess, 'green');
   };
 
   const handleSignOut = () => {
@@ -89,16 +92,26 @@ export default function SettingsPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <Badge tone="slate" className="mb-2">
               <SettingsIcon className="h-3.5 w-3.5" />
-              Preferences
+              {t.settings.preferences}
             </Badge>
-            <h1 className="font-display text-3xl font-black text-slate-900">Settings</h1>
+            <h1 className="font-display text-3xl font-black text-slate-900">{t.settings.title}</h1>
           </div>
-          <Badge tone="green">SQLite + FastAPI Connected</Badge>
+          <LanguageSwitcher />
         </div>
+
+        <Card className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 className="font-display text-base font-extrabold text-slate-900">
+              {t.settings.uiLanguage}
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">{t.settings.uiLanguageDesc}</p>
+          </div>
+          <LanguageSwitcher variant="compact" className="w-full sm:w-44" />
+        </Card>
 
         {savedBanner && (
           <div
@@ -106,7 +119,7 @@ export default function SettingsPage() {
             className="flex items-center gap-2 rounded-2xl border-2 border-[#B8EC8E] bg-[#E8F9D9] px-4 py-3 text-sm font-bold text-[#2E7D00]"
           >
             <CheckCircle2 className="h-5 w-5" />
-            Settings saved successfully!
+            {t.settings.savedSuccess}
           </div>
         )}
 
@@ -213,29 +226,26 @@ export default function SettingsPage() {
 
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <Button type="submit" loading={isSubmitting || updateMutation.isPending}>
-                Save Changes
+                {t.settings.saveChanges}
               </Button>
               <Button type="button" variant="outline" onClick={handleSignOut}>
                 <LogOut className="h-4 w-4" />
-                Sign Out
+                {t.nav.signOut}
               </Button>
             </div>
           </form>
         </Card>
 
-        {/* Evaluator / Testing Utility: Daily Streak Day Simulation */}
+        {/* Daily Streak Day Simulation */}
         <Card className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-amber-200 bg-amber-50/40">
           <div>
             <div className="flex items-center gap-2">
               <Flame className="h-5 w-5 text-[#FF9600] fill-current" />
               <h2 className="font-display text-base font-extrabold text-slate-900">
-                Streak Day Simulation ({snapshot?.streak.currentStreak ?? 0} days)
+                {t.settings.streakSimTitle} ({snapshot?.streak.currentStreak ?? 0} days)
               </h2>
             </div>
-            <p className="mt-1 text-xs text-slate-600">
-              Simulate next-day activity in SQLite to test daily streak increment and badge
-              triggers immediately.
-            </p>
+            <p className="mt-1 text-xs text-slate-600">{t.settings.streakSimDesc}</p>
           </div>
           <Button
             variant="outline"
@@ -247,7 +257,7 @@ export default function SettingsPage() {
             }}
             className="shrink-0"
           >
-            Simulate +1 Day
+            {t.settings.simulatePlusDay}
           </Button>
         </Card>
       </div>

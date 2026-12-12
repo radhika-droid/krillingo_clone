@@ -1,6 +1,9 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import { Flame, Gem, Heart, Target, Trophy, Zap } from 'lucide-react';
+import { useUiTranslations } from '@/lib/i18n';
 import type { DashboardSnapshot } from '@/types/domain';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
@@ -11,6 +14,7 @@ interface RightStatsRailProps {
 }
 
 export const RightStatsRail: React.FC<RightStatsRailProps> = ({ snapshot }) => {
+  const { t } = useUiTranslations();
   const { stats, streak, activeCourse, user, quests, leaderboard } = snapshot;
   const dailyQuests = quests.filter((q) => q.cadence === 'daily').slice(0, 3);
   const topPeers = leaderboard.slice(0, 4);
@@ -59,7 +63,7 @@ export const RightStatsRail: React.FC<RightStatsRailProps> = ({ snapshot }) => {
       {/* Daily XP Goal Card */}
       <Card>
         <div className="flex items-center justify-between mb-2">
-          <h2 className="font-display text-base font-extrabold text-slate-900">Daily Goal</h2>
+          <h2 className="font-display text-base font-extrabold text-slate-900">{t.learn.dailyGoal}</h2>
           <span className="text-xs font-extrabold text-[#58CC02]">
             {stats.todayXp} / {user.dailyGoalXp} XP
           </span>
@@ -72,8 +76,8 @@ export const RightStatsRail: React.FC<RightStatsRailProps> = ({ snapshot }) => {
         />
         <p className="mt-2.5 text-xs font-medium text-slate-500">
           {stats.todayXp >= user.dailyGoalXp
-            ? 'Goal smashed! Keep climbing for extra leaderboard XP.'
-            : `${Math.max(0, user.dailyGoalXp - stats.todayXp)} XP left to hit today’s goal.`}
+            ? t.learn.goalSmashed
+            : `${Math.max(0, user.dailyGoalXp - stats.todayXp)} ${t.learn.xpLeft}`}
         </p>
       </Card>
 
@@ -82,10 +86,10 @@ export const RightStatsRail: React.FC<RightStatsRailProps> = ({ snapshot }) => {
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <Target className="h-4 w-4 text-[#FF9600]" />
-            <h2 className="font-display text-base font-extrabold text-slate-900">Daily Quests</h2>
+            <h2 className="font-display text-base font-extrabold text-slate-900">{t.learn.dailyQuests}</h2>
           </div>
           <Link href="/quests" className="text-xs font-extrabold uppercase text-[#1CB0F6] hover:underline">
-            View all
+            {t.learn.viewAll}
           </Link>
         </div>
 
@@ -123,7 +127,7 @@ export const RightStatsRail: React.FC<RightStatsRailProps> = ({ snapshot }) => {
             href="/leaderboard"
             className="text-xs font-extrabold uppercase text-[#1CB0F6] hover:underline"
           >
-            Standings
+            {t.learn.standings}
           </Link>
         </div>
 
@@ -154,7 +158,7 @@ export const RightStatsRail: React.FC<RightStatsRailProps> = ({ snapshot }) => {
           <div className="mt-4 pt-3 border-t-2 border-[#E5E7EB]">
             <Link href="/shop">
               <Button variant="outline" size="sm" fullWidth>
-                Refill Hearts ({stats.hearts}/{stats.maxHearts})
+                {t.learn.refillHearts} ({stats.hearts}/{stats.maxHearts})
               </Button>
             </Link>
           </div>
@@ -165,20 +169,18 @@ export const RightStatsRail: React.FC<RightStatsRailProps> = ({ snapshot }) => {
       {user.isGuest && (
         <Card className="border-[#1CB0F6]/50 bg-[#E6F7FF]/35 space-y-3">
           <h2 className="font-display text-base font-extrabold text-slate-900">
-            Create a profile to save your progress!
+            {t.learn.saveBannerTitle}
           </h2>
-          <p className="text-xs font-medium text-slate-600">
-            Keep your XP, daily streak, and achievements backed up anytime.
-          </p>
+          <p className="text-xs font-medium text-slate-600">{t.learn.saveBannerDesc}</p>
           <div className="space-y-2">
             <Link href="/register" className="block">
               <Button size="sm" fullWidth>
-                Create a Profile
+                {t.nav.createProfile}
               </Button>
             </Link>
             <Link href="/login" className="block">
               <Button variant="outline" size="sm" fullWidth>
-                Sign In
+                {t.nav.logIn}
               </Button>
             </Link>
           </div>

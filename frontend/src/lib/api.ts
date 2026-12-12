@@ -222,4 +222,15 @@ export const api = {
       method: 'POST',
     });
   },
+
+  async getLeaderboard(sort: 'weekly' | 'all_time' = 'weekly'): Promise<import('@/types/domain').LeaderboardEntry[]> {
+    if (!getStoredUserId()) {
+      await api.ensureGuestSession();
+    }
+    return apiRequest(`/api/leaderboard?sort=${sort}`);
+  },
+
+  async pulseLeaderboardRivals(sort: 'weekly' | 'all_time' = 'weekly'): Promise<import('@/types/domain').LeaderboardEntry[]> {
+    return apiRequest(`/api/leaderboard/pulse?sort=${sort}`, { method: 'POST' });
+  },
 };
