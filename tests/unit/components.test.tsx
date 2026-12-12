@@ -20,9 +20,9 @@ describe('Krillingo UI components', () => {
   it('renders LandingPage CTAs and available courses', () => {
     renderWithProviders(<LandingPage />);
     expect(screen.getByText(/actually speak/i)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Get Started Free/i })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: /^Get Started$/i })[0]).toHaveAttribute(
       'href',
-      '/register'
+      '/onboarding'
     );
     expect(screen.getByText('Spanish')).toBeInTheDocument();
   });

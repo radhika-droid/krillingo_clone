@@ -25,6 +25,13 @@ export interface DataRepository {
   readonly isDemoMode: boolean;
 
   getCurrentUser(): Promise<User | null>;
+  ensureGuestSession(preferredCourseId?: string): Promise<User>;
+  startGuestOnboarding(input: {
+    displayName: string;
+    courseId: string;
+    learningReason: string;
+    dailyGoalXp: number;
+  }): Promise<User>;
   signUp(input: { displayName: string; email: string; password: string }): Promise<User>;
   signIn(input: { email: string; password: string }): Promise<User>;
   signInDemoQuick(): Promise<User>;

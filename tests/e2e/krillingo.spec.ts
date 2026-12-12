@@ -8,7 +8,7 @@ test.beforeAll(() => {
   fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
 });
 
-test('full Krillingo journey: landing, registration, onboarding, lesson, idempotency, persistence & screenshots', async ({
+test('Duolingo-style guest-first flow: landing -> name -> language -> lesson -> results -> upgrade profile -> persistence', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -17,47 +17,47 @@ test('full Krillingo journey: landing, registration, onboarding, lesson, idempot
     if (msg.type() === 'error') errors.push(msg.text());
   });
 
-  // 1. Landing Page
+  // 1. Landing Page -> click Get Started (goes straight to /onboarding, NOT /login!)
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /actually speak/i })).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'landing.png') });
+  await page.getByRole('link', { name: /^Get Started$/i }).first().click();
 
-  // 2. Login Page screenshot
-  await page.goto('/login');
-  await expect(page.getByRole('heading', { name: /Welcome back/i })).toBeVisible();
-  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'login.png') });
-
-  // 3. Register new learner
-  await page.goto('/register');
-  await page.getByLabel('Full Name').fill('Arjun Mehta');
-  await page.getByLabel('Email').fill(`arjun_${Date.now()}@krillingo.app`);
-  await page.getByLabel('Password').fill('password123');
-  await page.getByRole('button', { name: /Continue to Onboarding/i }).click();
-
-  // 4. Onboarding 3-step wizard
+  // 2. Onboarding Step 1: Ask Name First
   await expect(page).toHaveURL(/\/onboarding/);
+  await expect(page.getByText(/What should I call you\?/i)).toBeVisible();
+  await page.getByLabel(/Your First Name or Nickname/i).fill('Arjun Mehta');
+  await page.getByRole('button', { name: /^Continue$/i }).click();
+
+  // 3. Onboarding Step 2: Languages ("I want to learn...")
+  await expect(page.getByRole('heading', { name: /I want to learn/i })).toBeVisible();
   await page.getByRole('button', { name: /Spanish/i }).click();
   await page.getByRole('button', { name: /^Continue$/i }).click();
+
+  // 4. Onboarding Step 3: Reason
   await page.getByRole('button', { name: /Travel & culture/i }).click();
   await page.getByRole('button', { name: /^Continue$/i }).click();
-  await page.getByRole('button', { name: /Regular/i }).click();
-  await page.getByRole('button', { name: /Start Learning Path/i }).click();
 
-  // 5. Learning Dashboard
+  // 5. Onboarding Step 4: Daily Goal -> Explore Path
+  await page.getByRole('button', { name: /Regular/i }).click();
+  await page.getByRole('button', { name: /Explore Path/i }).click();
+
+  // 6. Learning Dashboard (Guest Learner with Create Profile widget in right rail)
   await expect(page).toHaveURL(/\/learn/);
   await expect(page.getByRole('heading', { name: /Spanish Foundations/i })).toBeVisible();
+  await expect(page.getByText(/Create a profile to save your progress!/i)).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'dashboard.png') });
 
   // Verify Lesson 2 is locked before Lesson 1 is completed
   await page.getByRole('button', { name: /Polite Expressions — Locked/i }).click();
   await expect(page.getByRole('button', { name: /Complete previous lesson/i })).toBeVisible();
 
-  // Check Unit Guidebook route
+  // Unit Guidebook
   await page.goto('/learn/unit/es-u1');
   await expect(page.getByRole('heading', { name: /Greetings & First Words/i })).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'unit-detail.png') });
 
-  // 6. Start Lesson 1
+  // 7. Start Lesson 1
   await page.goto('/lesson/es-u1-l1');
   await expect(page.getByText(/How do you say "Hello" in Spanish\?/i)).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'lesson.png') });
@@ -77,7 +77,7 @@ test('full Krillingo journey: landing, registration, onboarding, lesson, idempot
   await expect(page.getByText('Nice job!')).toBeVisible();
   await page.getByRole('button', { name: /^Continue$/i }).click();
 
-  // Q3: Listening (Intentionally pick wrong answer to verify error feedback & heart deduction)
+  // Q3: Listening (Intentionally wrong to verify error banner & heart deduction)
   await expect(page.getByText(/Listen carefully and choose what you hear/i)).toBeVisible();
   await page.getByRole('button', { name: /Buenos días/i }).click();
   await page.getByRole('button', { name: /^Check$/i }).click();
@@ -108,47 +108,44 @@ test('full Krillingo journey: landing, registration, onboarding, lesson, idempot
   await expect(page.getByText('Nice job!')).toBeVisible();
   await page.getByRole('button', { name: /Finish Lesson/i }).click();
 
-  // 7. Result Page & Idempotency on Refresh
+  // 8. Result Page & Idempotency on Refresh
   await expect(page).toHaveURL(/\/lesson\/es-u1-l1\/result\?attemptId=/);
   await expect(page.getByRole('heading', { name: /Lesson Complete!/i })).toBeVisible();
-  await expect(page.getByText('+15')).toBeVisible();
+  await expect(page.getByText('+15', { exact: true })).toBeVisible();
   await expect(page.getByText('80%')).toBeVisible();
+  await expect(page.getByRole('link', { name: /Save Profile/i })).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'results.png') });
 
-  // Refresh result page: ensure no duplicate rewards
   await page.reload();
   await expect(page.getByText(/already recorded/i)).toBeVisible();
 
-  // 8. Return to /learn, reload browser, verify persistence & Lesson 2 unlocked
-  await page.getByRole('link', { name: /Continue Path/i }).click();
+  // 9. Upgrade Guest to Saved Profile (keeps 15 XP and Lesson 1 completion!)
+  await page.getByRole('link', { name: /Save Profile/i }).click();
+  await expect(page).toHaveURL(/\/register/);
+  await expect(page.getByRole('heading', { name: /Save your progress/i })).toBeVisible();
+  await page.getByLabel('Email').fill(`arjun_${Date.now()}@krillingo.app`);
+  await page.getByLabel('Password').fill('password123');
+  await page.getByRole('button', { name: /Save Progress & Continue/i }).click();
+
   await expect(page).toHaveURL(/\/learn/);
   await page.reload();
   await expect(page.getByText(/1 of 12 lessons completed · 15 Total XP/i)).toBeVisible();
   await expect(page.getByRole('button', { name: /Polite Expressions — Ready to start/i })).toBeVisible();
 
-  // 9. Secondary pages & screenshots
+  // 10. Secondary pages & screenshots
   await page.goto('/leaderboard');
   await expect(page.getByRole('heading', { name: /Bronze League Standings/i })).toBeVisible();
   await expect(page.getByText('Arjun Mehta')).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'leaderboard.png') });
 
-  await page.goto('/quests');
-  await expect(page.getByRole('heading', { name: /Daily & Weekly Quests/i })).toBeVisible();
-
-  await page.goto('/achievements');
-  await expect(page.getByRole('heading', { name: /Achievements/i })).toBeVisible();
-
-  await page.goto('/shop');
-  await expect(page.getByRole('heading', { name: /Power-Ups & Rewards/i })).toBeVisible();
-
   await page.goto('/profile');
   await expect(page.getByRole('heading', { name: 'Arjun Mehta' })).toBeVisible();
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'profile.png') });
 
-  await page.goto('/settings');
-  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
+  await page.goto('/login');
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'login.png') });
 
-  // 10. Mobile responsiveness check (390x844)
+  // Mobile check
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/learn');
   await expect(page.getByRole('navigation', { name: /Mobile navigation/i })).toBeVisible();

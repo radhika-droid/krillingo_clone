@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link, useNavigate } from 'react-router-dom';
@@ -7,29 +7,40 @@ import { PublicHeader } from '../components/layout/PublicHeader';
 import { KrikoMascot } from '../components/mascot/KrikoMascot';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
-import { QUERY_KEYS } from '../hooks/useLearningData';
+import { QUERY_KEYS, useCurrentUser } from '../hooks/useLearningData';
 import { repository } from '../services';
 import { registerSchema, type RegisterFormValues } from '../utils/validationSchemas';
 
 export const RegisterPage: React.FC = () => {
   const navigate = useNavigate();
   const qc = useQueryClient();
+  const { data: currentUser } = useCurrentUser();
   const [serverError, setServerError] = useState('');
+
+  const isUpgradingGuest = Boolean(currentUser?.isGuest);
 
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
   });
 
+  useEffect(() => {
+    if (isUpgradingGuest && currentUser?.displayName && currentUser.displayName !== 'Explorer') {
+      setValue('displayName', currentUser.displayName);
+    }
+  }, [isUpgradingGuest, currentUser?.displayName, setValue]);
+
   const onSubmit = async (values: RegisterFormValues) => {
     setServerError('');
     try {
-      await repository.signUp(values);
+      const saved = await repository.signUp(values);
       await qc.invalidateQueries({ queryKey: QUERY_KEYS.currentUser });
-      navigate('/onboarding', { replace: true });
+      await qc.invalidateQueries({ queryKey: QUERY_KEYS.dashboard });
+      navigate(saved.onboardingCompleted ? '/learn' : '/onboarding', { replace: true });
     } catch (err) {
       setServerError(err instanceof Error ? err.message : 'Unable to create account.');
     }
@@ -43,10 +54,12 @@ export const RegisterPage: React.FC = () => {
           <div className="flex flex-col items-center text-center mb-6">
             <KrikoMascot mood="cheering" size={76} />
             <h1 className="mt-3 font-display text-2xl font-black text-slate-900">
-              Create your profile
+              {isUpgradingGuest ? 'Save your progress' : 'Create your profile'}
             </h1>
             <p className="mt-1 text-sm text-slate-500">
-              Save your XP, daily streak, and unlocked lessons across devices.
+              {isUpgradingGuest
+                ? 'Lock in your earned XP, daily streak, and unlocked lessons with a free profile.'
+                : 'Save your XP, daily streak, and unlocked lessons across devices.'}
             </p>
           </div>
 
@@ -112,7 +125,7 @@ export const RegisterPage: React.FC = () => {
             </div>
 
             <Button type="submit" fullWidth size="lg" loading={isSubmitting}>
-              Continue to Onboarding
+              {isUpgradingGuest ? 'Save Progress & Continue' : 'Create Profile'}
             </Button>
           </form>
 

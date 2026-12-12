@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import { KrikoMascot } from './components/mascot/KrikoMascot';
 import { Button } from './components/ui/Button';
-import { useCurrentUser } from './hooks/useLearningData';
+import { QUERY_KEYS, useCurrentUser } from './hooks/useLearningData';
+import { isDemoMode, repository } from './services';
 import { AchievementsPage } from './pages/AchievementsPage';
 import { CoursesPage } from './pages/CoursesPage';
 import { LandingPage } from './pages/LandingPage';
@@ -56,9 +58,21 @@ const ProtectedRoute: React.FC<{
   allowIncompleteOnboarding?: boolean;
 }> = ({ children, allowIncompleteOnboarding = false }) => {
   const { data: user, isLoading } = useCurrentUser();
+  const qc = useQueryClient();
   const location = useLocation();
+  const [provisioningGuest, setProvisioningGuest] = useState(false);
 
-  if (isLoading) {
+  useEffect(() => {
+    if (!isLoading && !user && isDemoMode && !provisioningGuest) {
+      setProvisioningGuest(true);
+      repository
+        .ensureGuestSession()
+        .then(() => qc.invalidateQueries({ queryKey: QUERY_KEYS.currentUser }))
+        .finally(() => setProvisioningGuest(false));
+    }
+  }, [isLoading, user, provisioningGuest, qc]);
+
+  if (isLoading || (!user && isDemoMode)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white">
         <KrikoMascot mood="happy" size={80} className="animate-krill-float" />
@@ -88,15 +102,8 @@ export function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/courses" element={<CoursesPage />} />
 
-          {/* Onboarding */}
-          <Route
-            path="/onboarding"
-            element={
-              <ProtectedRoute allowIncompleteOnboarding>
-                <OnboardingPage />
-              </ProtectedRoute>
-            }
-          />
+          {/* Onboarding (accessible directly without login, Duolingo-style) */}
+          <Route path="/onboarding" element={<OnboardingPage />} />
 
           {/* Main Application Routes */}
           <Route

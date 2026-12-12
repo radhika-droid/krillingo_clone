@@ -22,6 +22,7 @@ export interface User {
   dailyGoalXp: number;
   soundEffectsEnabled: boolean;
   ttsEnabled: boolean;
+  isGuest?: boolean;
   createdAt: string;
 }
 

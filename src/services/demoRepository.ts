@@ -79,6 +79,9 @@ function createInitialAccount(params: {
   starterXp?: number;
   starterStreak?: number;
   starterCompletedLessonIds?: string[];
+  isGuest?: boolean;
+  learningReason?: string;
+  dailyGoalXp?: number;
 }): StoredAccount {
   const tz = detectedTimezone();
   const now = new Date().toISOString();
@@ -91,14 +94,17 @@ function createInitialAccount(params: {
     displayName: params.displayName,
     username: `${slugBase}_${params.id.slice(-4)}`,
     avatarColor: '#58CC02',
-    bio: 'Exploring languages one joyful lesson at a time.',
+    bio: params.isGuest
+      ? 'Guest explorer learning one joyful lesson at a time.'
+      : 'Exploring languages one joyful lesson at a time.',
     timezone: tz,
     activeCourseId: params.activeCourseId ?? 'es-en',
     onboardingCompleted: params.onboardingCompleted ?? false,
-    learningReason: 'Travel & culture',
-    dailyGoalXp: 30,
+    learningReason: params.learningReason ?? 'Travel & culture',
+    dailyGoalXp: params.dailyGoalXp ?? 30,
     soundEffectsEnabled: true,
     ttsEnabled: true,
+    isGuest: params.isGuest ?? false,
     createdAt: now,
   };
 
@@ -273,12 +279,107 @@ export class DemoRepository implements DataRepository {
     return store.accounts[store.currentUserId]?.user ?? null;
   }
 
+  async ensureGuestSession(preferredCourseId = 'es-en'): Promise<User> {
+    const store = readStore();
+    if (store.currentUserId && store.accounts[store.currentUserId]) {
+      return store.accounts[store.currentUserId].user;
+    }
+
+    const guestId = `guest-${crypto.randomUUID().slice(0, 8)}`;
+    const account = createInitialAccount({
+      id: guestId,
+      displayName: 'Explorer',
+      email: `${guestId}@guest.krillingo.app`,
+      password: crypto.randomUUID(),
+      onboardingCompleted: true,
+      activeCourseId: preferredCourseId,
+      starterXp: 0,
+      starterStreak: 0,
+      isGuest: true,
+    });
+    store.accounts[guestId] = account;
+    store.currentUserId = guestId;
+    writeStore(store);
+    return account.user;
+  }
+
+  async startGuestOnboarding(input: {
+    displayName: string;
+    courseId: string;
+    learningReason: string;
+    dailyGoalXp: number;
+  }): Promise<User> {
+    const store = readStore();
+    const trimmedName = input.displayName.trim() || 'Explorer';
+    const existing = store.currentUserId ? store.accounts[store.currentUserId] : null;
+
+    if (existing) {
+      const now = new Date().toISOString();
+      existing.user = {
+        ...existing.user,
+        displayName: trimmedName,
+        activeCourseId: input.courseId,
+        learningReason: input.learningReason,
+        dailyGoalXp: input.dailyGoalXp,
+        onboardingCompleted: true,
+      };
+      if (!existing.enrollments.some((e) => e.courseId === input.courseId)) {
+        existing.enrollments.push({
+          courseId: input.courseId,
+          enrolledAt: now,
+          lastAccessedAt: now,
+        });
+      }
+      writeStore(store);
+      return existing.user;
+    }
+
+    const guestId = `guest-${crypto.randomUUID().slice(0, 8)}`;
+    const account = createInitialAccount({
+      id: guestId,
+      displayName: trimmedName,
+      email: `${guestId}@guest.krillingo.app`,
+      password: crypto.randomUUID(),
+      onboardingCompleted: true,
+      activeCourseId: input.courseId,
+      learningReason: input.learningReason,
+      dailyGoalXp: input.dailyGoalXp,
+      starterXp: 0,
+      starterStreak: 0,
+      isGuest: true,
+    });
+    store.accounts[guestId] = account;
+    store.currentUserId = guestId;
+    writeStore(store);
+    return account.user;
+  }
+
   async signUp(input: { displayName: string; email: string; password: string }): Promise<User> {
     const store = readStore();
     const emailLower = input.email.trim().toLowerCase();
-    const existing = Object.values(store.accounts).find((a) => a.user.email === emailLower);
-    if (existing) {
+    const duplicate = Object.values(store.accounts).find(
+      (a) => a.user.email === emailLower && a.user.id !== store.currentUserId
+    );
+    if (duplicate) {
       throw new Error('An account with this email already exists. Please sign in instead.');
+    }
+
+    // Upgrade active guest session in-place so earned XP, streaks, and progress are preserved!
+    const currentAccount = store.currentUserId ? store.accounts[store.currentUserId] : null;
+    if (currentAccount && currentAccount.user.isGuest) {
+      const cleanSlug =
+        input.displayName.trim().toLowerCase().replace(/[^a-z0-9]/g, '') || 'learner';
+      currentAccount.user = {
+        ...currentAccount.user,
+        displayName: input.displayName.trim(),
+        email: emailLower,
+        username: `${cleanSlug}_${currentAccount.user.id.slice(-4)}`,
+        bio: 'Exploring languages one joyful lesson at a time.',
+        isGuest: false,
+      };
+      currentAccount.passwordHash = simpleHash(input.password);
+      writeStore(store);
+      return currentAccount.user;
     }
 
     const id = `user-${crypto.randomUUID().slice(0, 8)}`;
@@ -291,6 +392,7 @@ export class DemoRepository implements DataRepository {
       activeCourseId: 'es-en',
       starterXp: 0,
       starterStreak: 0,
+      isGuest: false,
     });
     store.accounts[id] = account;
     store.currentUserId = id;

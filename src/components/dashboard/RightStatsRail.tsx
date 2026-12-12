@@ -155,6 +155,30 @@ export const RightStatsRail: React.FC<RightStatsRailProps> = ({ snapshot }) => {
           </div>
         )}
       </Card>
+
+      {/* Guest Save Progress CTA (Duolingo-style) */}
+      {user.isGuest && (
+        <Card className="border-[#1CB0F6]/50 bg-[#E6F7FF]/35 space-y-3">
+          <h2 className="font-display text-base font-extrabold text-slate-900">
+            Create a profile to save your progress!
+          </h2>
+          <p className="text-xs font-medium text-slate-600">
+            Keep your XP, daily streak, and achievements backed up anytime.
+          </p>
+          <div className="space-y-2">
+            <Link to="/register" className="block">
+              <Button size="sm" fullWidth>
+                Create a Profile
+              </Button>
+            </Link>
+            <Link to="/login" className="block">
+              <Button variant="outline" size="sm" fullWidth>
+                Sign In
+              </Button>
+            </Link>
+          </div>
+        </Card>
+      )}
     </div>
   );
 };

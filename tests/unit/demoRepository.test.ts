@@ -70,4 +70,32 @@ describe('DemoRepository persistence and idempotency', () => {
     const switched = await repo.switchActiveCourse('fr-en');
     expect(switched.activeCourseId).toBe('fr-en');
   });
+
+  it('supports guest-first onboarding and upgrades guest to permanent profile preserving XP', async () => {
+    const guest = await repo.startGuestOnboarding({
+      displayName: 'Radhika',
+      courseId: 'es-en',
+      learningReason: 'Travel & culture',
+      dailyGoalXp: 30,
+    });
+    expect(guest.isGuest).toBe(true);
+    expect(guest.displayName).toBe('Radhika');
+
+    await repo.completeLesson({
+      lessonId: 'es-u1-l1',
+      attemptId: crypto.randomUUID(),
+      correctCount: 5,
+      totalCount: 5,
+    });
+
+    const upgraded = await repo.signUp({
+      displayName: 'Radhika',
+      email: 'radhika@krillingo.app',
+      password: 'password123',
+    });
+    expect(upgraded.isGuest).toBe(false);
+    const snap = await repo.getDashboardSnapshot();
+    expect(snap.stats.totalXp).toBe(25);
+    expect(snap.stats.lessonsCompleted).toBe(1);
+  });
 });

@@ -16,7 +16,7 @@ export const CoursesPage: React.FC = () => {
 
   const handleSelectCourse = async (courseId: string) => {
     if (!user) {
-      navigate('/register');
+      navigate(`/onboarding?course=${courseId}`);
       return;
     }
     await switchMutation.mutateAsync(courseId);

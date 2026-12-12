@@ -32,14 +32,14 @@ export const LandingPage: React.FC = () => {
               </p>
 
               <div className="mt-8 flex w-full max-w-lg flex-col gap-3 sm:flex-row">
-                <Link to="/register" className="sm:flex-1">
+                <Link to="/onboarding" className="sm:flex-1">
                   <Button size="lg" fullWidth>
-                    Get Started Free
+                    Get Started
                   </Button>
                 </Link>
                 <Link to="/login" className="sm:flex-1">
                   <Button variant="outline" size="lg" fullWidth>
-                    I Have an Account
+                    I Already Have an Account
                   </Button>
                 </Link>
               </div>
@@ -112,7 +112,7 @@ export const LandingPage: React.FC = () => {
                 {COURSES.map((course) => (
                   <Link
                     key={course.id}
-                    to="/courses"
+                    to={`/onboarding?course=${course.id}`}
                     className="inline-flex items-center gap-2 rounded-2xl border-2 border-[#E5E7EB] bg-white px-4 py-2 text-sm font-bold text-slate-800 shadow-[0_2px_0_#E5E7EB] hover:border-[#1CB0F6] transition-colors"
                   >
                     <span className="text-lg">{course.flagEmoji}</span>

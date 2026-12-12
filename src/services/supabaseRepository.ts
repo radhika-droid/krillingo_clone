@@ -51,6 +51,21 @@ export class SupabaseRepository implements DataRepository {
     return this.mapProfile(data);
   }
 
+  async ensureGuestSession(): Promise<User> {
+    const existing = await this.getCurrentUser();
+    if (existing) return existing;
+    throw new Error('Please sign in or create an account when connected to Supabase.');
+  }
+
+  async startGuestOnboarding(input: {
+    displayName: string;
+    courseId: string;
+    learningReason: string;
+    dailyGoalXp: number;
+  }): Promise<User> {
+    return this.completeOnboarding(input);
+  }
+
   async signUp(input: { displayName: string; email: string; password: string }): Promise<User> {
     const { data, error } = await this.client.auth.signUp({
       email: input.email.trim(),

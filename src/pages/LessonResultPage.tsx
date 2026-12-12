@@ -7,13 +7,14 @@ import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { LESSONS } from '../data/curriculum';
-import { useAttemptResult } from '../hooks/useLearningData';
+import { useAttemptResult, useCurrentUser } from '../hooks/useLearningData';
 
 export const LessonResultPage: React.FC = () => {
   const { lessonId = '' } = useParams();
   const [searchParams] = useSearchParams();
   const attemptId = searchParams.get('attemptId');
   const { data: result, isLoading } = useAttemptResult(attemptId);
+  const { data: user } = useCurrentUser();
 
   const lesson = LESSONS.find((l) => l.id === lessonId);
 
@@ -143,6 +144,24 @@ export const LessonResultPage: React.FC = () => {
           <p className="text-xs font-semibold text-slate-400">
             Session reward already recorded — refreshing will not duplicate XP.
           </p>
+        )}
+
+        {user?.isGuest && (
+          <div className="rounded-2xl border-2 border-[#84D8FF] bg-[#E6F7FF]/50 p-4 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p className="font-display text-sm font-black text-[#0B69A3]">
+                Save your +{result.xpEarned} XP!
+              </p>
+              <p className="text-xs font-medium text-slate-600">
+                Create a free profile to keep your streak and progress synced.
+              </p>
+            </div>
+            <Link to="/register" className="shrink-0">
+              <Button variant="secondary" size="sm">
+                Save Profile
+              </Button>
+            </Link>
+          </div>
         )}
 
         <div className="flex flex-col sm:flex-row gap-3 pt-2">

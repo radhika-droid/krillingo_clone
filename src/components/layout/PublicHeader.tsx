@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Globe } from 'lucide-react';
 import { useCurrentUser } from '../../hooks/useLearningData';
-import { isDemoMode } from '../../services';
 import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
 import { KrillingoLogo } from '../ui/KrillingoLogo';
@@ -14,11 +14,10 @@ export const PublicHeader: React.FC = () => {
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-3">
           <KrillingoLogo to="/" />
-          {isDemoMode && (
-            <Badge tone="blue" className="hidden sm:inline-flex">
-              Demo Mode
-            </Badge>
-          )}
+          <Badge tone="slate" className="hidden md:inline-flex">
+            <Globe className="h-3.5 w-3.5 text-[#1CB0F6]" />
+            Site Language: English
+          </Badge>
         </div>
 
         <nav aria-label="Primary" className="flex items-center gap-2 sm:gap-3">
@@ -28,7 +27,7 @@ export const PublicHeader: React.FC = () => {
           >
             Courses
           </Link>
-          {user ? (
+          {user && !user.isGuest ? (
             <Link to="/learn">
               <Button size="sm">Continue Learning</Button>
             </Link>
@@ -39,7 +38,7 @@ export const PublicHeader: React.FC = () => {
                   Log In
                 </Button>
               </Link>
-              <Link to="/register">
+              <Link to="/onboarding">
                 <Button size="sm">Get Started</Button>
               </Link>
             </>

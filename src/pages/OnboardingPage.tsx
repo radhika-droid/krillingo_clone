@@ -1,13 +1,29 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, Briefcase, Compass, Flame, GraduationCap, HeartHandshake } from 'lucide-react';
+import {
+  ArrowLeft,
+  Briefcase,
+  Check,
+  Compass,
+  Flame,
+  GraduationCap,
+  HeartHandshake,
+  Sparkles,
+} from 'lucide-react';
 import { KrikoMascot } from '../components/mascot/KrikoMascot';
 import { Button } from '../components/ui/Button';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { COURSES } from '../data/curriculum';
 import { QUERY_KEYS } from '../hooks/useLearningData';
 import { repository } from '../services';
+
+const LEARNER_COUNTS: Record<string, string> = {
+  'es-en': '41.8M learners',
+  'fr-en': '22.5M learners',
+  'ja-en': '17.6M learners',
+  'de-en': '15.8M learners',
+};
 
 const REASONS = [
   { id: 'Travel & culture', label: 'Travel & culture', icon: Compass },
@@ -25,24 +41,44 @@ const DAILY_GOALS = [
 
 export const OnboardingPage: React.FC = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const preselectedCourse = searchParams.get('course');
   const qc = useQueryClient();
-  const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [courseId, setCourseId] = useState('es-en');
+
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
+  const [displayName, setDisplayName] = useState('');
+  const [courseId, setCourseId] = useState(
+    COURSES.some((c) => c.id === preselectedCourse) ? preselectedCourse! : 'es-en'
+  );
   const [learningReason, setLearningReason] = useState('Travel & culture');
   const [dailyGoalXp, setDailyGoalXp] = useState(30);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
-  const handleFinish = async () => {
+  const selectedCourse = COURSES.find((c) => c.id === courseId) ?? COURSES[0];
+  const friendlyName = displayName.trim() || 'Explorer';
+
+  const handleFinish = async (launchFirstLesson: boolean) => {
     setSubmitting(true);
     setError('');
     try {
-      await repository.completeOnboarding({ courseId, learningReason, dailyGoalXp });
+      await repository.startGuestOnboarding({
+        displayName: friendlyName,
+        courseId,
+        learningReason,
+        dailyGoalXp,
+      });
       await qc.invalidateQueries({ queryKey: QUERY_KEYS.currentUser });
       await qc.invalidateQueries({ queryKey: QUERY_KEYS.dashboard });
-      navigate('/learn', { replace: true });
+
+      if (launchFirstLesson) {
+        const firstLessonId = `${courseId.split('-')[0]}-u1-l1`;
+        navigate(`/lesson/${firstLessonId}`, { replace: true });
+      } else {
+        navigate('/learn', { replace: true });
+      }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not save onboarding choices.');
+      setError(err instanceof Error ? err.message : 'Could not start your learning path.');
     } finally {
       setSubmitting(false);
     }
@@ -50,10 +86,12 @@ export const OnboardingPage: React.FC = () => {
 
   const mascotPrompt =
     step === 1
-      ? 'Which language would you like to explore first?'
+      ? "Hi there! I'm Kriko. What should I call you?"
       : step === 2
-        ? 'Awesome choice! What brings you to Krillingo?'
-        : 'Pick a daily XP target so we can keep your streak glowing!';
+        ? `Nice to meet you, ${friendlyName}! What would you like to learn?`
+        : step === 3
+          ? `Great choice! Why are you learning ${selectedCourse.languageName}?`
+          : 'Pick a daily goal to build a steady habit!';
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
@@ -63,64 +101,128 @@ export const OnboardingPage: React.FC = () => {
           <button
             type="button"
             aria-label="Previous step"
-            onClick={() => setStep((s) => (s === 3 ? 2 : 1))}
+            onClick={() => setStep((s) => (s === 4 ? 3 : s === 3 ? 2 : 1))}
             className="rounded-xl p-2 text-slate-500 hover:bg-slate-100 cursor-pointer"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
         ) : (
-          <div className="w-9" />
+          <Link
+            to="/"
+            aria-label="Back to home"
+            className="rounded-xl p-2 text-slate-500 hover:bg-slate-100"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </Link>
         )}
-        <ProgressBar value={step} max={3} label="Onboarding progress" />
-        <span className="text-xs font-extrabold text-slate-400 shrink-0">{step} / 3</span>
+        <ProgressBar value={step} max={4} label="Onboarding progress" />
+        <span className="text-xs font-extrabold text-slate-400 shrink-0">{step} / 4</span>
       </header>
 
-      <main className="mx-auto flex-1 w-full max-w-2xl px-4 pb-28 pt-2">
+      <main className="mx-auto flex-1 w-full max-w-2xl px-4 pb-32 pt-2">
         <div className="flex items-center gap-4 mb-8">
-          <KrikoMascot mood="happy" size={74} className="shrink-0" />
+          <KrikoMascot mood={step === 4 ? 'cheering' : 'happy'} size={76} className="shrink-0" />
           <div className="rounded-2xl border-2 border-[#E5E7EB] bg-slate-50 px-4 py-3 font-display text-lg font-extrabold text-slate-900">
             {mascotPrompt}
           </div>
         </div>
 
         {error && (
-          <div role="alert" className="mb-4 rounded-2xl bg-rose-50 border-2 border-rose-200 p-3 text-sm font-bold text-rose-700">
+          <div
+            role="alert"
+            className="mb-4 rounded-2xl bg-rose-50 border-2 border-rose-200 p-3 text-sm font-bold text-rose-700"
+          >
             {error}
           </div>
         )}
 
+        {/* STEP 1: Ask Name First */}
         {step === 1 && (
-          <div className="grid gap-3.5 sm:grid-cols-2">
-            {COURSES.map((course) => {
-              const selected = course.id === courseId;
-              return (
-                <button
-                  key={course.id}
-                  type="button"
-                  onClick={() => setCourseId(course.id)}
-                  className={[
-                    'flex items-center gap-4 rounded-2xl border-2 p-4 text-left transition-all cursor-pointer',
-                    selected
-                      ? 'border-[#1CB0F6] bg-[#E6F7FF] shadow-[0_3px_0_#1CB0F6]'
-                      : 'border-[#E5E7EB] bg-white shadow-[0_3px_0_#E5E7EB] hover:bg-slate-50',
-                  ].join(' ')}
-                >
-                  <span className="text-4xl">{course.flagEmoji}</span>
-                  <div>
-                    <p className="font-display text-lg font-extrabold text-slate-900">
-                      {course.languageName}
-                    </p>
-                    <p className="text-xs font-semibold text-slate-500">
-                      {course.totalUnits} Units · {course.totalLessons} Lessons
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              setStep(2);
+            }}
+            className="space-y-5"
+          >
+            <div>
+              <label
+                htmlFor="learner-name"
+                className="block font-display text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-2"
+              >
+                Your First Name or Nickname
+              </label>
+              <input
+                id="learner-name"
+                type="text"
+                autoFocus
+                maxLength={40}
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+                placeholder="e.g. Maya, Arjun, Explorer..."
+                className="w-full rounded-2xl border-2 border-[#E5E7EB] bg-[#F7F9FB] px-5 py-4 font-display text-xl font-extrabold text-slate-900 placeholder:text-slate-400 focus:border-[#1CB0F6] focus:bg-white focus:outline-none"
+              />
+              <p className="mt-2 text-xs font-medium text-slate-500">
+                No account or password needed yet — dive straight into learning and save your
+                profile whenever you’re ready.
+              </p>
+            </div>
+
+            <div className="pt-2 text-sm font-semibold text-slate-500">
+              Already have a Krillingo account?{' '}
+              <Link to="/login" className="font-extrabold text-[#1CB0F6] hover:underline">
+                Sign in here
+              </Link>
+            </div>
+          </form>
+        )}
+
+        {/* STEP 2: Choose Language ("I want to learn...") */}
+        {step === 2 && (
+          <div className="space-y-3">
+            <h1 className="font-display text-xl font-black text-slate-900 mb-4">
+              I want to learn...
+            </h1>
+            <div className="grid gap-3.5 sm:grid-cols-2">
+              {COURSES.map((course) => {
+                const selected = course.id === courseId;
+                return (
+                  <button
+                    key={course.id}
+                    type="button"
+                    onClick={() => setCourseId(course.id)}
+                    className={[
+                      'flex items-center justify-between gap-3 rounded-2xl border-2 p-4 text-left transition-all cursor-pointer',
+                      selected
+                        ? 'border-[#1CB0F6] bg-[#E6F7FF] shadow-[0_3px_0_#1CB0F6]'
+                        : 'border-[#E5E7EB] bg-white shadow-[0_3px_0_#E5E7EB] hover:bg-slate-50',
+                    ].join(' ')}
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <span className="text-4xl">{course.flagEmoji}</span>
+                      <div>
+                        <p className="font-display text-lg font-extrabold text-slate-900">
+                          {course.languageName}
+                        </p>
+                        <p className="text-xs font-semibold text-slate-500">
+                          {LEARNER_COUNTS[course.id] ?? `${course.totalLessons} lessons`}
+                        </p>
+                      </div>
+                    </div>
+                    {selected && (
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1CB0F6] text-white">
+                        <Check className="h-4 w-4 stroke-[3]" />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         )}
 
-        {step === 2 && (
+        {/* STEP 3: Motivation */}
+        {step === 3 && (
           <div className="space-y-3">
             {REASONS.map((reason) => {
               const Icon = reason.icon;
@@ -149,7 +251,8 @@ export const OnboardingPage: React.FC = () => {
           </div>
         )}
 
-        {step === 3 && (
+        {/* STEP 4: Daily Goal */}
+        {step === 4 && (
           <div className="space-y-3">
             {DAILY_GOALS.map((goal) => {
               const selected = dailyGoalXp === goal.xp;
@@ -181,15 +284,35 @@ export const OnboardingPage: React.FC = () => {
 
       {/* Bottom Bar */}
       <footer className="fixed inset-x-0 bottom-0 border-t-2 border-[#E5E7EB] bg-white py-4">
-        <div className="mx-auto flex max-w-2xl justify-end px-4">
-          {step < 3 ? (
-            <Button size="lg" onClick={() => setStep((s) => (s === 1 ? 2 : 3))}>
-              Continue
-            </Button>
+        <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4">
+          {step < 4 ? (
+            <div className="ml-auto">
+              <Button
+                size="lg"
+                onClick={() => setStep((s) => (s === 1 ? 2 : s === 2 ? 3 : 4))}
+              >
+                Continue
+              </Button>
+            </div>
           ) : (
-            <Button size="lg" loading={submitting} onClick={handleFinish}>
-              Start Learning Path
-            </Button>
+            <>
+              <Button
+                variant="outline"
+                size="lg"
+                disabled={submitting}
+                onClick={() => handleFinish(false)}
+              >
+                Explore Path
+              </Button>
+              <Button
+                size="lg"
+                loading={submitting}
+                onClick={() => handleFinish(true)}
+              >
+                <Sparkles className="h-4 w-4" />
+                Start First Lesson
+              </Button>
+            </>
           )}
         </div>
       </footer>

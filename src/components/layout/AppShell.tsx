@@ -92,14 +92,23 @@ export const AppShell: React.FC<AppShellProps> = ({ children, rightRail }) => {
             <span>Switch Course</span>
             <span>{snapshot?.activeCourse.flagEmoji ?? '🌍'}</span>
           </Link>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-xs font-bold text-slate-500 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
-          >
-            <LogOut className="h-4 w-4" />
-            <span>Sign Out</span>
-          </button>
+          {snapshot?.user.isGuest ? (
+            <Link
+              to="/register"
+              className="flex w-full items-center justify-center rounded-xl bg-[#58CC02] px-3 py-2 text-xs font-extrabold uppercase text-white hover:brightness-105"
+            >
+              Create Profile
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-xs font-bold text-slate-500 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+            >
+              <LogOut className="h-4 w-4" />
+              <span>Sign Out</span>
+            </button>
+          )}
         </div>
       </aside>
 
