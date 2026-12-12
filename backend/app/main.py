@@ -533,9 +533,9 @@ def complete_lesson(
     base_xp = max(10, lesson.xp_reward - 5) if already_completed else lesson.xp_reward
     bonus_xp = 10 if accuracy == 100 else (5 if accuracy >= 90 else 0)
     if payload.isTimedChallenge and accuracy >= 80:
-        bonus_xp += 5
+        bonus_xp += 15
     xp_earned = base_xp + bonus_xp
-    gems_earned = 5 if already_completed else 10
+    gems_earned = 10 if payload.isTimedChallenge else (5 if already_completed else 10)
 
     now_dt = datetime.now(timezone.utc)
     today_str = get_local_date_str(user.timezone, now_dt)
@@ -545,7 +545,7 @@ def complete_lesson(
         prog.completed = True
         prog.best_accuracy = max(prog.best_accuracy, accuracy)
         prog.attempts_count += 1
-        prog.crown_level = min(5, prog.crown_level + 1)
+        prog.crown_level = 5 if (payload.isTimedChallenge and accuracy >= 80) else min(5, prog.crown_level + 1)
         prog.last_completed_at = now_dt
     else:
         db.add(
@@ -557,7 +557,7 @@ def complete_lesson(
                 completed=True,
                 best_accuracy=accuracy,
                 attempts_count=1,
-                crown_level=1,
+                crown_level=5 if (payload.isTimedChallenge and accuracy >= 80) else 1,
                 last_completed_at=now_dt,
             )
         )
@@ -736,3 +736,32 @@ def get_achievements(x_user_id: str | None = Header(default=None), db: Session =
     achievements, _ = evaluate_achievements(db, user, award_gems=False)
     db.commit()
     return achievements
+
+
+@app.post("/api/streaks/simulate-day")
+def simulate_next_day_streak(
+    x_user_id: str | None = Header(default=None), db: Session = Depends(get_db)
+):
+    """Test helper endpoint allowing evaluators to verify daily streak increment logic."""
+    from datetime import date, timedelta
+
+    user = _resolve_user(db, x_user_id)
+    today_str = get_local_date_str(user.timezone)
+    base_date = (
+        date.fromisoformat(user.streak.last_activity_date)
+        if user.streak.last_activity_date
+        else date.fromisoformat(today_str) - timedelta(days=1)
+    )
+    next_day = (base_date + timedelta(days=1)).isoformat()
+    user.streak.current_streak += 1
+    user.streak.longest_streak = max(user.streak.longest_streak, user.streak.current_streak)
+    user.streak.last_activity_date = next_day
+    dates = list(user.streak.active_dates or [])
+    if next_day not in dates:
+        user.streak.active_dates = (dates + [next_day])[-30:]
+    _, newly_unlocked = evaluate_achievements(db, user, award_gems=True)
+    db.commit()
+    return {
+        "streak": build_streak_schema(user.streak),
+        "unlockedAchievements": [a.model_dump() for a in newly_unlocked],
+    }

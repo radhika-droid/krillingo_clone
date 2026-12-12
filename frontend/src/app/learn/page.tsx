@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles, Timer } from 'lucide-react';
 import { LearningPath } from '@/components/dashboard/LearningPath';
 import { RightStatsRail } from '@/components/dashboard/RightStatsRail';
 import { AppShell } from '@/components/layout/AppShell';
@@ -48,12 +48,14 @@ export default function LearnDashboardPage() {
     snapshot.lessons.find((l) => !completedSet.has(l.id)) ?? snapshot.lessons[0] ?? null;
   const completedCount = snapshot.lessons.filter((l) => completedSet.has(l.id)).length;
 
+  const completedLesson = snapshot.lessons.find((l) => completedSet.has(l.id)) ?? null;
+
   return (
     <AppShell rightRail={<RightStatsRail snapshot={snapshot} />}>
       <div className="space-y-8">
         <Card elevated className="rounded-3xl bg-gradient-to-r from-[#F7F9FB] to-white">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5 min-w-0">
               <span className="text-4xl">{snapshot.activeCourse.flagEmoji}</span>
               <div>
                 <h1 className="font-display text-xl sm:text-2xl font-black text-slate-900">
@@ -66,15 +68,25 @@ export default function LearnDashboardPage() {
               </div>
             </div>
 
-            {nextLesson && (
-              <Link href={`/lesson/${nextLesson.id}`} className="shrink-0">
-                <Button size="md">
-                  <Sparkles className="h-4 w-4" />
-                  Continue Lesson
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-            )}
+            <div className="flex flex-wrap items-center gap-2">
+              {completedLesson && (
+                <Link href={`/lesson/${completedLesson.id}?mode=timed`}>
+                  <Button variant="outline" size="sm">
+                    <Timer className="h-4 w-4 text-[#CE82FF]" />
+                    Legendary Sprint
+                  </Button>
+                </Link>
+              )}
+              {nextLesson && (
+                <Link href={`/lesson/${nextLesson.id}`}>
+                  <Button size="sm">
+                    <Sparkles className="h-4 w-4" />
+                    Continue Lesson
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </Link>
+              )}
+            </div>
           </div>
 
           <div className="mt-4">

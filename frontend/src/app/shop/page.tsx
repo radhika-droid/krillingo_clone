@@ -13,12 +13,14 @@ import {
   useRecoverHeartPracticeMutation,
   useRefillHeartsMutation,
 } from '@/hooks/useLearningData';
+import { useToastStore } from '@/stores/toastStore';
 
 export default function ShopPage() {
   const { data: snapshot, isLoading } = useDashboardSnapshot(true);
   const refillMutation = useRefillHeartsMutation();
   const recoverMutation = useRecoverHeartPracticeMutation();
   const freezeMutation = useBuyStreakFreezeMutation();
+  const pushToast = useToastStore((s) => s.pushToast);
   const [notice, setNotice] = useState<{ tone: 'green' | 'red'; text: string } | null>(null);
 
   if (isLoading || !snapshot) {
@@ -34,6 +36,7 @@ export default function ShopPage() {
     try {
       await refillMutation.mutateAsync();
       setNotice({ tone: 'green', text: 'Hearts refilled to 5/5!' });
+      pushToast('Hearts refilled to 5/5!', 'green');
     } catch (err) {
       setNotice({ tone: 'red', text: err instanceof Error ? err.message : 'Purchase failed.' });
     }
@@ -44,6 +47,7 @@ export default function ShopPage() {
     try {
       await recoverMutation.mutateAsync();
       setNotice({ tone: 'green', text: '+1 Heart restored via quick practice!' });
+      pushToast('+1 Heart restored via practice!', 'blue');
     } catch (err) {
       setNotice({ tone: 'red', text: err instanceof Error ? err.message : 'Recovery failed.' });
     }
@@ -54,6 +58,7 @@ export default function ShopPage() {
     try {
       await freezeMutation.mutateAsync();
       setNotice({ tone: 'green', text: 'Streak Freeze equipped! Your streak is protected.' });
+      pushToast('Streak Freeze equipped!', 'blue');
     } catch (err) {
       setNotice({ tone: 'red', text: err instanceof Error ? err.message : 'Purchase failed.' });
     }

@@ -128,3 +128,11 @@ export function useUpdateSettingsMutation() {
     onSuccess: () => invalidate(),
   });
 }
+
+export function useSimulateDayMutation() {
+  const invalidate = useInvalidateLearning();
+  return useMutation({
+    mutationFn: () => api.simulateNextDayStreak(),
+    onSuccess: () => invalidate(),
+  });
+}

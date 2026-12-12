@@ -67,6 +67,7 @@ On startup, `backend/app/seed.py` seeds **4 courses** (Spanish Foundations: 3 un
 - `GET /api/lessons/{lesson_id}` / `POST /api/lessons/{lesson_id}/complete` — Lesson session loading & idempotent reward persistence
 - `POST /api/hearts/deduct` / `POST /api/hearts/practice-recover` — Heart deduction and free practice recovery
 - `POST /api/shop/refill-hearts` / `POST /api/shop/streak-freeze` / `POST /api/quests/{quest_id}/claim` — Gem economy & quest rewards
+- `POST /api/streaks/simulate-day` — Advance active learner's daily streak for deterministic testing
 - `PATCH /api/users/me/settings` — Profile, daily goal, timezone, and audio preferences
 
 ---
@@ -75,10 +76,10 @@ On startup, `backend/app/seed.py` seeds **4 courses** (Spanish Foundations: 3 un
 
 - **Core Implemented Features:**
   - Guest-first onboarding (`Name → Language → Reason → Daily Goal`) + optional Login/Register
-  - Serpentine Learning Path (`/learn`) with progress rings, crown levels, lock/unlock progression, Unit Guidebooks (`/learn/unit/[unitId]`), and dark mode toggle
-  - 6-mode Lesson Player (`/lesson/[lessonId]`): Multiple Choice, Word Bank, Matching Pairs, Fill in the Blank, Typed Translation, and Listening (TTS + slow playback + transcript), plus Timed Legendary replay mode
-  - Hearts system (deduction on mistake, Out-of-Hearts modal, Gem refill, time regeneration + practice recovery)
-  - Timezone-aware daily streaks, Streak Freezes, Daily/Weekly Quests, Achievements, Seeded Leaderboard, Profile, and Settings
+  - Serpentine Learning Path (`/learn`) with progress rings, crown levels, lock/unlock progression, Unit Guidebooks (`/learn/unit/[unitId]`), persistent top-bar XP/Streak/Gems/Hearts, global toast notifications, and full Dark Mode
+  - 6-mode Lesson Player (`/lesson/[lessonId]`): Multiple Choice, Word Bank, Matching Pairs, Fill in the Blank, Typed Translation, and Listening (TTS + slow playback + transcript), plus Timed Legendary Sprint challenge mode (+15 XP & crown level 5 reward)
+  - Hearts system (deduction on mistake, Out-of-Hearts modal with Quick Practice +1 Heart recovery, Gem refill, and time regeneration)
+  - Timezone-aware daily streaks (plus Simulate +1 Day test action in Settings), Streak Freezes, Daily/Weekly Quests, Achievements, Seeded Leaderboard, Profile, and Settings
 - **Intentional Placeholders ("Coming Soon"):**
   - Live microphone speech-recognition scoring (badge shown in lesson header; Web Speech TTS + typing available)
   - Super Krillingo paid subscription card in `/shop`

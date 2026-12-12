@@ -14,12 +14,14 @@ import {
   useCompleteLessonMutation,
   useCurrentUser,
   useLessonSession,
+  useRecoverHeartPracticeMutation,
   useRefillHeartsMutation,
 } from '@/hooks/useLearningData';
 import { useSpeech } from '@/hooks/useSpeech';
 import { api } from '@/lib/api';
 import { validateExerciseAnswer } from '@/lib/answerValidation';
 import { useLessonStore } from '@/stores/lessonStore';
+import { useToastStore } from '@/stores/toastStore';
 
 function LessonPageInner() {
   const params = useParams<{ lessonId: string }>();
@@ -32,6 +34,8 @@ function LessonPageInner() {
   const { data: session, isLoading, error } = useLessonSession(lessonId);
   const completeMutation = useCompleteLessonMutation();
   const refillMutation = useRefillHeartsMutation();
+  const recoverMutation = useRecoverHeartPracticeMutation();
+  const pushToast = useToastStore((s) => s.pushToast);
   const [refillError, setRefillError] = useState('');
   const [secondsLeft, setSecondsLeft] = useState(90);
 
@@ -201,8 +205,20 @@ function LessonPageInner() {
     try {
       const updated = await refillMutation.mutateAsync();
       restoreHeartsLocal(updated.hearts);
+      pushToast('Hearts refilled to 5/5!', 'green');
     } catch (err) {
       setRefillError(err instanceof Error ? err.message : 'Unable to refill hearts.');
+    }
+  };
+
+  const handlePracticeRecover = async () => {
+    setRefillError('');
+    try {
+      const updated = await recoverMutation.mutateAsync();
+      restoreHeartsLocal(updated.hearts);
+      pushToast('+1 Heart restored via practice!', 'blue');
+    } catch (err) {
+      setRefillError(err instanceof Error ? err.message : 'Unable to recover heart.');
     }
   };
 
@@ -413,8 +429,47 @@ function LessonPageInner() {
             >
               Refill Hearts (25 Gems)
             </Button>
+            <Button
+              fullWidth
+              variant="primary"
+              loading={recoverMutation.isPending}
+              onClick={handlePracticeRecover}
+            >
+              Quick Practice (+1 Free Heart)
+            </Button>
             <Button fullWidth variant="outline" onClick={() => router.push('/learn')}>
               Back to Learning Path
+            </Button>
+          </div>
+        </div>
+      </Modal>
+
+      {/* Timed Challenge Time's Up Modal */}
+      <Modal
+        open={isTimed && secondsLeft === 0}
+        onClose={() => router.push('/learn')}
+        title="Time’s up!"
+      >
+        <div className="space-y-4">
+          <div className="flex items-center gap-4">
+            <KrikoMascot mood="sad" size={72} className="shrink-0" />
+            <p className="text-sm font-medium text-slate-600">
+              The 90-second Legendary sprint clock ran out! Retry for the +15 XP speed bonus or
+              return to your path.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
+            <Button
+              fullWidth
+              onClick={() => {
+                initSession(session.stats.hearts);
+                setSecondsLeft(90);
+              }}
+            >
+              Retry Timed Sprint
+            </Button>
+            <Button fullWidth variant="outline" onClick={() => router.push('/learn')}>
+              Back to Path
             </Button>
           </div>
         </div>

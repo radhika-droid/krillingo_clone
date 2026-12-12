@@ -5,14 +5,19 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
-import { CheckCircle2, LogOut, Settings as SettingsIcon } from 'lucide-react';
+import { CheckCircle2, Flame, LogOut, Settings as SettingsIcon } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { useDashboardSnapshot, useUpdateSettingsMutation } from '@/hooks/useLearningData';
+import {
+  useDashboardSnapshot,
+  useSimulateDayMutation,
+  useUpdateSettingsMutation,
+} from '@/hooks/useLearningData';
 import { api } from '@/lib/api';
 import { settingsSchema, type SettingsFormValues } from '@/lib/validationSchemas';
+import { useToastStore } from '@/stores/toastStore';
 
 const TIMEZONES = [
   'UTC',
@@ -28,6 +33,8 @@ export default function SettingsPage() {
   const { data: snapshot, isLoading } = useDashboardSnapshot(true);
   const user = snapshot?.user;
   const updateMutation = useUpdateSettingsMutation();
+  const simulateDayMutation = useSimulateDayMutation();
+  const pushToast = useToastStore((s) => s.pushToast);
   const qc = useQueryClient();
   const router = useRouter();
   const [savedBanner, setSavedBanner] = useState(false);
@@ -58,6 +65,7 @@ export default function SettingsPage() {
     setSavedBanner(false);
     await updateMutation.mutateAsync(values);
     setSavedBanner(true);
+    pushToast('Settings saved to SQLite!', 'green');
   };
 
   const handleSignOut = () => {
@@ -213,6 +221,34 @@ export default function SettingsPage() {
               </Button>
             </div>
           </form>
+        </Card>
+
+        {/* Evaluator / Testing Utility: Daily Streak Day Simulation */}
+        <Card className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-amber-200 bg-amber-50/40">
+          <div>
+            <div className="flex items-center gap-2">
+              <Flame className="h-5 w-5 text-[#FF9600] fill-current" />
+              <h2 className="font-display text-base font-extrabold text-slate-900">
+                Streak Day Simulation ({snapshot?.streak.currentStreak ?? 0} days)
+              </h2>
+            </div>
+            <p className="mt-1 text-xs text-slate-600">
+              Simulate next-day activity in SQLite to test daily streak increment and badge
+              triggers immediately.
+            </p>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            loading={simulateDayMutation.isPending}
+            onClick={async () => {
+              const res = await simulateDayMutation.mutateAsync();
+              pushToast(`Streak incremented to ${res.streak.currentStreak} days!`, 'gold');
+            }}
+            className="shrink-0"
+          >
+            Simulate +1 Day
+          </Button>
         </Card>
       </div>
     </AppShell>

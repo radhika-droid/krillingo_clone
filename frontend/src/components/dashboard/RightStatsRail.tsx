@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Flame, Gem, Heart, Target, Trophy } from 'lucide-react';
+import { Flame, Gem, Heart, Target, Trophy, Zap } from 'lucide-react';
 import type { DashboardSnapshot } from '@/types/domain';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
@@ -27,14 +27,19 @@ export const RightStatsRail: React.FC<RightStatsRailProps> = ({ snapshot }) => {
           {activeCourse.flagEmoji}
         </Link>
 
-        <div className="flex items-center gap-1.5 font-display text-sm font-black text-[#FF9600]" title="Daily Streak">
+        <div className="flex items-center gap-1 font-display text-sm font-black text-[#FF9600]" title="Daily Streak">
           <Flame className="h-5 w-5 fill-current" />
           <span>{streak.currentStreak}</span>
         </div>
 
+        <div className="flex items-center gap-1 font-display text-sm font-black text-[#FFC800]" title="Total XP">
+          <Zap className="h-5 w-5 fill-current" />
+          <span>{stats.totalXp}</span>
+        </div>
+
         <Link
           href="/shop"
-          className="flex items-center gap-1.5 font-display text-sm font-black text-[#1CB0F6] hover:opacity-80"
+          className="flex items-center gap-1 font-display text-sm font-black text-[#1CB0F6] hover:opacity-80"
           title="Gems"
         >
           <Gem className="h-5 w-5 fill-current" />
@@ -43,7 +48,7 @@ export const RightStatsRail: React.FC<RightStatsRailProps> = ({ snapshot }) => {
 
         <Link
           href="/shop"
-          className="flex items-center gap-1.5 font-display text-sm font-black text-[#FF4B4B] hover:opacity-80"
+          className="flex items-center gap-1 font-display text-sm font-black text-[#FF4B4B] hover:opacity-80"
           title="Hearts"
         >
           <Heart className="h-5 w-5 fill-current" />

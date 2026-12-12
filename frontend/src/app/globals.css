@@ -22,11 +22,6 @@
     background-color: #ffffff;
   }
 
-  html.dark body {
-    background-color: #0f172a;
-    color: #f1f5f9;
-  }
-
   h1, h2, h3, h4, .font-display {
     font-family: 'Nunito', 'Varela Round', ui-rounded, system-ui, sans-serif;
   }
@@ -41,6 +36,67 @@
     overflow: hidden;
     overscroll-behavior: contain;
   }
+}
+
+/* Authentic Duolingo Dark Mode Surface System (outside @layer base so it overrides Tailwind v4 utilities) */
+html.dark,
+html.dark body {
+  background-color: #131f24;
+  color: #f1f5f9;
+}
+
+html.dark .min-h-screen,
+html.dark aside,
+html.dark header,
+html.dark nav,
+html.dark footer {
+  background-color: #131f24;
+  border-color: #37464f;
+  color: #f1f5f9;
+}
+
+html.dark .bg-white,
+html.dark dialog,
+html.dark .bg-gradient-to-r {
+  background-color: #1b2a32;
+  background-image: none;
+  color: #f1f5f9;
+}
+
+html.dark .bg-\[\#F7F9FB\],
+html.dark .bg-slate-50,
+html.dark .bg-slate-100 {
+  background-color: #20313a;
+  color: #e2e8f0;
+}
+
+html.dark .border-\[\#E5E7EB\],
+html.dark .border-slate-200,
+html.dark .divide-\[\#E5E7EB\] > :not(:first-child) {
+  border-color: #37464f;
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #f8fafc;
+}
+
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #cbd5e1;
+}
+
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #94a3b8;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #131f24;
+  border-color: #37464f;
+  color: #f8fafc;
 }
 
 @keyframes krill-float {

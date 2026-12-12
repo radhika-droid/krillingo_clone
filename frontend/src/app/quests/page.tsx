@@ -9,10 +9,12 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { useClaimQuestMutation, useDashboardSnapshot } from '@/hooks/useLearningData';
+import { useToastStore } from '@/stores/toastStore';
 
 export default function QuestsPage() {
   const { data: snapshot, isLoading } = useDashboardSnapshot(true);
   const claimMutation = useClaimQuestMutation();
+  const pushToast = useToastStore((s) => s.pushToast);
 
   if (isLoading || !snapshot) {
     return (
@@ -85,7 +87,10 @@ export default function QuestsPage() {
                       size="sm"
                       variant="gold"
                       loading={claimMutation.isPending && claimMutation.variables === quest.id}
-                      onClick={() => claimMutation.mutate(quest.id)}
+                      onClick={async () => {
+                        await claimMutation.mutateAsync(quest.id);
+                        pushToast(`Quest claimed: +${quest.rewardGems} Gems!`, 'gold');
+                      }}
                     >
                       Claim +{quest.rewardGems} Gems
                     </Button>

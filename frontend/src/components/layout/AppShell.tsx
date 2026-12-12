@@ -17,6 +17,7 @@ import {
   Target,
   Trophy,
   User as UserIcon,
+  Zap,
 } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useDashboardSnapshot } from '@/hooks/useLearningData';
@@ -146,6 +147,10 @@ export const AppShell: React.FC<AppShellProps> = ({ children, rightRail }) => {
             <span className="flex items-center gap-1 text-[#FF9600]" title="Daily Streak">
               <Flame className="h-4 w-4 fill-current" />
               {snapshot.streak.currentStreak}
+            </span>
+            <span className="flex items-center gap-1 text-[#FFC800]" title="Total XP">
+              <Zap className="h-4 w-4 fill-current" />
+              {snapshot.stats.totalXp}
             </span>
             <span className="flex items-center gap-1 text-[#1CB0F6]" title="Gems">
               <Gem className="h-4 w-4 fill-current" />

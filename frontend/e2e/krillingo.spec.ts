@@ -130,8 +130,18 @@ test('Next.js + FastAPI + SQLite full flow: landing -> name -> language -> lesso
   await page.reload();
   await expect(page.getByText(/1 of 12 lessons completed · 15 Total XP/i)).toBeVisible();
   await expect(page.getByRole('button', { name: /Polite Expressions — Ready to start/i })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Legendary Sprint/i })).toBeVisible();
 
-  // 10. Secondary Pages + Coming Soon Placeholders + Screenshots
+  // Verify Dark Mode toggle
+  await page.getByRole('button', { name: /Switch to dark mode/i }).click();
+  await expect(page.locator('html')).toHaveClass(/dark/);
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'dark-dashboard.png') });
+  await page.getByRole('button', { name: /Switch to light mode/i }).click();
+
+  // 10. Secondary Pages + Coming Soon Placeholders + Streak Simulation + Screenshots
+  await page.goto('/settings');
+  await page.getByRole('button', { name: /Simulate \+1 Day/i }).click();
+  await expect(page.getByText(/Streak incremented to 2 days!/i)).toBeVisible();
   await page.goto('/leaderboard');
   await expect(page.getByRole('heading', { name: /Bronze League Standings/i })).toBeVisible();
   await expect(page.getByText(/Friends & Study Clubs/i)).toBeVisible();

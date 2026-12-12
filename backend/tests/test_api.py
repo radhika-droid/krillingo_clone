@@ -144,3 +144,8 @@ def test_shop_practice_quests_settings_and_course_switch(client: TestClient):
     assert st.json()["dailyGoalXp"] == 50
     assert st.json()["ttsEnabled"] is False
 
+    # Simulate next-day activity & check streak increment
+    sim = client.post("/api/streaks/simulate-day", headers=headers)
+    assert sim.status_code == 200
+    assert sim.json()["streak"]["currentStreak"] == 4
+

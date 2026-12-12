@@ -216,4 +216,10 @@ export const api = {
       method: 'POST',
     });
   },
+
+  async simulateNextDayStreak(): Promise<{ streak: UserStreak }> {
+    return apiRequest<{ streak: UserStreak }>('/api/streaks/simulate-day', {
+      method: 'POST',
+    });
+  },
 };
