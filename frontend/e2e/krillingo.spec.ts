@@ -66,6 +66,14 @@ test('Next.js + FastAPI + SQLite full flow: landing -> name -> language -> lesso
   await expect(page).toHaveURL(/\/learn/);
   await expect(page.getByRole('heading', { name: /Spanish Foundations/i })).toBeVisible();
   await expect(page.getByText(/Create a profile to save your progress!/i)).toBeVisible();
+
+  // Hovering trail mascot leaps Kriko from left side to right side of the learning trail
+  const trailSlot = page.getByTestId('trail-mascot-slot');
+  await expect(trailSlot).toHaveAttribute('data-side', 'left');
+  await page.getByRole('button', { name: /make Kriko jump across the trail/i }).hover();
+  await expect(trailSlot).toHaveAttribute('data-side', 'right');
+  await page.waitForTimeout(650);
+
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'dashboard.png') });
 
   // Verify Lesson 2 is locked

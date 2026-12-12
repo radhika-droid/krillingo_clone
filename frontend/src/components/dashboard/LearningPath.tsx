@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import { BookOpen, Check, Crown, Lock, Play, Star, Timer } from 'lucide-react';
 import type { Lesson, Unit, UserProgress } from '@/types/domain';
@@ -23,6 +23,19 @@ export const LearningPath: React.FC<LearningPathProps> = ({
   activeLessonId,
 }) => {
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(activeLessonId);
+  const [mascotSide, setMascotSide] = useState<'left' | 'right'>('left');
+  const [isTrailJumping, setIsTrailJumping] = useState(false);
+  const jumpTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleMascotHop = () => {
+    if (isTrailJumping) return;
+    if (jumpTimerRef.current) clearTimeout(jumpTimerRef.current);
+    setIsTrailJumping(true);
+    setMascotSide((prev) => (prev === 'left' ? 'right' : 'left'));
+    jumpTimerRef.current = setTimeout(() => {
+      setIsTrailJumping(false);
+    }, 620);
+  };
   const progressMap = new Map(progress.map((p) => [p.lessonId, p]));
   const completedSet = new Set(progress.filter((p) => p.completed).map((p) => p.lessonId));
 
@@ -91,10 +104,41 @@ export const LearningPath: React.FC<LearningPathProps> = ({
                   >
                     {isActive && (
                       <div
-                        className="hidden sm:block absolute -left-28 -top-3 animate-krill-float pointer-events-none"
-                        aria-hidden="true"
+                        data-testid="trail-mascot-slot"
+                        data-side={mascotSide}
+                        className="hidden sm:block absolute left-1/2 -top-3 z-20 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+                        style={{
+                          transform:
+                            mascotSide === 'left'
+                              ? 'translateX(calc(-50% - 124px))'
+                              : 'translateX(calc(-50% + 124px))',
+                        }}
                       >
-                        <KrikoMascot mood="cheering" size={80} decorative />
+                        <button
+                          type="button"
+                          onMouseEnter={handleMascotHop}
+                          onClick={handleMascotHop}
+                          aria-label="Hover or click to make Kriko jump across the trail"
+                          className="cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58CC02]"
+                        >
+                          <div
+                            className={
+                              isTrailJumping ? 'animate-krill-trail-arc' : 'animate-krill-float'
+                            }
+                          >
+                            <div
+                              className={`transition-transform duration-300 ${
+                                mascotSide === 'right' ? '-scale-x-100' : ''
+                              }`}
+                            >
+                              <KrikoMascot
+                                mood={isTrailJumping ? 'morphed' : 'cheering'}
+                                size={80}
+                                decorative
+                              />
+                            </div>
+                          </div>
+                        </button>
                       </div>
                     )}
 

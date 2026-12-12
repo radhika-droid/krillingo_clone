@@ -202,8 +202,31 @@ html.dark select {
   }
 }
 
+@keyframes krill-trail-arc {
+  0% {
+    transform: translateY(0) scale(1, 1) rotate(0deg);
+  }
+  18% {
+    transform: translateY(6px) scale(1.14, 0.84) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-42px) scale(0.92, 1.15) rotate(-10deg);
+  }
+  82% {
+    transform: translateY(5px) scale(1.1, 0.88) rotate(4deg);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1) rotate(0deg);
+  }
+}
+
 .animate-krill-float {
   animation: krill-float 3.2s ease-in-out infinite;
+}
+
+.animate-krill-trail-arc {
+  transform-origin: center bottom;
+  animation: krill-trail-arc 620ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .animate-krill-morph-jump {
@@ -229,6 +252,7 @@ html.dark select {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-krill-float,
+  .animate-krill-trail-arc,
   .animate-krill-morph-jump,
   .animate-krill-page-in,
   .animate-krill-pop,
