@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Eye, HelpCircle, Mic, Turtle, Volume2 } from 'lucide-react';
 import type { Exercise, ExerciseOption } from '@/types/domain';
 import type { CheckStatus } from '@/stores/lessonStore';
@@ -16,6 +16,42 @@ interface ExerciseRendererProps {
   onWordBankChange: (tokens: string[]) => void;
   onMatchedPairsChange: (count: number) => void;
   onSpeak: (text: string, lang?: string, rate?: number) => void;
+}
+
+function isEnglishSourcePrompt(exercise: Exercise): boolean {
+  if (
+    exercise.type === 'multiple_choice' &&
+    exercise.options.some((opt) => Boolean(opt.audioText))
+  ) {
+    return true;
+  }
+  return /how do you say|which expression means|translate.*into (spanish|french|japanese|german)/i.test(
+    exercise.prompt
+  );
+}
+
+function getExerciseSpeechSpec(exercise: Exercise): { text: string; lang: string; rate: number } | null {
+  const targetLang = exercise.targetLang ?? 'es-ES';
+  if (exercise.type === 'listening') {
+    const text = exercise.sourceText ?? exercise.correctAnswer;
+    return text ? { text, lang: targetLang, rate: 0.92 } : null;
+  }
+  if (exercise.type === 'fill_blank') {
+    const cleaned = (exercise.sourceText ?? '').replace(/_{2,}/g, ' ... ').trim();
+    return cleaned ? { text: cleaned, lang: targetLang, rate: 0.95 } : null;
+  }
+  if (exercise.type === 'matching_pairs') {
+    return exercise.prompt ? { text: exercise.prompt, lang: 'en-US', rate: 0.98 } : null;
+  }
+  if (exercise.sourceText) {
+    const englishSource = isEnglishSourcePrompt(exercise);
+    return {
+      text: englishSource ? exercise.prompt : exercise.sourceText,
+      lang: englishSource ? 'en-US' : targetLang,
+      rate: englishSource ? 0.98 : 0.95,
+    };
+  }
+  return exercise.prompt ? { text: exercise.prompt, lang: 'en-US', rate: 0.98 } : null;
 }
 
 export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
@@ -37,6 +73,7 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
   const [selectedLeftId, setSelectedLeftId] = useState<string | null>(null);
   const [matchedKeys, setMatchedKeys] = useState<string[]>([]);
   const [wrongPairIds, setWrongPairIds] = useState<string[]>([]);
+  const lastSpokenIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     setShowHint(false);
@@ -47,11 +84,15 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
     setWrongPairIds([]);
   }, [exercise.id]);
 
+  // Automatically speak each new exercise once when it displays, matching Duolingo's behavior
   useEffect(() => {
-    if (exercise.type === 'listening' && exercise.sourceText) {
-      onSpeak(exercise.sourceText, exercise.targetLang ?? 'es-ES', 0.95);
+    if (lastSpokenIdRef.current === exercise.id) return;
+    lastSpokenIdRef.current = exercise.id;
+    const spec = getExerciseSpeechSpec(exercise);
+    if (spec) {
+      onSpeak(spec.text, spec.lang, spec.rate);
     }
-  }, [exercise.id, exercise.type, exercise.sourceText, exercise.targetLang, onSpeak]);
+  }, [exercise, onSpeak]);
 
   const shuffledOptions = useMemo(() => {
     const arr = [...exercise.options];
@@ -129,7 +170,14 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => onSpeak(exercise.sourceText!, exercise.targetLang ?? 'es-ES', 0.95)}
+              onClick={() => {
+                const englishSource = isEnglishSourcePrompt(exercise);
+                onSpeak(
+                  exercise.sourceText!,
+                  englishSource ? 'en-US' : (exercise.targetLang ?? 'es-ES'),
+                  0.95
+                );
+              }}
               aria-label="Listen to phrase"
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#1CB0F6] text-white border-2 border-[#1188C4] shadow-[0_3px_0_#1188C4] active:translate-y-[2px] active:shadow-none cursor-pointer"
             >
@@ -293,8 +341,23 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
 
       {exercise.type === 'fill_blank' && (
         <div className="space-y-5">
-          <div className="rounded-2xl border-2 border-[#E5E7EB] bg-[#F7F9FB] px-5 py-6 text-center font-display text-xl font-extrabold text-slate-900">
-            {(exercise.sourceText ?? '').split('______').map((part, i, arr) => (
+          <div className="flex items-center justify-center gap-3 rounded-2xl border-2 border-[#E5E7EB] bg-[#F7F9FB] px-5 py-6 text-center font-display text-xl font-extrabold text-slate-900">
+            <button
+              type="button"
+              onClick={() =>
+                onSpeak(
+                  (exercise.sourceText ?? '').replace(/_{2,}/g, ' ... '),
+                  exercise.targetLang ?? 'es-ES',
+                  0.92
+                )
+              }
+              aria-label="Listen to sentence"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1CB0F6] text-white border-2 border-[#1188C4] shadow-[0_2px_0_#1188C4] active:translate-y-[1px] active:shadow-none cursor-pointer"
+            >
+              <Volume2 className="h-4 w-4" />
+            </button>
+            <div>
+              {(exercise.sourceText ?? '').split('______').map((part, i, arr) => (
               <React.Fragment key={i}>
                 <span>{part}</span>
                 {i < arr.length - 1 && (
@@ -310,6 +373,7 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
                 )}
               </React.Fragment>
             ))}
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -322,7 +386,10 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
                   key={opt.id}
                   type="button"
                   disabled={locked}
-                  onClick={() => onSelectOption(opt.text)}
+                  onClick={() => {
+                    onSelectOption(opt.text);
+                    onSpeak(opt.audioText ?? opt.text, exercise.targetLang ?? 'es-ES', 0.95);
+                  }}
                   className={[
                     'flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left transition-all cursor-pointer',
                     showCorrectHighlight
@@ -428,7 +495,10 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
                   key={opt.id}
                   type="button"
                   disabled={locked || matched}
-                  onClick={() => setSelectedLeftId(selected ? null : opt.id)}
+                  onClick={() => {
+                    setSelectedLeftId(selected ? null : opt.id);
+                    onSpeak(opt.audioText ?? opt.text, exercise.targetLang ?? 'es-ES', 0.95);
+                  }}
                   className={[
                     'w-full rounded-2xl border-2 px-4 py-3.5 font-display text-sm sm:text-base font-extrabold transition-all cursor-pointer',
                     matched

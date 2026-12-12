@@ -17,6 +17,18 @@ test('Next.js + FastAPI + SQLite full flow: landing -> name -> language -> lesso
     if (msg.type() === 'error') errors.push(`${page.url()} :: ${msg.text()}`);
   });
 
+  await page.addInitScript(() => {
+    (window as unknown as { __krillSpoken: string[] }).__krillSpoken = [];
+    const synth = window.speechSynthesis;
+    if (synth) {
+      synth.getVoices = () =>
+        [{ lang: 'es-ES', localService: true, name: 'Test ES' } as SpeechSynthesisVoice];
+      synth.speak = (utter: SpeechSynthesisUtterance) => {
+        (window as unknown as { __krillSpoken: string[] }).__krillSpoken.push(utter.text);
+      };
+    }
+  });
+
   // 1. Landing Page -> test UI language switching (EN -> HI -> ES -> EN) & morphing mascot -> /onboarding
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /actually speak/i })).toBeVisible();
@@ -111,6 +123,13 @@ test('Next.js + FastAPI + SQLite full flow: landing -> name -> language -> lesso
 
   // Q5: Typed Translation
   await expect(page.getByText(/Adiós, hasta mañana/i)).toBeVisible();
+  await page.waitForTimeout(250);
+  const spoken = await page.evaluate(
+    () => (window as unknown as { __krillSpoken: string[] }).__krillSpoken
+  );
+  expect(spoken).toContain('Buenos días');
+  expect(spoken).toContain('Buenas noches');
+  expect(spoken).toContain('Adiós, hasta mañana');
   await page.getByLabel('Your translation').fill('Goodbye, see you tomorrow');
   await page.getByRole('button', { name: /^Check$/i }).click();
   await expect(page.getByText('Nice job!')).toBeVisible();

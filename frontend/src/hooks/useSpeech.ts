@@ -1,19 +1,114 @@
 'use client';
 
-import { useCallback } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
+
+function pickVoiceForLang(lang: string): SpeechSynthesisVoice | null {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return null;
+  const normalized = lang.toLowerCase();
+  const prefix = normalized.split('-')[0];
+  return (
+    voices.find((v) => v.lang.toLowerCase() === normalized && v.localService) ??
+    voices.find((v) => v.lang.toLowerCase() === normalized) ??
+    voices.find((v) => v.lang.toLowerCase().startsWith(prefix)) ??
+    null
+  );
+}
 
 export function useSpeech(ttsEnabled = true, sfxEnabled = true) {
+  const speakTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const voiceListenerRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    // Warm up voices list early so first exercise speaks reliably
+    window.speechSynthesis.getVoices();
+    return () => {
+      if (speakTimerRef.current) clearTimeout(speakTimerRef.current);
+      if (voiceListenerRef.current) {
+        window.speechSynthesis.removeEventListener('voiceschanged', voiceListenerRef.current);
+      }
+      window.speechSynthesis.cancel();
+    };
+  }, []);
+
   const speak = useCallback(
     (text: string, lang = 'es-ES', rate = 0.95) => {
-      if (!ttsEnabled || typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      if (
+        !ttsEnabled ||
+        !text.trim() ||
+        typeof window === 'undefined' ||
+        !('speechSynthesis' in window)
+      ) {
         return false;
       }
+
       try {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = lang;
-        utterance.rate = rate;
-        window.speechSynthesis.speak(utterance);
+        if (speakTimerRef.current) {
+          clearTimeout(speakTimerRef.current);
+          speakTimerRef.current = null;
+        }
+        if (voiceListenerRef.current) {
+          window.speechSynthesis.removeEventListener('voiceschanged', voiceListenerRef.current);
+          voiceListenerRef.current = null;
+        }
+
+        const synth = window.speechSynthesis;
+        const wasBusy = synth.speaking || synth.pending;
+        if (wasBusy) {
+          synth.cancel();
+        }
+
+        const runSpeak = () => {
+          try {
+            if (synth.paused) {
+              synth.resume();
+            }
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = lang;
+            utterance.rate = rate;
+            const voice = pickVoiceForLang(lang);
+            if (
+              voice &&
+              (typeof SpeechSynthesisVoice === 'undefined' || voice instanceof SpeechSynthesisVoice)
+            ) {
+              utterance.voice = voice;
+            }
+            synth.speak(utterance);
+          } catch {
+            // Ignore synthesis errors from restrictive browser policies
+          }
+        };
+
+        const dispatchSpeak = () => {
+          if (synth.getVoices().length === 0) {
+            const onVoices = () => {
+              synth.removeEventListener('voiceschanged', onVoices);
+              voiceListenerRef.current = null;
+              runSpeak();
+            };
+            voiceListenerRef.current = onVoices;
+            synth.addEventListener('voiceschanged', onVoices);
+            // Fallback in case browser fires speech without populating voices list
+            speakTimerRef.current = setTimeout(() => {
+              if (voiceListenerRef.current === onVoices) {
+                synth.removeEventListener('voiceschanged', onVoices);
+                voiceListenerRef.current = null;
+                runSpeak();
+              }
+            }, 120);
+          } else {
+            runSpeak();
+          }
+        };
+
+        if (wasBusy) {
+          speakTimerRef.current = setTimeout(dispatchSpeak, 50);
+        } else {
+          dispatchSpeak();
+        }
+
         return true;
       } catch {
         return false;
