@@ -1,15 +1,23 @@
 services:
   - type: web
+    name: krillingo-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+
+  - type: web
     name: krillingo
-    runtime: static
+    runtime: node
+    rootDir: frontend
+    plan: free
     buildCommand: npm install && npm run build
-    staticPublishPath: dist
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+    startCommand: npx next start -H 0.0.0.0 -p $PORT
     envVars:
-      - key: VITE_SUPABASE_URL
-        sync: false
-      - key: VITE_SUPABASE_ANON_KEY
-        sync: false
+      - key: BACKEND_URL
+        fromService:
+          type: web
+          name: krillingo-api
+          property: hostport

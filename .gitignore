@@ -1,5 +1,12 @@
 node_modules
-dist
+.next
+backend/.venv
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+.pytest_cache
+__pycache__
+*.pyc
 .env
 .env.local
 playwright-report

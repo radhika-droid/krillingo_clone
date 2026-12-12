@@ -1,151 +1,157 @@
 # Krillingo — Joyful Gamified Language Learning
 
-**Krillingo** is a full-stack, gamified language-learning web application inspired by Duolingo's tactile micro-learning experience and centered around an original oceanic explorer mascot, **Kriko**. Learners progress through structured courses, thematic units, and interactive multi-modal lessons with real-time explanations, audio pronunciation, XP, timezone-aware daily streaks, hearts, quests, achievements, a Gem shop, and weekly leagues.
+**Krillingo** is a full-stack, gamified language-learning web application inspired by Duolingo's tactile micro-learning experience and built with **Next.js (TypeScript)** in `frontend/` and **Python FastAPI + SQLite** in `backend/`.
+
+Learners experience a frictionless Duolingo-style guest-first flow—entering their name, picking a language, choosing a daily goal, and jumping straight into interactive lessons—with all XP, hearts, crowns, streaks, quests, achievements, and leaderboard standings persisted in SQLite.
 
 ---
 
 ## 1. Project Introduction
 
-- **What is Krillingo?** A complete multi-page React + TypeScript language-learning platform covering onboarding, course switching, a serpentine learning path, a 6-format interactive lesson engine, idempotent completion rewards, and social/gamification loops.
-- **What problem does it solve?** Traditional self-study language tools overwhelm beginners with dense grammar tables and passive flashcards, leading to rapid drop-off. Krillingo lowers the activation barrier with 3-minute micro-lessons, active sentence construction, immediate corrective feedback, and daily habit anchors.
-- **Inspiration:** Modeled on the product UX of [Duolingo](https://www.duolingo.com/learn) and interactive lesson flows demonstrated in open-source clones like [react-duolingo-clone](https://react-duolingo-clone.vercel.app/lesson), reimagined with an original green-and-coral Krillingo brand identity and strengthened with server-grade idempotency and multi-course depth.
+- **What is Krillingo?** A complete multi-page language-learning platform covering onboarding, course switching, a serpentine skill path with circular progress rings and crowns, a 6-format interactive lesson engine, idempotent completion rewards, and competitive leagues.
+- **What problem does it solve?** Traditional self-study language tools overwhelm beginners with dense grammar tables and upfront signup walls. Krillingo lets learners start immediately with 3-minute micro-lessons, active sentence construction, instant corrective feedback, and habit-forming streaks.
+- **Original Identity:** Features an original green-led visual system and custom SVG explorer mascot (**Kriko**).
 
 ---
 
-## 2. Product Thinking
-
-- **Why a gamified experience?** Language fluency takes months, whereas human motivation runs on immediate feedback loops. XP, league rankings, and milestone badges turn invisible daily study into tangible forward motion.
-- **Why short lessons?** 5-question lessons take ~3 minutes, eliminating the "I don't have an hour to study today" excuse.
-- **Why a linear learning path?** A serpentine unit track removes decision paralysis—learners always know the exact next step while retaining freedom to review completed lessons or read Unit Guidebooks.
-- **Why XP, streaks, and hearts?** XP rewards effort and accuracy bonuses; timezone-aware streaks (paired with Streak Freezes) encourage daily spaced retrieval; Hearts discourage blind guessing and reward careful recall.
-
----
-
-## 3. Engineering Decisions
+## 2. Tech Stack
 
 | Layer | Choice | Rationale |
 |---|---|---|
-| **Frontend** | React 19, TypeScript, Vite | Strict type safety, fast HMR, clean component composition, zero-runtime CSS overhead |
-| **Styling & UI** | Tailwind CSS v4 + Custom Tokens + Lucide Icons + Custom SVG Mascot | Tactile 3D button lips, responsive 3-column desktop / mobile bottom-bar layout, original Kriko vector artwork |
-| **Routing & Forms** | React Router v7 + React Hook Form + Zod | Protected routes, deep-linkable units/lessons/results, schema-validated forms |
-| **State Management** | TanStack Query + Zustand | Clear separation between persisted server/repository state (Query) and ephemeral quiz/modal state (Zustand) |
-| **Backend & DB** | Supabase (Auth + PostgreSQL + RLS + RPC) + Isolated Demo Persistence Mode | Row-Level Security isolates user rows; atomic `complete_lesson_attempt` RPC guarantees idempotent XP/streak updates; isolated `DemoRepository` (`localStorage`) enables immediate local/preview evaluation without credentials |
-| **Audio & Accessibility** | Web Speech API (`speechSynthesis`) + Web Audio API chimes + native `<dialog>` | Zero-cost target-language pronunciation with transcript fallback; accessible top-layer modals and keyboard shortcuts (`1–4`) informed by Modern Web Guidance |
-| **Testing** | Vitest + React Testing Library + Playwright | Unit tests for normalization/streaks/idempotency, component tests, and full Chromium E2E + screenshot verification |
+| **Frontend (`frontend/`)** | Next.js 15 (App Router), TypeScript, Tailwind CSS v4, TanStack Query, Zustand, React Hook Form + Zod, Lucide Icons, `canvas-confetti` | Clean SSR/App Router architecture, strict typing, tactile 3D UI controls, separated server vs ephemeral quiz state |
+| **Backend (`backend/`)** | Python 3.12, FastAPI, SQLAlchemy 2.0, Pydantic v2 | High-velocity typed REST API with automatic OpenAPI docs (`/docs`), clean service separation, and transactional integrity |
+| **Database** | SQLite (`backend/krillingo.db`) with `PRAGMA foreign_keys=ON` & `WAL` | Zero-config relational persistence with 15 normalized tables, seeded curriculum, and `attemptId` idempotency |
+| **Audio & Accessibility** | Web Speech API (`speechSynthesis`) + Web Audio API chimes + native `<dialog>` | Target-language pronunciation with transcript toggle; keyboard shortcuts (`1–4`) and accessible modals informed by Modern Web Guidance |
+| **Testing** | `pytest` (backend API + SQLite), `tsc` / `next lint` / `next build`, Playwright (full-stack E2E + screenshots) | Verifies every endpoint, SQLite persistence, and end-to-end user journey with zero hydration or console errors |
 
 ---
 
-## 4. Implemented Features
+## 3. Architecture Overview
 
-### Dual-Mode Persistence (Live Supabase + Demo Persistence Mode)
-- When `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are configured, `SupabaseRepository` connects to Supabase Auth and PostgreSQL (migrations under `supabase/migrations/`).
-- When credentials are omitted, the app automatically runs in **clearly badged Demo Persistence Mode** (`DemoRepository`), persisting user accounts, onboarding preferences, active courses, lesson completions, XP, hearts, streaks, claimed quests, achievements, and leaderboard standings across browser refreshes via `localStorage`.
+```text
+Browser (Next.js App Router UI)
+   │  TanStack Query + Zustand + X-User-Id session
+   ▼
+Next.js Server (/api/* rewrite proxy -> BACKEND_URL)
+   │
+   ▼
+FastAPI REST API (backend/app/main.py)
+   │  Pydantic Validation + Gamification Services (XP, Streaks, Hearts, Leagues)
+   ▼
+SQLite Database (backend/krillingo.db - 15 normalized tables)
+```
 
-### Feature Inventory
-- **Public & Onboarding:** Landing page (`/`), Login (`/login` with quick demo login), Registration (`/register`), 3-step Onboarding (`/onboarding`), Course Directory (`/courses`) with 4 playable courses (**Spanish Foundations** — 3 units / 12 lessons, **French Essentials** — 2 units / 6 lessons, **Japanese Starter**, **German Basics**).
-- **Dashboard & Path:** 3-column `/learn` dashboard with persistent sidebar (bottom nav on mobile), course progress summary, color-coded Unit banners, serpentine lesson nodes (`completed`, `active`, `locked`), interactive node popovers, and Unit Guidebooks (`/learn/unit/:unitId`).
-- **6-Mode Interactive Lesson Engine (`/lesson/:lessonId`):**
-  1. Multiple Choice (with keyboard shortcuts `1–4`)
-  2. Word Bank Sentence Builder
-  3. Typed Translation (punctuation/case-tolerant normalization + accepted variants)
-  4. Fill in the Blank
-  5. Matching Pairs
-  6. Listening Comprehension (Web Speech TTS + slow playback + transcript toggle)
-- **Idempotent Completion & Gamification:**
-  - `/lesson/:lessonId/result` awards base XP + accuracy bonus + Gems + timezone-aware streak updates once per `attemptId` UUID (refreshing never duplicates XP).
-  - Weekly Leaderboard (`/leaderboard`), Daily & Weekly Quests (`/quests` with Gem claiming), Achievements (`/achievements`), Gem Shop (`/shop` for Heart Refills & Streak Freezes), Profile (`/profile`), and Settings (`/settings`).
+- **Duolingo Guest-First Flow:** Visiting `/` → **Get Started** opens `/onboarding` (asks **Name → Language → Motivation → Daily Goal**), creating a persistent guest learner in SQLite with zero login wall. Learners can upgrade their guest session into a registered account at `/register` anytime without losing earned XP or unlocked lessons.
+- **Idempotent Rewards:** Submitting `/api/lessons/{id}/complete` checks `(user_id, attempt_id)` uniqueness in `lesson_attempts`, guaranteeing that refreshing `/lesson/[lessonId]/result` never duplicates XP or Gems.
 
 ---
 
-## 5. Screenshots
+## 4. Database Schema (SQLite)
 
-| Landing Page | Login |
-|---|---|
-| ![Krillingo Landing](docs/screenshots/landing.png) | ![Krillingo Login](docs/screenshots/login.png) |
+Designed in `backend/app/models.py` and documented in [DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md):
+- **Curriculum:** `courses`, `units`, `lessons`, `exercises`, `exercise_options`
+- **Users & Progress:** `users`, `user_stats`, `user_streaks`, `user_course_enrollments`, `user_lesson_progress`, `lesson_attempts`
+- **Gamification:** `achievements`, `user_achievements`, `quests`, `user_quest_claims`
 
-| Learning Dashboard | Lesson Engine |
-|---|---|
-| ![Krillingo Dashboard](docs/screenshots/dashboard.png) | ![Krillingo Lesson](docs/screenshots/lesson.png) |
-
-| Correct Answer Feedback | Incorrect Answer Feedback |
-|---|---|
-| ![Correct Feedback](docs/screenshots/correct-answer.png) | ![Incorrect Feedback](docs/screenshots/incorrect-answer.png) |
-
-| Lesson Results | Weekly Leaderboard |
-|---|---|
-| ![Lesson Results](docs/screenshots/results.png) | ![Weekly Leaderboard](docs/screenshots/leaderboard.png) |
-
-| Learner Profile | Mobile Responsive Dashboard |
-|---|---|
-| ![Learner Profile](docs/screenshots/profile.png) | ![Mobile Dashboard](docs/screenshots/mobile-dashboard.png) |
+On startup, `backend/app/seed.py` seeds **4 courses** (Spanish Foundations: 3 units / 12 lessons, French Essentials: 2 units / 6 lessons, Japanese Starter, German Basics; **120 exercises** total), **8 achievements**, **4 quests**, **6 seeded leaderboard peers**, and sample learner **Maya Rivera** (`maya@krillingo.app` / `password123`).
 
 ---
 
-## 6. Architecture & Documentation
+## 5. REST API Overview
 
-- [Product Research & Discovery](docs/RESEARCH.md)
-- [Product Requirements Document (PRD)](docs/PRD.md)
-- [Design System](docs/DESIGN_SYSTEM.md)
-- [High-Level Design (HLD)](docs/HLD.md)
-- [Low-Level Design (LLD)](docs/LLD.md)
-- [Database Schema & Migrations](docs/DATABASE_SCHEMA.md)
-- [Testing Strategy & QA](docs/TESTING.md)
+- `GET /api/health` — Backend & SQLite readiness check
+- `POST /api/auth/guest` / `POST /api/auth/onboarding` — Guest session & 4-step onboarding persistence
+- `POST /api/auth/register` / `POST /api/auth/login` / `POST /api/auth/demo-login` — Account creation (including in-place guest upgrade) & authentication
+- `GET /api/courses` / `POST /api/users/me/course` — List and switch active courses
+- `GET /api/dashboard` / `GET /api/units/{unit_id}` — Learning path, progress rings/crowns, quests, achievements, and leaderboard
+- `GET /api/lessons/{lesson_id}` / `POST /api/lessons/{lesson_id}/complete` — Lesson session loading & idempotent reward persistence
+- `POST /api/hearts/deduct` / `POST /api/hearts/practice-recover` — Heart deduction and free practice recovery
+- `POST /api/shop/refill-hearts` / `POST /api/shop/streak-freeze` / `POST /api/quests/{quest_id}/claim` — Gem economy & quest rewards
+- `PATCH /api/users/me/settings` — Profile, daily goal, timezone, and audio preferences
 
 ---
 
-## 7. Setup Instructions
+## 6. Implemented Features & Mocked / Coming Soon Placeholders
+
+- **Core Implemented Features:**
+  - Guest-first onboarding (`Name → Language → Reason → Daily Goal`) + optional Login/Register
+  - Serpentine Learning Path (`/learn`) with progress rings, crown levels, lock/unlock progression, Unit Guidebooks (`/learn/unit/[unitId]`), and dark mode toggle
+  - 6-mode Lesson Player (`/lesson/[lessonId]`): Multiple Choice, Word Bank, Matching Pairs, Fill in the Blank, Typed Translation, and Listening (TTS + slow playback + transcript), plus Timed Legendary replay mode
+  - Hearts system (deduction on mistake, Out-of-Hearts modal, Gem refill, time regeneration + practice recovery)
+  - Timezone-aware daily streaks, Streak Freezes, Daily/Weekly Quests, Achievements, Seeded Leaderboard, Profile, and Settings
+- **Intentional Placeholders ("Coming Soon"):**
+  - Live microphone speech-recognition scoring (badge shown in lesson header; Web Speech TTS + typing available)
+  - Super Krillingo paid subscription card in `/shop`
+  - Friends & Study Clubs social feed in `/leaderboard`
+
+---
+
+## 7. Screenshots
+
+| Landing Page | Learning Dashboard |
+|---|---|
+| ![Krillingo Landing](docs/screenshots/landing.png) | ![Krillingo Dashboard](docs/screenshots/dashboard.png) |
+
+| Lesson Engine | Correct Answer Feedback |
+|---|---|
+| ![Krillingo Lesson](docs/screenshots/lesson.png) | ![Correct Feedback](docs/screenshots/correct-answer.png) |
+
+| Incorrect Answer Feedback | Lesson Results |
+|---|---|
+| ![Incorrect Feedback](docs/screenshots/incorrect-answer.png) | ![Lesson Results](docs/screenshots/results.png) |
+
+| Weekly Leaderboard | Learner Profile |
+|---|---|
+| ![Weekly Leaderboard](docs/screenshots/leaderboard.png) | ![Learner Profile](docs/screenshots/profile.png) |
+
+---
+
+## 8. Setup Instructions
 
 ### Prerequisites
-- Node.js 20+ (verified on Node v25.9.0) and npm 10+
+- Python 3.12+
+- Node.js 20+ and npm 10+
 
-### 1. Install Dependencies
+### 1. Clone Repository
 ```bash
 git clone https://github.com/radhika-droid/krillingo_clone.git
 cd krillingo_clone
+```
+
+### 2. Start Backend (`backend/` — FastAPI + SQLite)
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
+The SQLite database (`backend/krillingo.db`) is created and seeded automatically on startup. Interactive OpenAPI docs are available at `http://127.0.0.1:8000/docs`.
+
+### 3. Start Frontend (`frontend/` — Next.js TypeScript)
+```bash
+cd frontend
 npm install
-```
-
-### 2. Configure Environment (Optional for Demo Mode)
-Copy `.env.example` to `.env`:
-```bash
-cp .env.example .env
-```
-Leave `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` empty to run in **Demo Persistence Mode**, or supply your Supabase project keys.
-
-### 3. Database Setup (When Using Supabase)
-Run the SQL migrations in order in your Supabase SQL editor (or via Supabase CLI):
-1. `supabase/migrations/202612120001_initial_schema.sql`
-2. `supabase/migrations/202612120002_rls_and_rpcs.sql`
-3. `supabase/seed.sql`
-
-### 4. Run Locally
-```bash
 npm run dev
 ```
+Open `http://127.0.0.1:3000`.
 
-### 5. Run Verification Suite
+### 4. Run Tests
 ```bash
-npm run typecheck
-npm run lint
-npm test
-npm run build
-npm run test:e2e
+# Backend pytest suite
+PYTHONPATH=backend backend/.venv/bin/pytest backend/tests -v
+
+# Frontend checks & full-stack Playwright E2E
+npm --prefix frontend run typecheck
+npm --prefix frontend run lint
+npm --prefix frontend run build
+npm --prefix frontend run test:e2e
 ```
 
 ---
 
-## 8. Deployment
+## 9. Deployment & Architecture Docs
 
-- **Hosted Application URL (Render):** https://krillingo.onrender.com (configured via [render.yaml](render.yaml) with SPA fallback rewrite `/* → /index.html`, verified live in headless Chrome across `/`, `/login`, `/learn`, and direct route reload with 0 errors; running in Demo Persistence Mode until Supabase credentials are set).
 - **GitHub Repository:** https://github.com/radhika-droid/krillingo_clone
-- **Vercel Ready:** [vercel.json](vercel.json) is also included for single-click Vercel Static SPA deployment.
-
----
-
-## 9. Product Thinking and Engineering Philosophy
-
-Krillingo was built around one guiding constraint: **every screen should feel connected to a single coherent learning loop rather than acting as isolated UI widgets.**
-
-1. **Protecting Trust in User Progress:** In gamified learning products, nothing breaks trust faster than losing completed lessons on refresh or exploiting XP via page reloads. Designing an explicit `attemptId`-keyed idempotency ledger (`lesson_attempts` in PostgreSQL and mirrored in `DemoRepository`) ensures that lesson rewards are awarded atomically and exactly once—even if a user reloads the results screen.
-2. **Separating Curriculum from UI:** All courses, units, lessons, and 6-type exercises live as typed, data-driven structures (`src/data/curriculum.ts` and normalized SQL tables) decoupled from `ExerciseRenderer`. Adding a new language or unit requires zero component changes.
-3. **Evaluator-Ready Architecture Without Compromising Production Design:** Rather than hardcoding fake state inside React components, all persistence flows through a single `DataRepository` boundary. Production Supabase Auth + RLS + RPCs sit on one side of that boundary, while an isolated, persistent Demo Repository sits on the other—letting anyone test the entire product immediately after `npm run dev` while keeping the production schema and security model intact.
+- **Hosted Application URL (Render):** https://krillingo.onrender.com (multi-service [render.yaml](render.yaml) deploying `krillingo-api` Python FastAPI service + `krillingo` Next.js Web service)
+- **Additional Docs:** [PRD](docs/PRD.md) · [Product Research](docs/RESEARCH.md) · [Design System](docs/DESIGN_SYSTEM.md) · [HLD](docs/HLD.md) · [LLD](docs/LLD.md) · [Database Schema](docs/DATABASE_SCHEMA.md) · [Testing](docs/TESTING.md)

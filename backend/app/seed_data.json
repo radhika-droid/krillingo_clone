@@ -1,0 +1,5557 @@
+{
+  "COURSES": [
+    {
+      "id": "es-en",
+      "slug": "spanish",
+      "title": "Spanish Foundations",
+      "languageName": "Spanish",
+      "nativeLanguage": "English",
+      "flagEmoji": "🇪🇸",
+      "accentColor": "#58CC02",
+      "description": "Master everyday greetings, café conversations, travel essentials, and present-tense phrases.",
+      "difficultyLabel": "Beginner A1",
+      "totalUnits": 3,
+      "totalLessons": 12,
+      "isAvailable": true
+    },
+    {
+      "id": "fr-en",
+      "slug": "french",
+      "title": "French Essentials",
+      "languageName": "French",
+      "nativeLanguage": "English",
+      "flagEmoji": "🇫🇷",
+      "accentColor": "#1CB0F6",
+      "description": "Learn Parisian greetings, polite requests, café ordering, and core everyday expressions.",
+      "difficultyLabel": "Beginner A1",
+      "totalUnits": 2,
+      "totalLessons": 6,
+      "isAvailable": true
+    },
+    {
+      "id": "ja-en",
+      "slug": "japanese",
+      "title": "Japanese Starter",
+      "languageName": "Japanese",
+      "nativeLanguage": "English",
+      "flagEmoji": "🇯🇵",
+      "accentColor": "#CE82FF",
+      "description": "Build confidence with polite Japanese greetings, introductions, and essential travel phrases.",
+      "difficultyLabel": "Beginner N5",
+      "totalUnits": 1,
+      "totalLessons": 3,
+      "isAvailable": true
+    },
+    {
+      "id": "de-en",
+      "slug": "german",
+      "title": "German Basics",
+      "languageName": "German",
+      "nativeLanguage": "English",
+      "flagEmoji": "🇩🇪",
+      "accentColor": "#FF9600",
+      "description": "Start speaking German with everyday greetings, numbers, food vocabulary, and polite phrasing.",
+      "difficultyLabel": "Beginner A1",
+      "totalUnits": 1,
+      "totalLessons": 3,
+      "isAvailable": true
+    }
+  ],
+  "UNITS": [
+    {
+      "id": "es-u1",
+      "courseId": "es-en",
+      "orderIndex": 1,
+      "title": "Unit 1: Greetings & First Words",
+      "description": "Say hello, introduce yourself, and use polite everyday expressions.",
+      "themeColor": "#58CC02",
+      "guidebookSummary": "Spanish greetings change slightly by time of day. Use \"Buenos días\" in the morning, \"Buenas tardes\" in the afternoon, and \"Por favor\" / \"Gracias\" to sound warm and polite.",
+      "keyPhrases": [
+        {
+          "phrase": "Hola, ¿cómo estás?",
+          "translation": "Hello, how are you?",
+          "note": "Informal friendly greeting"
+        },
+        {
+          "phrase": "Buenos días",
+          "translation": "Good morning",
+          "note": "Used until midday"
+        },
+        {
+          "phrase": "Mucho gusto",
+          "translation": "Nice to meet you",
+          "note": "Literally \"much pleasure\""
+        },
+        {
+          "phrase": "Muchas gracias",
+          "translation": "Thank you very much",
+          "note": "Everyday gratitude"
+        }
+      ]
+    },
+    {
+      "id": "es-u2",
+      "courseId": "es-en",
+      "orderIndex": 2,
+      "title": "Unit 2: Café & Daily Food",
+      "description": "Order coffee, choose pastries, and ask for the check naturally.",
+      "themeColor": "#1CB0F6",
+      "guidebookSummary": "In Spanish cafés, \"Quisiera...\" (I would like) or \"Para mí...\" (For me) is polite and natural. Remember \"el\" (masculine) for café/té and \"la\" (feminine) for cuenta/agua.",
+      "keyPhrases": [
+        {
+          "phrase": "Un café con leche, por favor",
+          "translation": "A coffee with milk, please"
+        },
+        {
+          "phrase": "Quisiera un vaso de agua",
+          "translation": "I would like a glass of water"
+        },
+        {
+          "phrase": "La cuenta, por favor",
+          "translation": "The bill, please"
+        },
+        {
+          "phrase": "Está delicioso",
+          "translation": "It is delicious"
+        }
+      ]
+    },
+    {
+      "id": "es-u3",
+      "courseId": "es-en",
+      "orderIndex": 3,
+      "title": "Unit 3: Around Town & Travel",
+      "description": "Ask for directions, catch trains, and check into your hotel.",
+      "themeColor": "#CE82FF",
+      "guidebookSummary": "Use \"¿Dónde está...?\" to ask where a single place is. Pairing it with \"a la izquierda\" (to the left) or \"a la derecha\" (to the right) unlocks confident city navigation.",
+      "keyPhrases": [
+        {
+          "phrase": "¿Dónde está la estación?",
+          "translation": "Where is the station?"
+        },
+        {
+          "phrase": "A la derecha / izquierda",
+          "translation": "To the right / left"
+        },
+        {
+          "phrase": "Tengo una reserva",
+          "translation": "I have a reservation"
+        },
+        {
+          "phrase": "Necesito un boleto",
+          "translation": "I need a ticket"
+        }
+      ]
+    },
+    {
+      "id": "fr-u1",
+      "courseId": "fr-en",
+      "orderIndex": 1,
+      "title": "Unit 1: Bonjour & Politeness",
+      "description": "Greet people warmly and navigate polite French conversation.",
+      "themeColor": "#1CB0F6",
+      "guidebookSummary": "Always begin interactions in France with \"Bonjour\" (daytime) or \"Bonsoir\" (evening). Adding \"s'il vous plaît\" makes every request courteous.",
+      "keyPhrases": [
+        {
+          "phrase": "Bonjour, comment allez-vous ?",
+          "translation": "Hello, how are you?",
+          "note": "Polite form"
+        },
+        {
+          "phrase": "Je m’appelle...",
+          "translation": "My name is..."
+        },
+        {
+          "phrase": "Merci beaucoup",
+          "translation": "Thank you very much"
+        }
+      ]
+    },
+    {
+      "id": "fr-u2",
+      "courseId": "fr-en",
+      "orderIndex": 2,
+      "title": "Unit 2: Boulangerie & Bistro",
+      "description": "Order croissants, coffee, and ask prices in a French café.",
+      "themeColor": "#FF9600",
+      "guidebookSummary": "\"Je voudrais...\" (I would like) is your golden phrase at any boulangerie. Notice how \"un croissant\" is masculine while \"une baguette\" is feminine.",
+      "keyPhrases": [
+        {
+          "phrase": "Je voudrais un croissant",
+          "translation": "I would like a croissant"
+        },
+        {
+          "phrase": "L'addition, s'il vous plaît",
+          "translation": "The check, please"
+        },
+        {
+          "phrase": "C’est combien ?",
+          "translation": "How much is it?"
+        }
+      ]
+    },
+    {
+      "id": "ja-u1",
+      "courseId": "ja-en",
+      "orderIndex": 1,
+      "title": "Unit 1: Polite Greetings & Basics",
+      "description": "Learn essential greetings, introductions, and polite expressions.",
+      "themeColor": "#CE82FF",
+      "guidebookSummary": "Polite Japanese ends sentences with \"-masu\" or \"-desu\". \"Sumimasen\" works both as \"Excuse me\" and a polite \"I am sorry\".",
+      "keyPhrases": [
+        {
+          "phrase": "こんにちは (Konnichiwa)",
+          "translation": "Hello / Good afternoon"
+        },
+        {
+          "phrase": "ありがとうございます (Arigatō gozaimasu)",
+          "translation": "Thank you very much"
+        },
+        {
+          "phrase": "すみません (Sumimasen)",
+          "translation": "Excuse me / Sorry"
+        }
+      ]
+    },
+    {
+      "id": "de-u1",
+      "courseId": "de-en",
+      "orderIndex": 1,
+      "title": "Unit 1: Hallo & Everyday Basics",
+      "description": "Say hello, introduce yourself, and order your first German coffee.",
+      "themeColor": "#FF9600",
+      "guidebookSummary": "German capitalizes all nouns! Notice \"der Kaffee\" (coffee) and \"das Wasser\" (water). \"Danke schön\" is a friendly way to thank someone.",
+      "keyPhrases": [
+        {
+          "phrase": "Guten Morgen",
+          "translation": "Good morning"
+        },
+        {
+          "phrase": "Wie heißt du?",
+          "translation": "What is your name?"
+        },
+        {
+          "phrase": "Einen Kaffee, bitte",
+          "translation": "A coffee, please"
+        }
+      ]
+    }
+  ],
+  "LESSONS": [
+    {
+      "id": "es-u1-l1",
+      "unitId": "es-u1",
+      "courseId": "es-en",
+      "orderIndex": 1,
+      "title": "Hello & Goodbye",
+      "description": "Basic greetings for morning, afternoon, and night.",
+      "xpReward": 15,
+      "estimatedMinutes": 3,
+      "exerciseCount": 5
+    },
+    {
+      "id": "es-u1-l2",
+      "unitId": "es-u1",
+      "courseId": "es-en",
+      "orderIndex": 2,
+      "title": "Polite Expressions",
+      "description": "Please, thank you, excuse me, and sorry.",
+      "xpReward": 15,
+      "estimatedMinutes": 3,
+      "exerciseCount": 5
+    },
+    {
+      "id": "es-u1-l3",
+      "unitId": "es-u1",
+      "courseId": "es-en",
+      "orderIndex": 3,
+      "title": "Introductions",
+      "description": "Share your name and ask how someone is doing.",
+      "xpReward": 20,
+      "estimatedMinutes": 4,
+      "exerciseCount": 5
+    },
+    {
+      "id": "es-u1-l4",
+      "unitId": "es-u1",
+      "courseId": "es-en",
+      "orderIndex": 4,
+      "title": "Unit 1 Review",
+      "description": "Combine greetings, names, and polite phrases.",
+      "xpReward": 25,
+      "estimatedMinutes": 4,
+      "exerciseCount": 5
+    },
+    {
+      "id": "es-u2-l1",
+      "unitId": "es-u2",
+      "courseId": "es-en",
+      "orderIndex": 1,
+      "title": "Ordering Drinks",
+      "description": "Coffee, tea, water, and orange juice.",
+      "xpReward": 20,
+      "estimatedMinutes": 3,
+      "exerciseCount": 5
+    },
+    {
+      "id": "es-u2-l2",
+      "unitId": "es-u2",
+      "courseId": "es-en",
+      "orderIndex": 2,
+      "title": "Bakery & Snacks",
+      "description": "Bread, fruit, cheese, and simple requests.",
+      "xpReward": 20,
+      "estimatedMinutes": 4,
+      "exerciseCount": 5
+    },
+    {
+      "id": "es-u2-l3",
+      "unitId": "es-u2",
+      "courseId": "es-en",
+      "orderIndex": 3,
+      "title": "Asking for the Bill",
+      "description": "Polite phrases for paying at a café.",
+      "xpReward": 20,
+      "estimatedMinutes": 4,
+      "exerciseCount": 5
+    },
+    {
+      "id": "es-u2-l4",
+      "unitId": "es-u2",
+      "courseId": "es-en",
+      "orderIndex": 4,
+      "title": "Unit 2 Café Checkpoint",
+      "description": "Full café conversation challenge.",
+      "xpReward": 25,
+      "estimatedMinutes": 4,
+      "exerciseCount": 5
+    },
+    {
+      "id": "es-u3-l1",
+      "unitId": "es-u3",
+      "courseId": "es-en",
+      "orderIndex": 1,
+      "title": "City Places",
+      "description": "Station, museum, hotel, and airport.",
+      "xpReward": 20,
+      "estimatedMinutes": 3,
+      "exerciseCount": 5
+    },
+    {
+      "id": "es-u3-l2",
+      "unitId": "es-u3",
+      "courseId": "es-en",
+      "orderIndex": 2,
+      "title": "Left & Right",
+      "description": "Ask where places are and follow directions.",
+      "xpReward": 20,
+      "estimatedMinutes": 4,
+      "exerciseCount": 5
+    },
+    {
+      "id": "es-u3-l3",
+      "unitId": "es-u3",
+      "courseId": "es-en",
+      "orderIndex": 3,
+      "title": "Hotel Check-In",
+      "description": "Reservations, room keys, and Wi-Fi.",
+      "xpReward": 20,
+      "estimatedMinutes": 4,
+      "exerciseCount": 5
+    },
+    {
+      "id": "es-u3-l4",
+      "unitId": "es-u3",
+      "courseId": "es-en",
+      "orderIndex": 4,
+      "title": "Travel Mastery",
+      "description": "Navigate a full Spanish travel day.",
+      "xpReward": 30,
+      "estimatedMinutes": 5,
+      "exerciseCount": 5
+    },
+    {
+      "id": "fr-u1-l1",
+      "unitId": "fr-u1",
+      "courseId": "fr-en",
+      "orderIndex": 1,
+      "title": "Bonjour & Salut",
+      "description": "Warm French greetings and farewells.",
+      "xpReward": 15,
+      "estimatedMinutes": 3,
+      "exerciseCount": 5
+    },
+    {
+      "id": "fr-u1-l2",
+      "unitId": "fr-u1",
+      "courseId": "fr-en",
+      "orderIndex": 2,
+      "title": "Merci & Politeness",
+      "description": "Say please, thank you, and excuse me.",
+      "xpReward": 15,
+      "estimatedMinutes": 3,
+      "exerciseCount": 5
+    },
+    {
+      "id": "fr-u1-l3",
+      "unitId": "fr-u1",
+      "courseId": "fr-en",
+      "orderIndex": 3,
+      "title": "Introducing Yourself",
+      "description": "Share your name and ask how someone feels.",
+      "xpReward": 20,
+      "estimatedMinutes": 4,
+      "exerciseCount": 5
+    },
+    {
+      "id": "fr-u2-l1",
+      "unitId": "fr-u2",
+      "courseId": "fr-en",
+      "orderIndex": 1,
+      "title": "Morning Pastries",
+      "description": "Order croissants and baguettes.",
+      "xpReward": 20,
+      "estimatedMinutes": 3,
+      "exerciseCount": 5
+    },
+    {
+      "id": "fr-u2-l2",
+      "unitId": "fr-u2",
+      "courseId": "fr-en",
+      "orderIndex": 2,
+      "title": "Café Drinks",
+      "description": "Coffee, tea, and water at a terrace.",
+      "xpReward": 20,
+      "estimatedMinutes": 4,
+      "exerciseCount": 5
+    },
+    {
+      "id": "fr-u2-l3",
+      "unitId": "fr-u2",
+      "courseId": "fr-en",
+      "orderIndex": 3,
+      "title": "Paying the Check",
+      "description": "Ask prices and request the bill.",
+      "xpReward": 25,
+      "estimatedMinutes": 4,
+      "exerciseCount": 5
+    },
+    {
+      "id": "ja-u1-l1",
+      "unitId": "ja-u1",
+      "courseId": "ja-en",
+      "orderIndex": 1,
+      "title": "First Greetings",
+      "description": "Konnichiwa, ohayō, and sayōnara.",
+      "xpReward": 15,
+      "estimatedMinutes": 3,
+      "exerciseCount": 5
+    },
+    {
+      "id": "ja-u1-l2",
+      "unitId": "ja-u1",
+      "courseId": "ja-en",
+      "orderIndex": 2,
+      "title": "Polite Gratitude",
+      "description": "Arigatō gozaimasu and sumimasen.",
+      "xpReward": 20,
+      "estimatedMinutes": 3,
+      "exerciseCount": 5
+    },
+    {
+      "id": "ja-u1-l3",
+      "unitId": "ja-u1",
+      "courseId": "ja-en",
+      "orderIndex": 3,
+      "title": "Nice to Meet You",
+      "description": "Hajimemashite and introducing yourself.",
+      "xpReward": 25,
+      "estimatedMinutes": 4,
+      "exerciseCount": 5
+    },
+    {
+      "id": "de-u1-l1",
+      "unitId": "de-u1",
+      "courseId": "de-en",
+      "orderIndex": 1,
+      "title": "Hallo & Tschüss",
+      "description": "Everyday German greetings.",
+      "xpReward": 15,
+      "estimatedMinutes": 3,
+      "exerciseCount": 5
+    },
+    {
+      "id": "de-u1-l2",
+      "unitId": "de-u1",
+      "courseId": "de-en",
+      "orderIndex": 2,
+      "title": "Bitte & Danke",
+      "description": "Polite phrases and introductions.",
+      "xpReward": 20,
+      "estimatedMinutes": 3,
+      "exerciseCount": 5
+    },
+    {
+      "id": "de-u1-l3",
+      "unitId": "de-u1",
+      "courseId": "de-en",
+      "orderIndex": 3,
+      "title": "Coffee & Water",
+      "description": "Order drinks politely in German.",
+      "xpReward": 25,
+      "estimatedMinutes": 4,
+      "exerciseCount": 5
+    }
+  ],
+  "EXERCISES": [
+    {
+      "id": "es-u1-l1-e1",
+      "lessonId": "es-u1-l1",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "How do you say \"Hello\" in Spanish?",
+      "sourceText": "Hello",
+      "targetLang": "es-ES",
+      "correctAnswer": "Hola",
+      "explanation": "\"Hola\" is the universal Spanish greeting used at any time of day. The \"h\" is silent!",
+      "options": [
+        {
+          "id": "es-u1-l1-e1-opt-1",
+          "exerciseId": "es-u1-l1-e1",
+          "text": "Hola",
+          "isCorrect": true,
+          "orderIndex": 1,
+          "audioText": "Hola"
+        },
+        {
+          "id": "es-u1-l1-e1-opt-2",
+          "exerciseId": "es-u1-l1-e1",
+          "text": "Adiós",
+          "isCorrect": false,
+          "orderIndex": 2,
+          "audioText": "Adiós"
+        },
+        {
+          "id": "es-u1-l1-e1-opt-3",
+          "exerciseId": "es-u1-l1-e1",
+          "text": "Gracias",
+          "isCorrect": false,
+          "orderIndex": 3,
+          "audioText": "Gracias"
+        },
+        {
+          "id": "es-u1-l1-e1-opt-4",
+          "exerciseId": "es-u1-l1-e1",
+          "text": "Agua",
+          "isCorrect": false,
+          "orderIndex": 4,
+          "audioText": "Agua"
+        }
+      ]
+    },
+    {
+      "id": "es-u1-l1-e2",
+      "lessonId": "es-u1-l1",
+      "orderIndex": 2,
+      "type": "word_bank",
+      "prompt": "Translate this phrase into English:",
+      "sourceText": "Buenos días",
+      "targetLang": "es-ES",
+      "correctAnswer": "Good morning",
+      "explanation": "\"Buenos días\" literally translates to \"good days\" and means \"Good morning\".",
+      "options": [
+        {
+          "id": "es-u1-l1-e2-opt-1",
+          "exerciseId": "es-u1-l1-e2",
+          "text": "Good",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u1-l1-e2-opt-2",
+          "exerciseId": "es-u1-l1-e2",
+          "text": "morning",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u1-l1-e2-opt-3",
+          "exerciseId": "es-u1-l1-e2",
+          "text": "night",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u1-l1-e2-opt-4",
+          "exerciseId": "es-u1-l1-e2",
+          "text": "Goodbye",
+          "isCorrect": false,
+          "orderIndex": 4
+        },
+        {
+          "id": "es-u1-l1-e2-opt-5",
+          "exerciseId": "es-u1-l1-e2",
+          "text": "please",
+          "isCorrect": false,
+          "orderIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "es-u1-l1-e3",
+      "lessonId": "es-u1-l1",
+      "orderIndex": 3,
+      "type": "listening",
+      "prompt": "Listen carefully and choose what you hear:",
+      "sourceText": "Buenas noches",
+      "targetLang": "es-ES",
+      "correctAnswer": "Buenas noches",
+      "hint": "Used when saying good evening or good night.",
+      "explanation": "\"Buenas noches\" means \"Good evening\" or \"Good night\". Notice \"buenas\" matches the feminine noun \"noches\".",
+      "options": [
+        {
+          "id": "es-u1-l1-e3-opt-1",
+          "exerciseId": "es-u1-l1-e3",
+          "text": "Buenas noches",
+          "translation": "Good night",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u1-l1-e3-opt-2",
+          "exerciseId": "es-u1-l1-e3",
+          "text": "Buenos días",
+          "translation": "Good morning",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u1-l1-e3-opt-3",
+          "exerciseId": "es-u1-l1-e3",
+          "text": "Buenas tardes",
+          "translation": "Good afternoon",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u1-l1-e3-opt-4",
+          "exerciseId": "es-u1-l1-e3",
+          "text": "Hasta luego",
+          "translation": "See you later",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u1-l1-e4",
+      "lessonId": "es-u1-l1",
+      "orderIndex": 4,
+      "type": "matching_pairs",
+      "prompt": "Tap the matching Spanish and English pairs:",
+      "correctAnswer": "matched",
+      "explanation": "Pairing greetings with their meanings strengthens fast recall in real conversations.",
+      "options": [
+        {
+          "id": "es-u1-l1-e4-opt-1",
+          "exerciseId": "es-u1-l1-e4",
+          "text": "Hola",
+          "matchPairKey": "hello",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u1-l1-e4-opt-2",
+          "exerciseId": "es-u1-l1-e4",
+          "text": "Hello",
+          "matchPairKey": "hello",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u1-l1-e4-opt-3",
+          "exerciseId": "es-u1-l1-e4",
+          "text": "Adiós",
+          "matchPairKey": "bye",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u1-l1-e4-opt-4",
+          "exerciseId": "es-u1-l1-e4",
+          "text": "Goodbye",
+          "matchPairKey": "bye",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "es-u1-l1-e4-opt-5",
+          "exerciseId": "es-u1-l1-e4",
+          "text": "Buenas tardes",
+          "matchPairKey": "afternoon",
+          "isCorrect": true,
+          "orderIndex": 5
+        },
+        {
+          "id": "es-u1-l1-e4-opt-6",
+          "exerciseId": "es-u1-l1-e4",
+          "text": "Good afternoon",
+          "matchPairKey": "afternoon",
+          "isCorrect": true,
+          "orderIndex": 6
+        },
+        {
+          "id": "es-u1-l1-e4-opt-7",
+          "exerciseId": "es-u1-l1-e4",
+          "text": "Hasta luego",
+          "matchPairKey": "later",
+          "isCorrect": true,
+          "orderIndex": 7
+        },
+        {
+          "id": "es-u1-l1-e4-opt-8",
+          "exerciseId": "es-u1-l1-e4",
+          "text": "See you later",
+          "matchPairKey": "later",
+          "isCorrect": true,
+          "orderIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "es-u1-l1-e5",
+      "lessonId": "es-u1-l1",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Type the English meaning of:",
+      "sourceText": "Adiós, hasta mañana",
+      "targetLang": "es-ES",
+      "correctAnswer": "Goodbye, see you tomorrow",
+      "acceptedAnswers": [
+        "Goodbye see you tomorrow",
+        "Bye, see you tomorrow",
+        "Bye see you tomorrow"
+      ],
+      "hint": "\"Mañana\" means tomorrow.",
+      "explanation": "\"Adiós\" is \"Goodbye\" and \"hasta mañana\" literally means \"until tomorrow\" (\"see you tomorrow\").",
+      "options": []
+    },
+    {
+      "id": "es-u1-l2-e1",
+      "lessonId": "es-u1-l2",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "Which expression means \"Please\"?",
+      "sourceText": "Please",
+      "targetLang": "es-ES",
+      "correctAnswer": "Por favor",
+      "explanation": "\"Por favor\" literally means \"for favor\" and is used just like \"please\" in English.",
+      "options": [
+        {
+          "id": "es-u1-l2-e1-opt-1",
+          "exerciseId": "es-u1-l2-e1",
+          "text": "Por favor",
+          "isCorrect": true,
+          "orderIndex": 1,
+          "audioText": "Por favor"
+        },
+        {
+          "id": "es-u1-l2-e1-opt-2",
+          "exerciseId": "es-u1-l2-e1",
+          "text": "De nada",
+          "isCorrect": false,
+          "orderIndex": 2,
+          "audioText": "De nada"
+        },
+        {
+          "id": "es-u1-l2-e1-opt-3",
+          "exerciseId": "es-u1-l2-e1",
+          "text": "Lo siento",
+          "isCorrect": false,
+          "orderIndex": 3,
+          "audioText": "Lo siento"
+        },
+        {
+          "id": "es-u1-l2-e1-opt-4",
+          "exerciseId": "es-u1-l2-e1",
+          "text": "Buenos días",
+          "isCorrect": false,
+          "orderIndex": 4,
+          "audioText": "Buenos días"
+        }
+      ]
+    },
+    {
+      "id": "es-u1-l2-e2",
+      "lessonId": "es-u1-l2",
+      "orderIndex": 2,
+      "type": "fill_blank",
+      "prompt": "Complete the sentence: \"Muchas ______, amigo.\" (Thank you very much, friend.)",
+      "sourceText": "Muchas ______, amigo.",
+      "targetLang": "es-ES",
+      "correctAnswer": "gracias",
+      "acceptedAnswers": [
+        "gracias"
+      ],
+      "hint": "Starts with \"g\" and means thanks.",
+      "explanation": "\"Muchas gracias\" means \"Thank you very much\" (literally \"many thanks\").",
+      "options": [
+        {
+          "id": "es-u1-l2-e2-opt-1",
+          "exerciseId": "es-u1-l2-e2",
+          "text": "gracias",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u1-l2-e2-opt-2",
+          "exerciseId": "es-u1-l2-e2",
+          "text": "noches",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u1-l2-e2-opt-3",
+          "exerciseId": "es-u1-l2-e2",
+          "text": "perdón",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u1-l2-e2-opt-4",
+          "exerciseId": "es-u1-l2-e2",
+          "text": "tardes",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u1-l2-e3",
+      "lessonId": "es-u1-l2",
+      "orderIndex": 3,
+      "type": "word_bank",
+      "prompt": "Translate into Spanish:",
+      "sourceText": "You're welcome",
+      "targetLang": "es-ES",
+      "correctAnswer": "De nada",
+      "explanation": "\"De nada\" literally translates to \"of nothing\" and is the standard response to \"Gracias\".",
+      "options": [
+        {
+          "id": "es-u1-l2-e3-opt-1",
+          "exerciseId": "es-u1-l2-e3",
+          "text": "De",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u1-l2-e3-opt-2",
+          "exerciseId": "es-u1-l2-e3",
+          "text": "nada",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u1-l2-e3-opt-3",
+          "exerciseId": "es-u1-l2-e3",
+          "text": "Por",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u1-l2-e3-opt-4",
+          "exerciseId": "es-u1-l2-e3",
+          "text": "favor",
+          "isCorrect": false,
+          "orderIndex": 4
+        },
+        {
+          "id": "es-u1-l2-e3-opt-5",
+          "exerciseId": "es-u1-l2-e3",
+          "text": "sí",
+          "isCorrect": false,
+          "orderIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "es-u1-l2-e4",
+      "lessonId": "es-u1-l2",
+      "orderIndex": 4,
+      "type": "listening",
+      "prompt": "Listen and select the phrase you hear:",
+      "sourceText": "Lo siento mucho",
+      "targetLang": "es-ES",
+      "correctAnswer": "Lo siento mucho",
+      "hint": "Used to apologize sincerely.",
+      "explanation": "\"Lo siento mucho\" means \"I am very sorry\".",
+      "options": [
+        {
+          "id": "es-u1-l2-e4-opt-1",
+          "exerciseId": "es-u1-l2-e4",
+          "text": "Lo siento mucho",
+          "translation": "I am very sorry",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u1-l2-e4-opt-2",
+          "exerciseId": "es-u1-l2-e4",
+          "text": "Mucho gusto",
+          "translation": "Nice to meet you",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u1-l2-e4-opt-3",
+          "exerciseId": "es-u1-l2-e4",
+          "text": "Muchas gracias",
+          "translation": "Thank you very much",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u1-l2-e4-opt-4",
+          "exerciseId": "es-u1-l2-e4",
+          "text": "Con permiso",
+          "translation": "Excuse me (passing by)",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u1-l2-e5",
+      "lessonId": "es-u1-l2",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "Disculpe, por favor",
+      "targetLang": "es-ES",
+      "correctAnswer": "Excuse me, please",
+      "acceptedAnswers": [
+        "Excuse me please",
+        "Sorry, please",
+        "Pardon me, please"
+      ],
+      "explanation": "\"Disculpe\" is a polite way to get someone’s attention (\"Excuse me\").",
+      "options": []
+    },
+    {
+      "id": "es-u1-l3-e1",
+      "lessonId": "es-u1-l3",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "How do you ask \"How are you?\" informally in Spanish?",
+      "sourceText": "How are you?",
+      "targetLang": "es-ES",
+      "correctAnswer": "¿Cómo estás?",
+      "explanation": "\"¿Cómo estás?\" uses the informal \"tú\" form of \"estar\" (to be).",
+      "options": [
+        {
+          "id": "es-u1-l3-e1-opt-1",
+          "exerciseId": "es-u1-l3-e1",
+          "text": "¿Cómo estás?",
+          "isCorrect": true,
+          "orderIndex": 1,
+          "audioText": "¿Cómo estás?"
+        },
+        {
+          "id": "es-u1-l3-e1-opt-2",
+          "exerciseId": "es-u1-l3-e1",
+          "text": "¿Cómo te llamas?",
+          "isCorrect": false,
+          "orderIndex": 2,
+          "audioText": "¿Cómo te llamas?"
+        },
+        {
+          "id": "es-u1-l3-e1-opt-3",
+          "exerciseId": "es-u1-l3-e1",
+          "text": "¿Dónde está?",
+          "isCorrect": false,
+          "orderIndex": 3,
+          "audioText": "¿Dónde está?"
+        },
+        {
+          "id": "es-u1-l3-e1-opt-4",
+          "exerciseId": "es-u1-l3-e1",
+          "text": "¿Cuánto cuesta?",
+          "isCorrect": false,
+          "orderIndex": 4,
+          "audioText": "¿Cuánto cuesta?"
+        }
+      ]
+    },
+    {
+      "id": "es-u1-l3-e2",
+      "lessonId": "es-u1-l3",
+      "orderIndex": 2,
+      "type": "word_bank",
+      "prompt": "Build the Spanish sentence for \"My name is Maya\":",
+      "sourceText": "My name is Maya",
+      "targetLang": "es-ES",
+      "correctAnswer": "Me llamo Maya",
+      "explanation": "\"Me llamo...\" literally means \"I call myself...\" and is the most natural way to share your name.",
+      "options": [
+        {
+          "id": "es-u1-l3-e2-opt-1",
+          "exerciseId": "es-u1-l3-e2",
+          "text": "Me",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u1-l3-e2-opt-2",
+          "exerciseId": "es-u1-l3-e2",
+          "text": "llamo",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u1-l3-e2-opt-3",
+          "exerciseId": "es-u1-l3-e2",
+          "text": "Maya",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u1-l3-e2-opt-4",
+          "exerciseId": "es-u1-l3-e2",
+          "text": "estoy",
+          "isCorrect": false,
+          "orderIndex": 4
+        },
+        {
+          "id": "es-u1-l3-e2-opt-5",
+          "exerciseId": "es-u1-l3-e2",
+          "text": "bien",
+          "isCorrect": false,
+          "orderIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "es-u1-l3-e3",
+      "lessonId": "es-u1-l3",
+      "orderIndex": 3,
+      "type": "fill_blank",
+      "prompt": "Complete the reply: \"Estoy muy ______, gracias.\" (I am very well, thanks.)",
+      "sourceText": "Estoy muy ______, gracias.",
+      "targetLang": "es-ES",
+      "correctAnswer": "bien",
+      "acceptedAnswers": [
+        "bien"
+      ],
+      "explanation": "\"Estoy muy bien\" means \"I am very well\".",
+      "options": [
+        {
+          "id": "es-u1-l3-e3-opt-1",
+          "exerciseId": "es-u1-l3-e3",
+          "text": "bien",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u1-l3-e3-opt-2",
+          "exerciseId": "es-u1-l3-e3",
+          "text": "llamo",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u1-l3-e3-opt-3",
+          "exerciseId": "es-u1-l3-e3",
+          "text": "gusto",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u1-l3-e3-opt-4",
+          "exerciseId": "es-u1-l3-e3",
+          "text": "hola",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u1-l3-e4",
+      "lessonId": "es-u1-l3",
+      "orderIndex": 4,
+      "type": "matching_pairs",
+      "prompt": "Match each introduction phrase:",
+      "correctAnswer": "matched",
+      "explanation": "Knowing both questions and answers helps you sustain your first Spanish conversation.",
+      "options": [
+        {
+          "id": "es-u1-l3-e4-opt-1",
+          "exerciseId": "es-u1-l3-e4",
+          "text": "Mucho gusto",
+          "matchPairKey": "nice",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u1-l3-e4-opt-2",
+          "exerciseId": "es-u1-l3-e4",
+          "text": "Nice to meet you",
+          "matchPairKey": "nice",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u1-l3-e4-opt-3",
+          "exerciseId": "es-u1-l3-e4",
+          "text": "¿Y tú?",
+          "matchPairKey": "andyou",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u1-l3-e4-opt-4",
+          "exerciseId": "es-u1-l3-e4",
+          "text": "And you?",
+          "matchPairKey": "andyou",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "es-u1-l3-e4-opt-5",
+          "exerciseId": "es-u1-l3-e4",
+          "text": "Soy de España",
+          "matchPairKey": "spain",
+          "isCorrect": true,
+          "orderIndex": 5
+        },
+        {
+          "id": "es-u1-l3-e4-opt-6",
+          "exerciseId": "es-u1-l3-e4",
+          "text": "I am from Spain",
+          "matchPairKey": "spain",
+          "isCorrect": true,
+          "orderIndex": 6
+        },
+        {
+          "id": "es-u1-l3-e4-opt-7",
+          "exerciseId": "es-u1-l3-e4",
+          "text": "¿Cómo te llamas?",
+          "matchPairKey": "name",
+          "isCorrect": true,
+          "orderIndex": 7
+        },
+        {
+          "id": "es-u1-l3-e4-opt-8",
+          "exerciseId": "es-u1-l3-e4",
+          "text": "What is your name?",
+          "matchPairKey": "name",
+          "isCorrect": true,
+          "orderIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "es-u1-l3-e5",
+      "lessonId": "es-u1-l3",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "Hola, soy Carlos, mucho gusto",
+      "targetLang": "es-ES",
+      "correctAnswer": "Hello, I am Carlos, nice to meet you",
+      "acceptedAnswers": [
+        "Hello I am Carlos nice to meet you",
+        "Hi, I'm Carlos, nice to meet you",
+        "Hello, I’m Carlos, nice to meet you",
+        "Hi I am Carlos nice to meet you"
+      ],
+      "explanation": "\"Soy\" means \"I am\" (from the verb \"ser\"), followed by \"mucho gusto\" (\"nice to meet you\").",
+      "options": []
+    },
+    {
+      "id": "es-u1-l4-e1",
+      "lessonId": "es-u1-l4",
+      "orderIndex": 1,
+      "type": "listening",
+      "prompt": "Listen to the greeting and pick the matching English meaning:",
+      "sourceText": "Buenos días, ¿cómo estás?",
+      "targetLang": "es-ES",
+      "correctAnswer": "Good morning, how are you?",
+      "explanation": "Combines the morning greeting \"Buenos días\" with \"¿cómo estás?\".",
+      "options": [
+        {
+          "id": "es-u1-l4-e1-opt-1",
+          "exerciseId": "es-u1-l4-e1",
+          "text": "Good morning, how are you?",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u1-l4-e1-opt-2",
+          "exerciseId": "es-u1-l4-e1",
+          "text": "Good night, see you later.",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u1-l4-e1-opt-3",
+          "exerciseId": "es-u1-l4-e1",
+          "text": "Excuse me, what is your name?",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u1-l4-e1-opt-4",
+          "exerciseId": "es-u1-l4-e1",
+          "text": "I am very well, thank you.",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u1-l4-e2",
+      "lessonId": "es-u1-l4",
+      "orderIndex": 2,
+      "type": "word_bank",
+      "prompt": "Translate into Spanish: \"Yes, thank you very much\"",
+      "sourceText": "Yes, thank you very much",
+      "targetLang": "es-ES",
+      "correctAnswer": "Sí muchas gracias",
+      "explanation": "\"Sí\" (with an accent mark) means \"yes\", whereas \"si\" without an accent means \"if\".",
+      "options": [
+        {
+          "id": "es-u1-l4-e2-opt-1",
+          "exerciseId": "es-u1-l4-e2",
+          "text": "Sí",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u1-l4-e2-opt-2",
+          "exerciseId": "es-u1-l4-e2",
+          "text": "muchas",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u1-l4-e2-opt-3",
+          "exerciseId": "es-u1-l4-e2",
+          "text": "gracias",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u1-l4-e2-opt-4",
+          "exerciseId": "es-u1-l4-e2",
+          "text": "no",
+          "isCorrect": false,
+          "orderIndex": 4
+        },
+        {
+          "id": "es-u1-l4-e2-opt-5",
+          "exerciseId": "es-u1-l4-e2",
+          "text": "nada",
+          "isCorrect": false,
+          "orderIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "es-u1-l4-e3",
+      "lessonId": "es-u1-l4",
+      "orderIndex": 3,
+      "type": "fill_blank",
+      "prompt": "Complete: \"Encantado de ______.\" (Pleased to meet you.)",
+      "sourceText": "Encantado de ______.",
+      "targetLang": "es-ES",
+      "correctAnswer": "conocerte",
+      "acceptedAnswers": [
+        "conocerte"
+      ],
+      "explanation": "\"Encantado/a de conocerte\" is a warm variation of \"Nice to meet you\".",
+      "options": [
+        {
+          "id": "es-u1-l4-e3-opt-1",
+          "exerciseId": "es-u1-l4-e3",
+          "text": "conocerte",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u1-l4-e3-opt-2",
+          "exerciseId": "es-u1-l4-e3",
+          "text": "llamo",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u1-l4-e3-opt-3",
+          "exerciseId": "es-u1-l4-e3",
+          "text": "favor",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u1-l4-e3-opt-4",
+          "exerciseId": "es-u1-l4-e3",
+          "text": "mañana",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u1-l4-e4",
+      "lessonId": "es-u1-l4",
+      "orderIndex": 4,
+      "type": "multiple_choice",
+      "prompt": "Someone says \"Muchas gracias\". What is the best reply?",
+      "sourceText": "Muchas gracias",
+      "targetLang": "es-ES",
+      "correctAnswer": "De nada",
+      "explanation": "\"De nada\" (\"You're welcome\") is the polite reply to thanks.",
+      "options": [
+        {
+          "id": "es-u1-l4-e4-opt-1",
+          "exerciseId": "es-u1-l4-e4",
+          "text": "De nada",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u1-l4-e4-opt-2",
+          "exerciseId": "es-u1-l4-e4",
+          "text": "Lo siento",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u1-l4-e4-opt-3",
+          "exerciseId": "es-u1-l4-e4",
+          "text": "Adiós",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u1-l4-e4-opt-4",
+          "exerciseId": "es-u1-l4-e4",
+          "text": "Buenas noches",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u1-l4-e5",
+      "lessonId": "es-u1-l4",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into Spanish:",
+      "sourceText": "Good afternoon, my name is Ana",
+      "targetLang": "es-ES",
+      "correctAnswer": "Buenas tardes, me llamo Ana",
+      "acceptedAnswers": [
+        "Buenas tardes me llamo Ana",
+        "Buenas tardes, soy Ana"
+      ],
+      "explanation": "\"Buenas tardes\" = Good afternoon; \"me llamo Ana\" = my name is Ana.",
+      "options": []
+    },
+    {
+      "id": "es-u2-l1-e1",
+      "lessonId": "es-u2-l1",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "How do you say \"coffee with milk\" in Spanish?",
+      "sourceText": "coffee with milk",
+      "targetLang": "es-ES",
+      "correctAnswer": "café con leche",
+      "explanation": "\"Con\" means \"with\", and \"leche\" means \"milk\".",
+      "options": [
+        {
+          "id": "es-u2-l1-e1-opt-1",
+          "exerciseId": "es-u2-l1-e1",
+          "text": "café con leche",
+          "isCorrect": true,
+          "orderIndex": 1,
+          "audioText": "café con leche"
+        },
+        {
+          "id": "es-u2-l1-e1-opt-2",
+          "exerciseId": "es-u2-l1-e1",
+          "text": "té sin azúcar",
+          "isCorrect": false,
+          "orderIndex": 2,
+          "audioText": "té sin azúcar"
+        },
+        {
+          "id": "es-u2-l1-e1-opt-3",
+          "exerciseId": "es-u2-l1-e1",
+          "text": "jugo de naranja",
+          "isCorrect": false,
+          "orderIndex": 3,
+          "audioText": "jugo de naranja"
+        },
+        {
+          "id": "es-u2-l1-e1-opt-4",
+          "exerciseId": "es-u2-l1-e1",
+          "text": "vaso de agua",
+          "isCorrect": false,
+          "orderIndex": 4,
+          "audioText": "vaso de agua"
+        }
+      ]
+    },
+    {
+      "id": "es-u2-l1-e2",
+      "lessonId": "es-u2-l1",
+      "orderIndex": 2,
+      "type": "word_bank",
+      "prompt": "Translate into Spanish: \"A glass of water, please\"",
+      "sourceText": "A glass of water, please",
+      "targetLang": "es-ES",
+      "correctAnswer": "Un vaso de agua por favor",
+      "explanation": "\"Un vaso de...\" means \"A glass of...\".",
+      "options": [
+        {
+          "id": "es-u2-l1-e2-opt-1",
+          "exerciseId": "es-u2-l1-e2",
+          "text": "Un",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u2-l1-e2-opt-2",
+          "exerciseId": "es-u2-l1-e2",
+          "text": "vaso",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u2-l1-e2-opt-3",
+          "exerciseId": "es-u2-l1-e2",
+          "text": "de",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u2-l1-e2-opt-4",
+          "exerciseId": "es-u2-l1-e2",
+          "text": "agua",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "es-u2-l1-e2-opt-5",
+          "exerciseId": "es-u2-l1-e2",
+          "text": "por",
+          "isCorrect": true,
+          "orderIndex": 5
+        },
+        {
+          "id": "es-u2-l1-e2-opt-6",
+          "exerciseId": "es-u2-l1-e2",
+          "text": "favor",
+          "isCorrect": true,
+          "orderIndex": 6
+        },
+        {
+          "id": "es-u2-l1-e2-opt-7",
+          "exerciseId": "es-u2-l1-e2",
+          "text": "leche",
+          "isCorrect": false,
+          "orderIndex": 7
+        }
+      ]
+    },
+    {
+      "id": "es-u2-l1-e3",
+      "lessonId": "es-u2-l1",
+      "orderIndex": 3,
+      "type": "listening",
+      "prompt": "Listen to the café order:",
+      "sourceText": "Quisiera un té verde",
+      "targetLang": "es-ES",
+      "correctAnswer": "Quisiera un té verde",
+      "explanation": "\"Quisiera\" is a polite way to say \"I would like\".",
+      "options": [
+        {
+          "id": "es-u2-l1-e3-opt-1",
+          "exerciseId": "es-u2-l1-e3",
+          "text": "Quisiera un té verde",
+          "translation": "I would like a green tea",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u2-l1-e3-opt-2",
+          "exerciseId": "es-u2-l1-e3",
+          "text": "Quiero un café solo",
+          "translation": "I want a black coffee",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u2-l1-e3-opt-3",
+          "exerciseId": "es-u2-l1-e3",
+          "text": "Un vaso de leche",
+          "translation": "A glass of milk",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u2-l1-e3-opt-4",
+          "exerciseId": "es-u2-l1-e3",
+          "text": "La cuenta, por favor",
+          "translation": "The bill, please",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u2-l1-e4",
+      "lessonId": "es-u2-l1",
+      "orderIndex": 4,
+      "type": "matching_pairs",
+      "prompt": "Match each drink with its English meaning:",
+      "correctAnswer": "matched",
+      "explanation": "Essential beverage vocabulary for Spanish cafés and restaurants.",
+      "options": [
+        {
+          "id": "es-u2-l1-e4-opt-1",
+          "exerciseId": "es-u2-l1-e4",
+          "text": "El café",
+          "matchPairKey": "coffee",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u2-l1-e4-opt-2",
+          "exerciseId": "es-u2-l1-e4",
+          "text": "Coffee",
+          "matchPairKey": "coffee",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u2-l1-e4-opt-3",
+          "exerciseId": "es-u2-l1-e4",
+          "text": "El té",
+          "matchPairKey": "tea",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u2-l1-e4-opt-4",
+          "exerciseId": "es-u2-l1-e4",
+          "text": "Tea",
+          "matchPairKey": "tea",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "es-u2-l1-e4-opt-5",
+          "exerciseId": "es-u2-l1-e4",
+          "text": "El agua",
+          "matchPairKey": "water",
+          "isCorrect": true,
+          "orderIndex": 5
+        },
+        {
+          "id": "es-u2-l1-e4-opt-6",
+          "exerciseId": "es-u2-l1-e4",
+          "text": "Water",
+          "matchPairKey": "water",
+          "isCorrect": true,
+          "orderIndex": 6
+        },
+        {
+          "id": "es-u2-l1-e4-opt-7",
+          "exerciseId": "es-u2-l1-e4",
+          "text": "El jugo",
+          "matchPairKey": "juice",
+          "isCorrect": true,
+          "orderIndex": 7
+        },
+        {
+          "id": "es-u2-l1-e4-opt-8",
+          "exerciseId": "es-u2-l1-e4",
+          "text": "Juice",
+          "matchPairKey": "juice",
+          "isCorrect": true,
+          "orderIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "es-u2-l1-e5",
+      "lessonId": "es-u2-l1",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "Sin azúcar, por favor",
+      "targetLang": "es-ES",
+      "correctAnswer": "Without sugar, please",
+      "acceptedAnswers": [
+        "Without sugar please",
+        "No sugar, please",
+        "No sugar please"
+      ],
+      "explanation": "\"Sin\" means \"without\" and \"azúcar\" means \"sugar\".",
+      "options": []
+    },
+    {
+      "id": "es-u2-l2-e1",
+      "lessonId": "es-u2-l2",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "Which word means \"bread\"?",
+      "sourceText": "bread",
+      "targetLang": "es-ES",
+      "correctAnswer": "El pan",
+      "explanation": "\"El pan\" is bread; a bakery is a \"panadería\".",
+      "options": [
+        {
+          "id": "es-u2-l2-e1-opt-1",
+          "exerciseId": "es-u2-l2-e1",
+          "text": "El pan",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u2-l2-e1-opt-2",
+          "exerciseId": "es-u2-l2-e1",
+          "text": "El queso",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u2-l2-e1-opt-3",
+          "exerciseId": "es-u2-l2-e1",
+          "text": "La manzana",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u2-l2-e1-opt-4",
+          "exerciseId": "es-u2-l2-e1",
+          "text": "El pollo",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u2-l2-e2",
+      "lessonId": "es-u2-l2",
+      "orderIndex": 2,
+      "type": "word_bank",
+      "prompt": "Translate into English:",
+      "sourceText": "Quiero pan con queso",
+      "targetLang": "es-ES",
+      "correctAnswer": "I want bread with cheese",
+      "explanation": "\"Quiero\" = I want, \"pan con queso\" = bread with cheese.",
+      "options": [
+        {
+          "id": "es-u2-l2-e2-opt-1",
+          "exerciseId": "es-u2-l2-e2",
+          "text": "I",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u2-l2-e2-opt-2",
+          "exerciseId": "es-u2-l2-e2",
+          "text": "want",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u2-l2-e2-opt-3",
+          "exerciseId": "es-u2-l2-e2",
+          "text": "bread",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u2-l2-e2-opt-4",
+          "exerciseId": "es-u2-l2-e2",
+          "text": "with",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "es-u2-l2-e2-opt-5",
+          "exerciseId": "es-u2-l2-e2",
+          "text": "cheese",
+          "isCorrect": true,
+          "orderIndex": 5
+        },
+        {
+          "id": "es-u2-l2-e2-opt-6",
+          "exerciseId": "es-u2-l2-e2",
+          "text": "milk",
+          "isCorrect": false,
+          "orderIndex": 6
+        }
+      ]
+    },
+    {
+      "id": "es-u2-l2-e3",
+      "lessonId": "es-u2-l2",
+      "orderIndex": 3,
+      "type": "fill_blank",
+      "prompt": "Complete: \"La ______ es roja.\" (The apple is red.)",
+      "sourceText": "La ______ es roja.",
+      "targetLang": "es-ES",
+      "correctAnswer": "manzana",
+      "acceptedAnswers": [
+        "manzana"
+      ],
+      "explanation": "\"La manzana\" is feminine (\"apple\"), matching \"roja\".",
+      "options": [
+        {
+          "id": "es-u2-l2-e3-opt-1",
+          "exerciseId": "es-u2-l2-e3",
+          "text": "manzana",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u2-l2-e3-opt-2",
+          "exerciseId": "es-u2-l2-e3",
+          "text": "café",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u2-l2-e3-opt-3",
+          "exerciseId": "es-u2-l2-e3",
+          "text": "vaso",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u2-l2-e3-opt-4",
+          "exerciseId": "es-u2-l2-e3",
+          "text": "pan",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u2-l2-e4",
+      "lessonId": "es-u2-l2",
+      "orderIndex": 4,
+      "type": "listening",
+      "prompt": "Listen and select what the customer asks for:",
+      "sourceText": "Dos medialunas, por favor",
+      "targetLang": "es-ES",
+      "correctAnswer": "Dos medialunas, por favor",
+      "explanation": "\"Medialunas\" (literally half-moons) are sweet croissants popular across Spanish-speaking cafés.",
+      "options": [
+        {
+          "id": "es-u2-l2-e4-opt-1",
+          "exerciseId": "es-u2-l2-e4",
+          "text": "Dos medialunas, por favor",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u2-l2-e4-opt-2",
+          "exerciseId": "es-u2-l2-e4",
+          "text": "Tres manzanas verdes",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u2-l2-e4-opt-3",
+          "exerciseId": "es-u2-l2-e4",
+          "text": "Un sándwich de queso",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u2-l2-e4-opt-4",
+          "exerciseId": "es-u2-l2-e4",
+          "text": "Una botella de agua",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u2-l2-e5",
+      "lessonId": "es-u2-l2",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "El pan está caliente",
+      "targetLang": "es-ES",
+      "correctAnswer": "The bread is hot",
+      "acceptedAnswers": [
+        "The bread is warm",
+        "Bread is hot"
+      ],
+      "explanation": "\"Caliente\" means hot or warm for food.",
+      "options": []
+    },
+    {
+      "id": "es-u2-l3-e1",
+      "lessonId": "es-u2-l3",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "How do you ask for the check in Spanish?",
+      "sourceText": "The bill, please",
+      "targetLang": "es-ES",
+      "correctAnswer": "La cuenta, por favor",
+      "explanation": "\"La cuenta\" means the bill/check at a restaurant or café.",
+      "options": [
+        {
+          "id": "es-u2-l3-e1-opt-1",
+          "exerciseId": "es-u2-l3-e1",
+          "text": "La cuenta, por favor",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u2-l3-e1-opt-2",
+          "exerciseId": "es-u2-l3-e1",
+          "text": "La mesa, por favor",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u2-l3-e1-opt-3",
+          "exerciseId": "es-u2-l3-e1",
+          "text": "El menú, por favor",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u2-l3-e1-opt-4",
+          "exerciseId": "es-u2-l3-e1",
+          "text": "La cocina, por favor",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u2-l3-e2",
+      "lessonId": "es-u2-l3",
+      "orderIndex": 2,
+      "type": "word_bank",
+      "prompt": "Build the question: \"How much does it cost?\"",
+      "sourceText": "How much does it cost?",
+      "targetLang": "es-ES",
+      "correctAnswer": "Cuánto cuesta",
+      "explanation": "\"¿Cuánto cuesta?\" asks the price of a single item.",
+      "options": [
+        {
+          "id": "es-u2-l3-e2-opt-1",
+          "exerciseId": "es-u2-l3-e2",
+          "text": "Cuánto",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u2-l3-e2-opt-2",
+          "exerciseId": "es-u2-l3-e2",
+          "text": "cuesta",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u2-l3-e2-opt-3",
+          "exerciseId": "es-u2-l3-e2",
+          "text": "Dónde",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u2-l3-e2-opt-4",
+          "exerciseId": "es-u2-l3-e2",
+          "text": "está",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u2-l3-e3",
+      "lessonId": "es-u2-l3",
+      "orderIndex": 3,
+      "type": "fill_blank",
+      "prompt": "Complete: \"¿Puedo pagar con ______?\" (Can I pay with card?)",
+      "sourceText": "¿Puedo pagar con ______?",
+      "targetLang": "es-ES",
+      "correctAnswer": "tarjeta",
+      "acceptedAnswers": [
+        "tarjeta"
+      ],
+      "explanation": "\"Tarjeta\" = card; \"efectivo\" = cash.",
+      "options": [
+        {
+          "id": "es-u2-l3-e3-opt-1",
+          "exerciseId": "es-u2-l3-e3",
+          "text": "tarjeta",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u2-l3-e3-opt-2",
+          "exerciseId": "es-u2-l3-e3",
+          "text": "cuchara",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u2-l3-e3-opt-3",
+          "exerciseId": "es-u2-l3-e3",
+          "text": "leche",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u2-l3-e3-opt-4",
+          "exerciseId": "es-u2-l3-e3",
+          "text": "mesa",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u2-l3-e4",
+      "lessonId": "es-u2-l3",
+      "orderIndex": 4,
+      "type": "matching_pairs",
+      "prompt": "Match the café payment phrases:",
+      "correctAnswer": "matched",
+      "explanation": "Smooth checkout phrases make dining effortless.",
+      "options": [
+        {
+          "id": "es-u2-l3-e4-opt-1",
+          "exerciseId": "es-u2-l3-e4",
+          "text": "La cuenta",
+          "matchPairKey": "bill",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u2-l3-e4-opt-2",
+          "exerciseId": "es-u2-l3-e4",
+          "text": "The bill",
+          "matchPairKey": "bill",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u2-l3-e4-opt-3",
+          "exerciseId": "es-u2-l3-e4",
+          "text": "En efectivo",
+          "matchPairKey": "cash",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u2-l3-e4-opt-4",
+          "exerciseId": "es-u2-l3-e4",
+          "text": "In cash",
+          "matchPairKey": "cash",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "es-u2-l3-e4-opt-5",
+          "exerciseId": "es-u2-l3-e4",
+          "text": "El recibo",
+          "matchPairKey": "receipt",
+          "isCorrect": true,
+          "orderIndex": 5
+        },
+        {
+          "id": "es-u2-l3-e4-opt-6",
+          "exerciseId": "es-u2-l3-e4",
+          "text": "The receipt",
+          "matchPairKey": "receipt",
+          "isCorrect": true,
+          "orderIndex": 6
+        },
+        {
+          "id": "es-u2-l3-e4-opt-7",
+          "exerciseId": "es-u2-l3-e4",
+          "text": "Para llevar",
+          "matchPairKey": "togo",
+          "isCorrect": true,
+          "orderIndex": 7
+        },
+        {
+          "id": "es-u2-l3-e4-opt-8",
+          "exerciseId": "es-u2-l3-e4",
+          "text": "To go",
+          "matchPairKey": "togo",
+          "isCorrect": true,
+          "orderIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "es-u2-l3-e5",
+      "lessonId": "es-u2-l3",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "Todo está delicioso, gracias",
+      "targetLang": "es-ES",
+      "correctAnswer": "Everything is delicious, thank you",
+      "acceptedAnswers": [
+        "Everything is delicious thanks",
+        "Everything is delicious, thanks",
+        "All is delicious, thank you"
+      ],
+      "explanation": "\"Todo está delicioso\" is a great compliment for the chef or barista.",
+      "options": []
+    },
+    {
+      "id": "es-u2-l4-e1",
+      "lessonId": "es-u2-l4",
+      "orderIndex": 1,
+      "type": "listening",
+      "prompt": "Listen to the complete café request:",
+      "sourceText": "Para mí, un café con leche para llevar",
+      "targetLang": "es-ES",
+      "correctAnswer": "Para mí, un café con leche para llevar",
+      "explanation": "\"Para mí\" (\"For me\") + \"para llevar\" (\"to go\") is everyday Madrid café Spanish.",
+      "options": [
+        {
+          "id": "es-u2-l4-e1-opt-1",
+          "exerciseId": "es-u2-l4-e1",
+          "text": "Para mí, un café con leche para llevar",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u2-l4-e1-opt-2",
+          "exerciseId": "es-u2-l4-e1",
+          "text": "Quiero una mesa para dos personas",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u2-l4-e1-opt-3",
+          "exerciseId": "es-u2-l4-e1",
+          "text": "Necesito la cuenta en efectivo",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u2-l4-e1-opt-4",
+          "exerciseId": "es-u2-l4-e1",
+          "text": "No me gusta el té frío",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u2-l4-e2",
+      "lessonId": "es-u2-l4",
+      "orderIndex": 2,
+      "type": "word_bank",
+      "prompt": "Translate into Spanish: \"A table for two, please\"",
+      "sourceText": "A table for two, please",
+      "targetLang": "es-ES",
+      "correctAnswer": "Una mesa para dos por favor",
+      "explanation": "\"Mesa\" is feminine, so we use \"una mesa\".",
+      "options": [
+        {
+          "id": "es-u2-l4-e2-opt-1",
+          "exerciseId": "es-u2-l4-e2",
+          "text": "Una",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u2-l4-e2-opt-2",
+          "exerciseId": "es-u2-l4-e2",
+          "text": "mesa",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u2-l4-e2-opt-3",
+          "exerciseId": "es-u2-l4-e2",
+          "text": "para",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u2-l4-e2-opt-4",
+          "exerciseId": "es-u2-l4-e2",
+          "text": "dos",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "es-u2-l4-e2-opt-5",
+          "exerciseId": "es-u2-l4-e2",
+          "text": "por",
+          "isCorrect": true,
+          "orderIndex": 5
+        },
+        {
+          "id": "es-u2-l4-e2-opt-6",
+          "exerciseId": "es-u2-l4-e2",
+          "text": "favor",
+          "isCorrect": true,
+          "orderIndex": 6
+        },
+        {
+          "id": "es-u2-l4-e2-opt-7",
+          "exerciseId": "es-u2-l4-e2",
+          "text": "tres",
+          "isCorrect": false,
+          "orderIndex": 7
+        }
+      ]
+    },
+    {
+      "id": "es-u2-l4-e3",
+      "lessonId": "es-u2-l4",
+      "orderIndex": 3,
+      "type": "fill_blank",
+      "prompt": "Complete: \"¿Tiene el ______ del día?\" (Do you have the menu of the day?)",
+      "sourceText": "¿Tiene el ______ del día?",
+      "targetLang": "es-ES",
+      "correctAnswer": "menú",
+      "acceptedAnswers": [
+        "menu",
+        "menú"
+      ],
+      "explanation": "Many Spanish cafés offer a fixed-price \"menú del día\" at lunch.",
+      "options": [
+        {
+          "id": "es-u2-l4-e3-opt-1",
+          "exerciseId": "es-u2-l4-e3",
+          "text": "menú",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u2-l4-e3-opt-2",
+          "exerciseId": "es-u2-l4-e3",
+          "text": "agua",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u2-l4-e3-opt-3",
+          "exerciseId": "es-u2-l4-e3",
+          "text": "queso",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u2-l4-e3-opt-4",
+          "exerciseId": "es-u2-l4-e3",
+          "text": "boleto",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u2-l4-e4",
+      "lessonId": "es-u2-l4",
+      "orderIndex": 4,
+      "type": "multiple_choice",
+      "prompt": "What does \"con hielo\" mean when ordering a drink?",
+      "sourceText": "con hielo",
+      "targetLang": "es-ES",
+      "correctAnswer": "With ice",
+      "explanation": "\"Hielo\" means ice (silent \"h\" again!).",
+      "options": [
+        {
+          "id": "es-u2-l4-e4-opt-1",
+          "exerciseId": "es-u2-l4-e4",
+          "text": "With ice",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u2-l4-e4-opt-2",
+          "exerciseId": "es-u2-l4-e4",
+          "text": "With milk",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u2-l4-e4-opt-3",
+          "exerciseId": "es-u2-l4-e4",
+          "text": "Without sugar",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u2-l4-e4-opt-4",
+          "exerciseId": "es-u2-l4-e4",
+          "text": "Very hot",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u2-l4-e5",
+      "lessonId": "es-u2-l4",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "Quisiera pagar con tarjeta",
+      "targetLang": "es-ES",
+      "correctAnswer": "I would like to pay by card",
+      "acceptedAnswers": [
+        "I would like to pay with card",
+        "I would like to pay by credit card",
+        "I want to pay by card"
+      ],
+      "explanation": "\"Quisiera pagar con tarjeta\" is polite and crystal clear.",
+      "options": []
+    },
+    {
+      "id": "es-u3-l1-e1",
+      "lessonId": "es-u3-l1",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "What is \"the train station\" in Spanish?",
+      "sourceText": "the train station",
+      "targetLang": "es-ES",
+      "correctAnswer": "la estación de tren",
+      "explanation": "\"Estación\" is feminine (\"la estación\"), and \"de tren\" specifies train.",
+      "options": [
+        {
+          "id": "es-u3-l1-e1-opt-1",
+          "exerciseId": "es-u3-l1-e1",
+          "text": "la estación de tren",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u3-l1-e1-opt-2",
+          "exerciseId": "es-u3-l1-e1",
+          "text": "el aeropuerto internacional",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u3-l1-e1-opt-3",
+          "exerciseId": "es-u3-l1-e1",
+          "text": "la parada de taxi",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u3-l1-e1-opt-4",
+          "exerciseId": "es-u3-l1-e1",
+          "text": "el museo nacional",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u3-l1-e2",
+      "lessonId": "es-u3-l1",
+      "orderIndex": 2,
+      "type": "matching_pairs",
+      "prompt": "Match each place in town:",
+      "correctAnswer": "matched",
+      "explanation": "Core city landmarks for travelers.",
+      "options": [
+        {
+          "id": "es-u3-l1-e2-opt-1",
+          "exerciseId": "es-u3-l1-e2",
+          "text": "El aeropuerto",
+          "matchPairKey": "airport",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u3-l1-e2-opt-2",
+          "exerciseId": "es-u3-l1-e2",
+          "text": "The airport",
+          "matchPairKey": "airport",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u3-l1-e2-opt-3",
+          "exerciseId": "es-u3-l1-e2",
+          "text": "El museo",
+          "matchPairKey": "museum",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u3-l1-e2-opt-4",
+          "exerciseId": "es-u3-l1-e2",
+          "text": "The museum",
+          "matchPairKey": "museum",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "es-u3-l1-e2-opt-5",
+          "exerciseId": "es-u3-l1-e2",
+          "text": "La calle",
+          "matchPairKey": "street",
+          "isCorrect": true,
+          "orderIndex": 5
+        },
+        {
+          "id": "es-u3-l1-e2-opt-6",
+          "exerciseId": "es-u3-l1-e2",
+          "text": "The street",
+          "matchPairKey": "street",
+          "isCorrect": true,
+          "orderIndex": 6
+        },
+        {
+          "id": "es-u3-l1-e2-opt-7",
+          "exerciseId": "es-u3-l1-e2",
+          "text": "El parque",
+          "matchPairKey": "park",
+          "isCorrect": true,
+          "orderIndex": 7
+        },
+        {
+          "id": "es-u3-l1-e2-opt-8",
+          "exerciseId": "es-u3-l1-e2",
+          "text": "The park",
+          "matchPairKey": "park",
+          "isCorrect": true,
+          "orderIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "es-u3-l1-e3",
+      "lessonId": "es-u3-l1",
+      "orderIndex": 3,
+      "type": "word_bank",
+      "prompt": "Translate into Spanish: \"Where is the museum?\"",
+      "sourceText": "Where is the museum?",
+      "targetLang": "es-ES",
+      "correctAnswer": "Dónde está el museo",
+      "explanation": "Use \"estar\" (está) for physical locations!",
+      "options": [
+        {
+          "id": "es-u3-l1-e3-opt-1",
+          "exerciseId": "es-u3-l1-e3",
+          "text": "Dónde",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u3-l1-e3-opt-2",
+          "exerciseId": "es-u3-l1-e3",
+          "text": "está",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u3-l1-e3-opt-3",
+          "exerciseId": "es-u3-l1-e3",
+          "text": "el",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u3-l1-e3-opt-4",
+          "exerciseId": "es-u3-l1-e3",
+          "text": "museo",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "es-u3-l1-e3-opt-5",
+          "exerciseId": "es-u3-l1-e3",
+          "text": "la",
+          "isCorrect": false,
+          "orderIndex": 5
+        },
+        {
+          "id": "es-u3-l1-e3-opt-6",
+          "exerciseId": "es-u3-l1-e3",
+          "text": "es",
+          "isCorrect": false,
+          "orderIndex": 6
+        }
+      ]
+    },
+    {
+      "id": "es-u3-l1-e4",
+      "lessonId": "es-u3-l1",
+      "orderIndex": 4,
+      "type": "listening",
+      "prompt": "Listen and choose the place mentioned:",
+      "sourceText": "El autobús llega a la plaza",
+      "targetLang": "es-ES",
+      "correctAnswer": "El autobús llega a la plaza",
+      "explanation": "\"Llega\" means arrives; \"la plaza\" is the town square.",
+      "options": [
+        {
+          "id": "es-u3-l1-e4-opt-1",
+          "exerciseId": "es-u3-l1-e4",
+          "text": "El autobús llega a la plaza",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u3-l1-e4-opt-2",
+          "exerciseId": "es-u3-l1-e4",
+          "text": "El tren sale del hotel",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u3-l1-e4-opt-3",
+          "exerciseId": "es-u3-l1-e4",
+          "text": "El taxi está cerca del parque",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u3-l1-e4-opt-4",
+          "exerciseId": "es-u3-l1-e4",
+          "text": "El museo abre a las nueve",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u3-l1-e5",
+      "lessonId": "es-u3-l1",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "El hotel está cerca del parque",
+      "targetLang": "es-ES",
+      "correctAnswer": "The hotel is near the park",
+      "acceptedAnswers": [
+        "The hotel is close to the park"
+      ],
+      "explanation": "\"Cerca de\" means \"near\" or \"close to\". Notice \"de + el\" contracts to \"del\".",
+      "options": []
+    },
+    {
+      "id": "es-u3-l2-e1",
+      "lessonId": "es-u3-l2",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "What does \"a la derecha\" mean?",
+      "sourceText": "a la derecha",
+      "targetLang": "es-ES",
+      "correctAnswer": "To the right",
+      "explanation": "\"Derecha\" = right; \"izquierda\" = left.",
+      "options": [
+        {
+          "id": "es-u3-l2-e1-opt-1",
+          "exerciseId": "es-u3-l2-e1",
+          "text": "To the right",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u3-l2-e1-opt-2",
+          "exerciseId": "es-u3-l2-e1",
+          "text": "To the left",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u3-l2-e1-opt-3",
+          "exerciseId": "es-u3-l2-e1",
+          "text": "Straight ahead",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u3-l2-e1-opt-4",
+          "exerciseId": "es-u3-l2-e1",
+          "text": "Behind the corner",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u3-l2-e2",
+      "lessonId": "es-u3-l2",
+      "orderIndex": 2,
+      "type": "fill_blank",
+      "prompt": "Complete: \"Siga ______ dos cuadras.\" (Go straight ahead two blocks.)",
+      "sourceText": "Siga ______ dos cuadras.",
+      "targetLang": "es-ES",
+      "correctAnswer": "derecho",
+      "acceptedAnswers": [
+        "derecho",
+        "recto"
+      ],
+      "explanation": "\"Siga derecho\" (or \"todo recto\") tells someone to continue straight ahead.",
+      "options": [
+        {
+          "id": "es-u3-l2-e2-opt-1",
+          "exerciseId": "es-u3-l2-e2",
+          "text": "derecho",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u3-l2-e2-opt-2",
+          "exerciseId": "es-u3-l2-e2",
+          "text": "izquierda",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u3-l2-e2-opt-3",
+          "exerciseId": "es-u3-l2-e2",
+          "text": "lejos",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u3-l2-e2-opt-4",
+          "exerciseId": "es-u3-l2-e2",
+          "text": "tarde",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u3-l2-e3",
+      "lessonId": "es-u3-l2",
+      "orderIndex": 3,
+      "type": "word_bank",
+      "prompt": "Translate into Spanish: \"Turn to the left\"",
+      "sourceText": "Turn to the left",
+      "targetLang": "es-ES",
+      "correctAnswer": "Gire a la izquierda",
+      "explanation": "\"Gire\" is the polite command form of \"girar\" (to turn).",
+      "options": [
+        {
+          "id": "es-u3-l2-e3-opt-1",
+          "exerciseId": "es-u3-l2-e3",
+          "text": "Gire",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u3-l2-e3-opt-2",
+          "exerciseId": "es-u3-l2-e3",
+          "text": "a",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u3-l2-e3-opt-3",
+          "exerciseId": "es-u3-l2-e3",
+          "text": "la",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u3-l2-e3-opt-4",
+          "exerciseId": "es-u3-l2-e3",
+          "text": "izquierda",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "es-u3-l2-e3-opt-5",
+          "exerciseId": "es-u3-l2-e3",
+          "text": "derecha",
+          "isCorrect": false,
+          "orderIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "es-u3-l2-e4",
+      "lessonId": "es-u3-l2",
+      "orderIndex": 4,
+      "type": "listening",
+      "prompt": "Listen carefully to the direction:",
+      "sourceText": "Está en la esquina, frente al banco",
+      "targetLang": "es-ES",
+      "correctAnswer": "Está en la esquina, frente al banco",
+      "explanation": "\"En la esquina\" = on the corner; \"frente al banco\" = across from the bank.",
+      "options": [
+        {
+          "id": "es-u3-l2-e4-opt-1",
+          "exerciseId": "es-u3-l2-e4",
+          "text": "Está en la esquina, frente al banco",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u3-l2-e4-opt-2",
+          "exerciseId": "es-u3-l2-e4",
+          "text": "Está lejos de la estación",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u3-l2-e4-opt-3",
+          "exerciseId": "es-u3-l2-e4",
+          "text": "Gire a la derecha en el parque",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u3-l2-e4-opt-4",
+          "exerciseId": "es-u3-l2-e4",
+          "text": "La calle está cerrada hoy",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u3-l2-e5",
+      "lessonId": "es-u3-l2",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "¿Está lejos de aquí?",
+      "targetLang": "es-ES",
+      "correctAnswer": "Is it far from here?",
+      "acceptedAnswers": [
+        "Is it far from here"
+      ],
+      "explanation": "\"Lejos\" = far; \"aquí\" = here.",
+      "options": []
+    },
+    {
+      "id": "es-u3-l3-e1",
+      "lessonId": "es-u3-l3",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "How do you say \"I have a reservation\"?",
+      "sourceText": "I have a reservation",
+      "targetLang": "es-ES",
+      "correctAnswer": "Tengo una reserva",
+      "explanation": "\"Tengo\" is the \"yo\" form of \"tener\" (to have).",
+      "options": [
+        {
+          "id": "es-u3-l3-e1-opt-1",
+          "exerciseId": "es-u3-l3-e1",
+          "text": "Tengo una reserva",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u3-l3-e1-opt-2",
+          "exerciseId": "es-u3-l3-e1",
+          "text": "Necesito un pasaporte",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u3-l3-e1-opt-3",
+          "exerciseId": "es-u3-l3-e1",
+          "text": "Busco la salida",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u3-l3-e1-opt-4",
+          "exerciseId": "es-u3-l3-e1",
+          "text": "Quiero desayuno",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u3-l3-e2",
+      "lessonId": "es-u3-l3",
+      "orderIndex": 2,
+      "type": "word_bank",
+      "prompt": "Translate into Spanish: \"Here is your room key\"",
+      "sourceText": "Here is your room key",
+      "targetLang": "es-ES",
+      "correctAnswer": "Aquí tiene la llave",
+      "explanation": "\"La llave\" means the key.",
+      "options": [
+        {
+          "id": "es-u3-l3-e2-opt-1",
+          "exerciseId": "es-u3-l3-e2",
+          "text": "Aquí",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u3-l3-e2-opt-2",
+          "exerciseId": "es-u3-l3-e2",
+          "text": "tiene",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u3-l3-e2-opt-3",
+          "exerciseId": "es-u3-l3-e2",
+          "text": "la",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u3-l3-e2-opt-4",
+          "exerciseId": "es-u3-l3-e2",
+          "text": "llave",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "es-u3-l3-e2-opt-5",
+          "exerciseId": "es-u3-l3-e2",
+          "text": "puerta",
+          "isCorrect": false,
+          "orderIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "es-u3-l3-e3",
+      "lessonId": "es-u3-l3",
+      "orderIndex": 3,
+      "type": "fill_blank",
+      "prompt": "Complete: \"¿Cuál es la ______ del wifi?\" (What is the Wi-Fi password?)",
+      "sourceText": "¿Cuál es la ______ del wifi?",
+      "targetLang": "es-ES",
+      "correctAnswer": "contraseña",
+      "acceptedAnswers": [
+        "contraseña",
+        "clave"
+      ],
+      "explanation": "\"La contraseña\" (or \"la clave\") is password.",
+      "options": [
+        {
+          "id": "es-u3-l3-e3-opt-1",
+          "exerciseId": "es-u3-l3-e3",
+          "text": "contraseña",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u3-l3-e3-opt-2",
+          "exerciseId": "es-u3-l3-e3",
+          "text": "ventana",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u3-l3-e3-opt-3",
+          "exerciseId": "es-u3-l3-e3",
+          "text": "maleta",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u3-l3-e3-opt-4",
+          "exerciseId": "es-u3-l3-e3",
+          "text": "cuenta",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u3-l3-e4",
+      "lessonId": "es-u3-l3",
+      "orderIndex": 4,
+      "type": "matching_pairs",
+      "prompt": "Match hotel vocabulary:",
+      "correctAnswer": "matched",
+      "explanation": "Essential words for checking in smoothly.",
+      "options": [
+        {
+          "id": "es-u3-l3-e4-opt-1",
+          "exerciseId": "es-u3-l3-e4",
+          "text": "La habitación",
+          "matchPairKey": "room",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u3-l3-e4-opt-2",
+          "exerciseId": "es-u3-l3-e4",
+          "text": "The room",
+          "matchPairKey": "room",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u3-l3-e4-opt-3",
+          "exerciseId": "es-u3-l3-e4",
+          "text": "La maleta",
+          "matchPairKey": "suitcase",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u3-l3-e4-opt-4",
+          "exerciseId": "es-u3-l3-e4",
+          "text": "The suitcase",
+          "matchPairKey": "suitcase",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "es-u3-l3-e4-opt-5",
+          "exerciseId": "es-u3-l3-e4",
+          "text": "El desayuno",
+          "matchPairKey": "breakfast",
+          "isCorrect": true,
+          "orderIndex": 5
+        },
+        {
+          "id": "es-u3-l3-e4-opt-6",
+          "exerciseId": "es-u3-l3-e4",
+          "text": "Breakfast",
+          "matchPairKey": "breakfast",
+          "isCorrect": true,
+          "orderIndex": 6
+        },
+        {
+          "id": "es-u3-l3-e4-opt-7",
+          "exerciseId": "es-u3-l3-e4",
+          "text": "El ascensor",
+          "matchPairKey": "elevator",
+          "isCorrect": true,
+          "orderIndex": 7
+        },
+        {
+          "id": "es-u3-l3-e4-opt-8",
+          "exerciseId": "es-u3-l3-e4",
+          "text": "The elevator",
+          "matchPairKey": "elevator",
+          "isCorrect": true,
+          "orderIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "es-u3-l3-e5",
+      "lessonId": "es-u3-l3",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "El desayuno es a las ocho",
+      "targetLang": "es-ES",
+      "correctAnswer": "Breakfast is at eight",
+      "acceptedAnswers": [
+        "The breakfast is at eight",
+        "Breakfast is at 8"
+      ],
+      "explanation": "\"A las ocho\" means \"at eight o'clock\".",
+      "options": []
+    },
+    {
+      "id": "es-u3-l4-e1",
+      "lessonId": "es-u3-l4",
+      "orderIndex": 1,
+      "type": "listening",
+      "prompt": "Listen to the traveler statement:",
+      "sourceText": "Necesito un boleto para Madrid",
+      "targetLang": "es-ES",
+      "correctAnswer": "Necesito un boleto para Madrid",
+      "explanation": "\"Boleto\" (or \"billete\" in Spain) means ticket.",
+      "options": [
+        {
+          "id": "es-u3-l4-e1-opt-1",
+          "exerciseId": "es-u3-l4-e1",
+          "text": "Necesito un boleto para Madrid",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u3-l4-e1-opt-2",
+          "exerciseId": "es-u3-l4-e1",
+          "text": "Tengo dos maletas grandes",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u3-l4-e1-opt-3",
+          "exerciseId": "es-u3-l4-e1",
+          "text": "Busco un restaurante tranquilo",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u3-l4-e1-opt-4",
+          "exerciseId": "es-u3-l4-e1",
+          "text": "El tren llega muy tarde",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u3-l4-e2",
+      "lessonId": "es-u3-l4",
+      "orderIndex": 2,
+      "type": "word_bank",
+      "prompt": "Translate into Spanish: \"Where is the airport?\"",
+      "sourceText": "Where is the airport?",
+      "targetLang": "es-ES",
+      "correctAnswer": "Dónde está el aeropuerto",
+      "explanation": "Clear travel question combining \"¿Dónde está...?\" with \"el aeropuerto\".",
+      "options": [
+        {
+          "id": "es-u3-l4-e2-opt-1",
+          "exerciseId": "es-u3-l4-e2",
+          "text": "Dónde",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u3-l4-e2-opt-2",
+          "exerciseId": "es-u3-l4-e2",
+          "text": "está",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u3-l4-e2-opt-3",
+          "exerciseId": "es-u3-l4-e2",
+          "text": "el",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u3-l4-e2-opt-4",
+          "exerciseId": "es-u3-l4-e2",
+          "text": "aeropuerto",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "es-u3-l4-e2-opt-5",
+          "exerciseId": "es-u3-l4-e2",
+          "text": "la",
+          "isCorrect": false,
+          "orderIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "es-u3-l4-e3",
+      "lessonId": "es-u3-l4",
+      "orderIndex": 3,
+      "type": "fill_blank",
+      "prompt": "Complete: \"Mi tren ______ a las diez.\" (My train leaves at ten.)",
+      "sourceText": "Mi tren ______ a las diez.",
+      "targetLang": "es-ES",
+      "correctAnswer": "sale",
+      "acceptedAnswers": [
+        "sale"
+      ],
+      "explanation": "\"Salir\" = to leave/depart; \"sale\" = leaves.",
+      "options": [
+        {
+          "id": "es-u3-l4-e3-opt-1",
+          "exerciseId": "es-u3-l4-e3",
+          "text": "sale",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u3-l4-e3-opt-2",
+          "exerciseId": "es-u3-l4-e3",
+          "text": "tiene",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u3-l4-e3-opt-3",
+          "exerciseId": "es-u3-l4-e3",
+          "text": "bebe",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u3-l4-e3-opt-4",
+          "exerciseId": "es-u3-l4-e3",
+          "text": "llama",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u3-l4-e4",
+      "lessonId": "es-u3-l4",
+      "orderIndex": 4,
+      "type": "multiple_choice",
+      "prompt": "What does \"¡Buen viaje!\" mean?",
+      "sourceText": "¡Buen viaje!",
+      "targetLang": "es-ES",
+      "correctAnswer": "Have a good trip!",
+      "explanation": "\"Viaje\" means trip/journey. \"Buen\" is used before a masculine singular noun.",
+      "options": [
+        {
+          "id": "es-u3-l4-e4-opt-1",
+          "exerciseId": "es-u3-l4-e4",
+          "text": "Have a good trip!",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "es-u3-l4-e4-opt-2",
+          "exerciseId": "es-u3-l4-e4",
+          "text": "See you tomorrow!",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "es-u3-l4-e4-opt-3",
+          "exerciseId": "es-u3-l4-e4",
+          "text": "Welcome home!",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "es-u3-l4-e4-opt-4",
+          "exerciseId": "es-u3-l4-e4",
+          "text": "Watch your step!",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "es-u3-l4-e5",
+      "lessonId": "es-u3-l4",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "Muchas gracias por su ayuda",
+      "targetLang": "es-ES",
+      "correctAnswer": "Thank you very much for your help",
+      "acceptedAnswers": [
+        "Thanks very much for your help",
+        "Thank you so much for your help"
+      ],
+      "explanation": "\"Por su ayuda\" = for your help (formal).",
+      "options": []
+    },
+    {
+      "id": "fr-u1-l1-e1",
+      "lessonId": "fr-u1-l1",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "How do you say \"Hello\" politely in French?",
+      "sourceText": "Hello",
+      "targetLang": "fr-FR",
+      "correctAnswer": "Bonjour",
+      "explanation": "\"Bonjour\" literally means \"good day\" and is essential in French politeness.",
+      "options": [
+        {
+          "id": "fr-u1-l1-e1-opt-1",
+          "exerciseId": "fr-u1-l1-e1",
+          "text": "Bonjour",
+          "isCorrect": true,
+          "orderIndex": 1,
+          "audioText": "Bonjour"
+        },
+        {
+          "id": "fr-u1-l1-e1-opt-2",
+          "exerciseId": "fr-u1-l1-e1",
+          "text": "Au revoir",
+          "isCorrect": false,
+          "orderIndex": 2,
+          "audioText": "Au revoir"
+        },
+        {
+          "id": "fr-u1-l1-e1-opt-3",
+          "exerciseId": "fr-u1-l1-e1",
+          "text": "Merci",
+          "isCorrect": false,
+          "orderIndex": 3,
+          "audioText": "Merci"
+        },
+        {
+          "id": "fr-u1-l1-e1-opt-4",
+          "exerciseId": "fr-u1-l1-e1",
+          "text": "Croissant",
+          "isCorrect": false,
+          "orderIndex": 4,
+          "audioText": "Croissant"
+        }
+      ]
+    },
+    {
+      "id": "fr-u1-l1-e2",
+      "lessonId": "fr-u1-l1",
+      "orderIndex": 2,
+      "type": "word_bank",
+      "prompt": "Translate into English:",
+      "sourceText": "Au revoir, à bientôt",
+      "targetLang": "fr-FR",
+      "correctAnswer": "Goodbye see you soon",
+      "explanation": "\"Au revoir\" = Goodbye; \"à bientôt\" = see you soon.",
+      "options": [
+        {
+          "id": "fr-u1-l1-e2-opt-1",
+          "exerciseId": "fr-u1-l1-e2",
+          "text": "Goodbye",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u1-l1-e2-opt-2",
+          "exerciseId": "fr-u1-l1-e2",
+          "text": "see",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u1-l1-e2-opt-3",
+          "exerciseId": "fr-u1-l1-e2",
+          "text": "you",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u1-l1-e2-opt-4",
+          "exerciseId": "fr-u1-l1-e2",
+          "text": "soon",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "fr-u1-l1-e2-opt-5",
+          "exerciseId": "fr-u1-l1-e2",
+          "text": "morning",
+          "isCorrect": false,
+          "orderIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "fr-u1-l1-e3",
+      "lessonId": "fr-u1-l1",
+      "orderIndex": 3,
+      "type": "listening",
+      "prompt": "Listen and select the French greeting:",
+      "sourceText": "Bonsoir",
+      "targetLang": "fr-FR",
+      "correctAnswer": "Bonsoir",
+      "explanation": "\"Bonsoir\" is used in the evening instead of \"Bonjour\".",
+      "options": [
+        {
+          "id": "fr-u1-l1-e3-opt-1",
+          "exerciseId": "fr-u1-l1-e3",
+          "text": "Bonsoir",
+          "translation": "Good evening",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u1-l1-e3-opt-2",
+          "exerciseId": "fr-u1-l1-e3",
+          "text": "Bonjour",
+          "translation": "Hello / Good day",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u1-l1-e3-opt-3",
+          "exerciseId": "fr-u1-l1-e3",
+          "text": "Salut",
+          "translation": "Hi (casual)",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u1-l1-e3-opt-4",
+          "exerciseId": "fr-u1-l1-e3",
+          "text": "Pardon",
+          "translation": "Excuse me",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fr-u1-l1-e4",
+      "lessonId": "fr-u1-l1",
+      "orderIndex": 4,
+      "type": "matching_pairs",
+      "prompt": "Match each French greeting:",
+      "correctAnswer": "matched",
+      "explanation": "Master both formal and casual French greetings.",
+      "options": [
+        {
+          "id": "fr-u1-l1-e4-opt-1",
+          "exerciseId": "fr-u1-l1-e4",
+          "text": "Salut",
+          "matchPairKey": "hi",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u1-l1-e4-opt-2",
+          "exerciseId": "fr-u1-l1-e4",
+          "text": "Hi",
+          "matchPairKey": "hi",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u1-l1-e4-opt-3",
+          "exerciseId": "fr-u1-l1-e4",
+          "text": "Bonne nuit",
+          "matchPairKey": "night",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u1-l1-e4-opt-4",
+          "exerciseId": "fr-u1-l1-e4",
+          "text": "Good night",
+          "matchPairKey": "night",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "fr-u1-l1-e4-opt-5",
+          "exerciseId": "fr-u1-l1-e4",
+          "text": "Oui",
+          "matchPairKey": "yes",
+          "isCorrect": true,
+          "orderIndex": 5
+        },
+        {
+          "id": "fr-u1-l1-e4-opt-6",
+          "exerciseId": "fr-u1-l1-e4",
+          "text": "Yes",
+          "matchPairKey": "yes",
+          "isCorrect": true,
+          "orderIndex": 6
+        },
+        {
+          "id": "fr-u1-l1-e4-opt-7",
+          "exerciseId": "fr-u1-l1-e4",
+          "text": "Non",
+          "matchPairKey": "no",
+          "isCorrect": true,
+          "orderIndex": 7
+        },
+        {
+          "id": "fr-u1-l1-e4-opt-8",
+          "exerciseId": "fr-u1-l1-e4",
+          "text": "No",
+          "matchPairKey": "no",
+          "isCorrect": true,
+          "orderIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "fr-u1-l1-e5",
+      "lessonId": "fr-u1-l1",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "Bonjour, ça va ?",
+      "targetLang": "fr-FR",
+      "correctAnswer": "Hello, how are you?",
+      "acceptedAnswers": [
+        "Hello how are you",
+        "Hi, how is it going?",
+        "Hello, how's it going?"
+      ],
+      "explanation": "\"Ça va ?\" is the classic everyday way to ask \"How are you?\".",
+      "options": []
+    },
+    {
+      "id": "fr-u1-l2-e1",
+      "lessonId": "fr-u1-l2",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "How do you say \"Thank you very much\" in French?",
+      "sourceText": "Thank you very much",
+      "targetLang": "fr-FR",
+      "correctAnswer": "Merci beaucoup",
+      "explanation": "\"Merci beaucoup\" adds warmth and emphasis to \"Merci\".",
+      "options": [
+        {
+          "id": "fr-u1-l2-e1-opt-1",
+          "exerciseId": "fr-u1-l2-e1",
+          "text": "Merci beaucoup",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u1-l2-e1-opt-2",
+          "exerciseId": "fr-u1-l2-e1",
+          "text": "De rien",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u1-l2-e1-opt-3",
+          "exerciseId": "fr-u1-l2-e1",
+          "text": "Excusez-moi",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u1-l2-e1-opt-4",
+          "exerciseId": "fr-u1-l2-e1",
+          "text": "Bonne journée",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fr-u1-l2-e2",
+      "lessonId": "fr-u1-l2",
+      "orderIndex": 2,
+      "type": "fill_blank",
+      "prompt": "Complete: \"Un café, s’il vous ______.\" (A coffee, please.)",
+      "sourceText": "Un café, s’il vous ______.",
+      "targetLang": "fr-FR",
+      "correctAnswer": "plaît",
+      "acceptedAnswers": [
+        "plait",
+        "plaît"
+      ],
+      "explanation": "\"S’il vous plaît\" is polite \"please\".",
+      "options": [
+        {
+          "id": "fr-u1-l2-e2-opt-1",
+          "exerciseId": "fr-u1-l2-e2",
+          "text": "plaît",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u1-l2-e2-opt-2",
+          "exerciseId": "fr-u1-l2-e2",
+          "text": "merci",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u1-l2-e2-opt-3",
+          "exerciseId": "fr-u1-l2-e2",
+          "text": "rien",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u1-l2-e2-opt-4",
+          "exerciseId": "fr-u1-l2-e2",
+          "text": "va",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fr-u1-l2-e3",
+      "lessonId": "fr-u1-l2",
+      "orderIndex": 3,
+      "type": "word_bank",
+      "prompt": "Translate into French: \"You are welcome\"",
+      "sourceText": "You are welcome",
+      "targetLang": "fr-FR",
+      "correctAnswer": "De rien",
+      "explanation": "\"De rien\" literally means \"of nothing\".",
+      "options": [
+        {
+          "id": "fr-u1-l2-e3-opt-1",
+          "exerciseId": "fr-u1-l2-e3",
+          "text": "De",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u1-l2-e3-opt-2",
+          "exerciseId": "fr-u1-l2-e3",
+          "text": "rien",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u1-l2-e3-opt-3",
+          "exerciseId": "fr-u1-l2-e3",
+          "text": "Merci",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u1-l2-e3-opt-4",
+          "exerciseId": "fr-u1-l2-e3",
+          "text": "oui",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fr-u1-l2-e4",
+      "lessonId": "fr-u1-l2",
+      "orderIndex": 4,
+      "type": "listening",
+      "prompt": "Listen and pick the matching phrase:",
+      "sourceText": "Excusez-moi",
+      "targetLang": "fr-FR",
+      "correctAnswer": "Excusez-moi",
+      "explanation": "\"Excusez-moi\" is polite for \"Excuse me\".",
+      "options": [
+        {
+          "id": "fr-u1-l2-e4-opt-1",
+          "exerciseId": "fr-u1-l2-e4",
+          "text": "Excusez-moi",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u1-l2-e4-opt-2",
+          "exerciseId": "fr-u1-l2-e4",
+          "text": "Je suis désolé",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u1-l2-e4-opt-3",
+          "exerciseId": "fr-u1-l2-e4",
+          "text": "Très bien",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u1-l2-e4-opt-4",
+          "exerciseId": "fr-u1-l2-e4",
+          "text": "À demain",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fr-u1-l2-e5",
+      "lessonId": "fr-u1-l2",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "Bonne journée",
+      "targetLang": "fr-FR",
+      "correctAnswer": "Have a good day",
+      "acceptedAnswers": [
+        "Good day",
+        "Have a nice day"
+      ],
+      "explanation": "Shopkeepers in France say \"Bonne journée !\" as you leave.",
+      "options": []
+    },
+    {
+      "id": "fr-u1-l3-e1",
+      "lessonId": "fr-u1-l3",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "How do you say \"My name is Leo\"?",
+      "sourceText": "My name is Leo",
+      "targetLang": "fr-FR",
+      "correctAnswer": "Je m’appelle Leo",
+      "explanation": "\"Je m’appelle...\" is the standard French introduction.",
+      "options": [
+        {
+          "id": "fr-u1-l3-e1-opt-1",
+          "exerciseId": "fr-u1-l3-e1",
+          "text": "Je m’appelle Leo",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u1-l3-e1-opt-2",
+          "exerciseId": "fr-u1-l3-e1",
+          "text": "Je voudrais Leo",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u1-l3-e1-opt-3",
+          "exerciseId": "fr-u1-l3-e1",
+          "text": "J’habite Leo",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u1-l3-e1-opt-4",
+          "exerciseId": "fr-u1-l3-e1",
+          "text": "Comment Leo",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fr-u1-l3-e2",
+      "lessonId": "fr-u1-l3",
+      "orderIndex": 2,
+      "type": "word_bank",
+      "prompt": "Translate into English:",
+      "sourceText": "Enchanté de faire votre connaissance",
+      "targetLang": "fr-FR",
+      "correctAnswer": "Nice to meet you",
+      "explanation": "\"Enchanté\" means delighted / nice to meet you.",
+      "options": [
+        {
+          "id": "fr-u1-l3-e2-opt-1",
+          "exerciseId": "fr-u1-l3-e2",
+          "text": "Nice",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u1-l3-e2-opt-2",
+          "exerciseId": "fr-u1-l3-e2",
+          "text": "to",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u1-l3-e2-opt-3",
+          "exerciseId": "fr-u1-l3-e2",
+          "text": "meet",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u1-l3-e2-opt-4",
+          "exerciseId": "fr-u1-l3-e2",
+          "text": "you",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "fr-u1-l3-e2-opt-5",
+          "exerciseId": "fr-u1-l3-e2",
+          "text": "thanks",
+          "isCorrect": false,
+          "orderIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "fr-u1-l3-e3",
+      "lessonId": "fr-u1-l3",
+      "orderIndex": 3,
+      "type": "fill_blank",
+      "prompt": "Complete: \"Je suis très ______, merci.\" (I am very well, thanks.)",
+      "sourceText": "Je suis très ______, merci.",
+      "targetLang": "fr-FR",
+      "correctAnswer": "bien",
+      "acceptedAnswers": [
+        "bien"
+      ],
+      "explanation": "\"Très bien\" means \"very well\".",
+      "options": [
+        {
+          "id": "fr-u1-l3-e3-opt-1",
+          "exerciseId": "fr-u1-l3-e3",
+          "text": "bien",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u1-l3-e3-opt-2",
+          "exerciseId": "fr-u1-l3-e3",
+          "text": "matin",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u1-l3-e3-opt-3",
+          "exerciseId": "fr-u1-l3-e3",
+          "text": "eau",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u1-l3-e3-opt-4",
+          "exerciseId": "fr-u1-l3-e3",
+          "text": "pain",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fr-u1-l3-e4",
+      "lessonId": "fr-u1-l3",
+      "orderIndex": 4,
+      "type": "listening",
+      "prompt": "Listen carefully:",
+      "sourceText": "Je parle un peu français",
+      "targetLang": "fr-FR",
+      "correctAnswer": "Je parle un peu français",
+      "explanation": "\"Un peu\" means \"a little bit\".",
+      "options": [
+        {
+          "id": "fr-u1-l3-e4-opt-1",
+          "exerciseId": "fr-u1-l3-e4",
+          "text": "Je parle un peu français",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u1-l3-e4-opt-2",
+          "exerciseId": "fr-u1-l3-e4",
+          "text": "Je ne comprends pas",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u1-l3-e4-opt-3",
+          "exerciseId": "fr-u1-l3-e4",
+          "text": "J’habite à Paris",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u1-l3-e4-opt-4",
+          "exerciseId": "fr-u1-l3-e4",
+          "text": "Comment allez-vous",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fr-u1-l3-e5",
+      "lessonId": "fr-u1-l3",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "J’habite à Paris",
+      "targetLang": "fr-FR",
+      "correctAnswer": "I live in Paris",
+      "acceptedAnswers": [
+        "I live in Paris"
+      ],
+      "explanation": "\"J’habite à...\" means \"I live in...\".",
+      "options": []
+    },
+    {
+      "id": "fr-u2-l1-e1",
+      "lessonId": "fr-u2-l1",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "How do you say \"a croissant\"?",
+      "sourceText": "a croissant",
+      "targetLang": "fr-FR",
+      "correctAnswer": "un croissant",
+      "explanation": "\"Croissant\" takes the masculine article \"un\".",
+      "options": [
+        {
+          "id": "fr-u2-l1-e1-opt-1",
+          "exerciseId": "fr-u2-l1-e1",
+          "text": "un croissant",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u2-l1-e1-opt-2",
+          "exerciseId": "fr-u2-l1-e1",
+          "text": "une baguette",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u2-l1-e1-opt-3",
+          "exerciseId": "fr-u2-l1-e1",
+          "text": "du fromage",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u2-l1-e1-opt-4",
+          "exerciseId": "fr-u2-l1-e1",
+          "text": "un verre",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fr-u2-l1-e2",
+      "lessonId": "fr-u2-l1",
+      "orderIndex": 2,
+      "type": "word_bank",
+      "prompt": "Translate: \"I would like a baguette\"",
+      "sourceText": "I would like a baguette",
+      "targetLang": "fr-FR",
+      "correctAnswer": "Je voudrais une baguette",
+      "explanation": "\"Je voudrais\" is the polite way to order.",
+      "options": [
+        {
+          "id": "fr-u2-l1-e2-opt-1",
+          "exerciseId": "fr-u2-l1-e2",
+          "text": "Je",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u2-l1-e2-opt-2",
+          "exerciseId": "fr-u2-l1-e2",
+          "text": "voudrais",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u2-l1-e2-opt-3",
+          "exerciseId": "fr-u2-l1-e2",
+          "text": "une",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u2-l1-e2-opt-4",
+          "exerciseId": "fr-u2-l1-e2",
+          "text": "baguette",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "fr-u2-l1-e2-opt-5",
+          "exerciseId": "fr-u2-l1-e2",
+          "text": "un",
+          "isCorrect": false,
+          "orderIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "fr-u2-l1-e3",
+      "lessonId": "fr-u2-l1",
+      "orderIndex": 3,
+      "type": "fill_blank",
+      "prompt": "Complete: \"Le ______ est chaud.\" (The bread is warm.)",
+      "sourceText": "Le ______ est chaud.",
+      "targetLang": "fr-FR",
+      "correctAnswer": "pain",
+      "acceptedAnswers": [
+        "pain"
+      ],
+      "explanation": "\"Le pain\" means bread.",
+      "options": [
+        {
+          "id": "fr-u2-l1-e3-opt-1",
+          "exerciseId": "fr-u2-l1-e3",
+          "text": "pain",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u2-l1-e3-opt-2",
+          "exerciseId": "fr-u2-l1-e3",
+          "text": "thé",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u2-l1-e3-opt-3",
+          "exerciseId": "fr-u2-l1-e3",
+          "text": "chat",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u2-l1-e3-opt-4",
+          "exerciseId": "fr-u2-l1-e3",
+          "text": "train",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fr-u2-l1-e4",
+      "lessonId": "fr-u2-l1",
+      "orderIndex": 4,
+      "type": "listening",
+      "prompt": "Listen to the bakery order:",
+      "sourceText": "Deux croissants, s’il vous plaît",
+      "targetLang": "fr-FR",
+      "correctAnswer": "Deux croissants, s’il vous plaît",
+      "explanation": "\"Deux\" = two.",
+      "options": [
+        {
+          "id": "fr-u2-l1-e4-opt-1",
+          "exerciseId": "fr-u2-l1-e4",
+          "text": "Deux croissants, s’il vous plaît",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u2-l1-e4-opt-2",
+          "exerciseId": "fr-u2-l1-e4",
+          "text": "Une tarte aux pommes",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u2-l1-e4-opt-3",
+          "exerciseId": "fr-u2-l1-e4",
+          "text": "Trois baguettes chaudes",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u2-l1-e4-opt-4",
+          "exerciseId": "fr-u2-l1-e4",
+          "text": "Un pain au chocolat",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fr-u2-l1-e5",
+      "lessonId": "fr-u2-l1",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "C’est délicieux",
+      "targetLang": "fr-FR",
+      "correctAnswer": "It is delicious",
+      "acceptedAnswers": [
+        "It's delicious",
+        "This is delicious"
+      ],
+      "explanation": "\"C’est\" = It is.",
+      "options": []
+    },
+    {
+      "id": "fr-u2-l2-e1",
+      "lessonId": "fr-u2-l2",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "What is \"water\" in French?",
+      "sourceText": "water",
+      "targetLang": "fr-FR",
+      "correctAnswer": "l’eau",
+      "explanation": "\"Eau\" is feminine and elides to \"l’eau\".",
+      "options": [
+        {
+          "id": "fr-u2-l2-e1-opt-1",
+          "exerciseId": "fr-u2-l2-e1",
+          "text": "l’eau",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u2-l2-e1-opt-2",
+          "exerciseId": "fr-u2-l2-e1",
+          "text": "le lait",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u2-l2-e1-opt-3",
+          "exerciseId": "fr-u2-l2-e1",
+          "text": "le jus",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u2-l2-e1-opt-4",
+          "exerciseId": "fr-u2-l2-e1",
+          "text": "le vin",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fr-u2-l2-e2",
+      "lessonId": "fr-u2-l2",
+      "orderIndex": 2,
+      "type": "matching_pairs",
+      "prompt": "Match the French café drinks:",
+      "correctAnswer": "matched",
+      "explanation": "Great vocabulary for any French terrace.",
+      "options": [
+        {
+          "id": "fr-u2-l2-e2-opt-1",
+          "exerciseId": "fr-u2-l2-e2",
+          "text": "Le café",
+          "matchPairKey": "c",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u2-l2-e2-opt-2",
+          "exerciseId": "fr-u2-l2-e2",
+          "text": "Coffee",
+          "matchPairKey": "c",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u2-l2-e2-opt-3",
+          "exerciseId": "fr-u2-l2-e2",
+          "text": "Le thé",
+          "matchPairKey": "t",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u2-l2-e2-opt-4",
+          "exerciseId": "fr-u2-l2-e2",
+          "text": "Tea",
+          "matchPairKey": "t",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "fr-u2-l2-e2-opt-5",
+          "exerciseId": "fr-u2-l2-e2",
+          "text": "Le lait",
+          "matchPairKey": "m",
+          "isCorrect": true,
+          "orderIndex": 5
+        },
+        {
+          "id": "fr-u2-l2-e2-opt-6",
+          "exerciseId": "fr-u2-l2-e2",
+          "text": "Milk",
+          "matchPairKey": "m",
+          "isCorrect": true,
+          "orderIndex": 6
+        },
+        {
+          "id": "fr-u2-l2-e2-opt-7",
+          "exerciseId": "fr-u2-l2-e2",
+          "text": "Le jus",
+          "matchPairKey": "j",
+          "isCorrect": true,
+          "orderIndex": 7
+        },
+        {
+          "id": "fr-u2-l2-e2-opt-8",
+          "exerciseId": "fr-u2-l2-e2",
+          "text": "Juice",
+          "matchPairKey": "j",
+          "isCorrect": true,
+          "orderIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "fr-u2-l2-e3",
+      "lessonId": "fr-u2-l2",
+      "orderIndex": 3,
+      "type": "word_bank",
+      "prompt": "Translate: \"A tea with milk\"",
+      "sourceText": "A tea with milk",
+      "targetLang": "fr-FR",
+      "correctAnswer": "Un thé au lait",
+      "explanation": "\"Au lait\" means \"with milk\".",
+      "options": [
+        {
+          "id": "fr-u2-l2-e3-opt-1",
+          "exerciseId": "fr-u2-l2-e3",
+          "text": "Un",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u2-l2-e3-opt-2",
+          "exerciseId": "fr-u2-l2-e3",
+          "text": "thé",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u2-l2-e3-opt-3",
+          "exerciseId": "fr-u2-l2-e3",
+          "text": "au",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u2-l2-e3-opt-4",
+          "exerciseId": "fr-u2-l2-e3",
+          "text": "lait",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "fr-u2-l2-e3-opt-5",
+          "exerciseId": "fr-u2-l2-e3",
+          "text": "sans",
+          "isCorrect": false,
+          "orderIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "fr-u2-l2-e4",
+      "lessonId": "fr-u2-l2",
+      "orderIndex": 4,
+      "type": "listening",
+      "prompt": "Listen carefully:",
+      "sourceText": "Une carafe d’eau, s’il vous plaît",
+      "targetLang": "fr-FR",
+      "correctAnswer": "Une carafe d’eau, s’il vous plaît",
+      "explanation": "In France, tap water (\"une carafe d’eau\") is complimentary.",
+      "options": [
+        {
+          "id": "fr-u2-l2-e4-opt-1",
+          "exerciseId": "fr-u2-l2-e4",
+          "text": "Une carafe d’eau, s’il vous plaît",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u2-l2-e4-opt-2",
+          "exerciseId": "fr-u2-l2-e4",
+          "text": "Un verre de jus d’orange",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u2-l2-e4-opt-3",
+          "exerciseId": "fr-u2-l2-e4",
+          "text": "Un café crème",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u2-l2-e4-opt-4",
+          "exerciseId": "fr-u2-l2-e4",
+          "text": "L’addition, s’il vous plaît",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fr-u2-l2-e5",
+      "lessonId": "fr-u2-l2",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "Sans sucre, merci",
+      "targetLang": "fr-FR",
+      "correctAnswer": "Without sugar, thank you",
+      "acceptedAnswers": [
+        "Without sugar thanks",
+        "No sugar, thank you",
+        "No sugar thanks"
+      ],
+      "explanation": "\"Sans sucre\" = without sugar.",
+      "options": []
+    },
+    {
+      "id": "fr-u2-l3-e1",
+      "lessonId": "fr-u2-l3",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "How do you ask for the check in French?",
+      "sourceText": "The check, please",
+      "targetLang": "fr-FR",
+      "correctAnswer": "L’addition, s’il vous plaît",
+      "explanation": "\"L’addition\" means the bill/check.",
+      "options": [
+        {
+          "id": "fr-u2-l3-e1-opt-1",
+          "exerciseId": "fr-u2-l3-e1",
+          "text": "L’addition, s’il vous plaît",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u2-l3-e1-opt-2",
+          "exerciseId": "fr-u2-l3-e1",
+          "text": "La carte, s’il vous plaît",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u2-l3-e1-opt-3",
+          "exerciseId": "fr-u2-l3-e1",
+          "text": "Une table pour deux",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u2-l3-e1-opt-4",
+          "exerciseId": "fr-u2-l3-e1",
+          "text": "Bonjour monsieur",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fr-u2-l3-e2",
+      "lessonId": "fr-u2-l3",
+      "orderIndex": 2,
+      "type": "word_bank",
+      "prompt": "Translate: \"How much is it?\"",
+      "sourceText": "How much is it?",
+      "targetLang": "fr-FR",
+      "correctAnswer": "C’est combien",
+      "explanation": "\"Combien\" means \"how much\".",
+      "options": [
+        {
+          "id": "fr-u2-l3-e2-opt-1",
+          "exerciseId": "fr-u2-l3-e2",
+          "text": "C’est",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u2-l3-e2-opt-2",
+          "exerciseId": "fr-u2-l3-e2",
+          "text": "combien",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u2-l3-e2-opt-3",
+          "exerciseId": "fr-u2-l3-e2",
+          "text": "où",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u2-l3-e2-opt-4",
+          "exerciseId": "fr-u2-l3-e2",
+          "text": "merci",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fr-u2-l3-e3",
+      "lessonId": "fr-u2-l3",
+      "orderIndex": 3,
+      "type": "fill_blank",
+      "prompt": "Complete: \"Je peux payer par ______ ?\" (Can I pay by card?)",
+      "sourceText": "Je peux payer par ______ ?",
+      "targetLang": "fr-FR",
+      "correctAnswer": "carte",
+      "acceptedAnswers": [
+        "carte"
+      ],
+      "explanation": "\"Par carte\" means by card.",
+      "options": [
+        {
+          "id": "fr-u2-l3-e3-opt-1",
+          "exerciseId": "fr-u2-l3-e3",
+          "text": "carte",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u2-l3-e3-opt-2",
+          "exerciseId": "fr-u2-l3-e3",
+          "text": "pain",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u2-l3-e3-opt-3",
+          "exerciseId": "fr-u2-l3-e3",
+          "text": "table",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u2-l3-e3-opt-4",
+          "exerciseId": "fr-u2-l3-e3",
+          "text": "verre",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fr-u2-l3-e4",
+      "lessonId": "fr-u2-l3",
+      "orderIndex": 4,
+      "type": "listening",
+      "prompt": "Listen and match:",
+      "sourceText": "C’est cinq euros",
+      "targetLang": "fr-FR",
+      "correctAnswer": "C’est cinq euros",
+      "explanation": "\"Cinq euros\" = five euros.",
+      "options": [
+        {
+          "id": "fr-u2-l3-e4-opt-1",
+          "exerciseId": "fr-u2-l3-e4",
+          "text": "C’est cinq euros",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "fr-u2-l3-e4-opt-2",
+          "exerciseId": "fr-u2-l3-e4",
+          "text": "C’est dix euros",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "fr-u2-l3-e4-opt-3",
+          "exerciseId": "fr-u2-l3-e4",
+          "text": "C’est gratuit",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "fr-u2-l3-e4-opt-4",
+          "exerciseId": "fr-u2-l3-e4",
+          "text": "Une table libre",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "fr-u2-l3-e5",
+      "lessonId": "fr-u2-l3",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "Merci beaucoup, au revoir",
+      "targetLang": "fr-FR",
+      "correctAnswer": "Thank you very much, goodbye",
+      "acceptedAnswers": [
+        "Thanks a lot, goodbye",
+        "Thank you very much goodbye"
+      ],
+      "explanation": "Polite farewell after paying.",
+      "options": []
+    },
+    {
+      "id": "ja-u1-l1-e1",
+      "lessonId": "ja-u1-l1",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "How do you say \"Hello / Good afternoon\" in Japanese?",
+      "sourceText": "Hello",
+      "targetLang": "ja-JP",
+      "correctAnswer": "こんにちは (Konnichiwa)",
+      "explanation": "\"Konnichiwa\" is the classic daytime Japanese greeting.",
+      "options": [
+        {
+          "id": "ja-u1-l1-e1-opt-1",
+          "exerciseId": "ja-u1-l1-e1",
+          "text": "こんにちは (Konnichiwa)",
+          "isCorrect": true,
+          "orderIndex": 1,
+          "audioText": "こんにちは"
+        },
+        {
+          "id": "ja-u1-l1-e1-opt-2",
+          "exerciseId": "ja-u1-l1-e1",
+          "text": "さようなら (Sayōnara)",
+          "isCorrect": false,
+          "orderIndex": 2,
+          "audioText": "さようなら"
+        },
+        {
+          "id": "ja-u1-l1-e1-opt-3",
+          "exerciseId": "ja-u1-l1-e1",
+          "text": "おはよう (Ohayō)",
+          "isCorrect": false,
+          "orderIndex": 3,
+          "audioText": "おはよう"
+        },
+        {
+          "id": "ja-u1-l1-e1-opt-4",
+          "exerciseId": "ja-u1-l1-e1",
+          "text": "おやすみ (Oyasumi)",
+          "isCorrect": false,
+          "orderIndex": 4,
+          "audioText": "おやすみ"
+        }
+      ]
+    },
+    {
+      "id": "ja-u1-l1-e2",
+      "lessonId": "ja-u1-l1",
+      "orderIndex": 2,
+      "type": "matching_pairs",
+      "prompt": "Match the Japanese greetings:",
+      "correctAnswer": "matched",
+      "explanation": "Connecting Japanese script with everyday meanings.",
+      "options": [
+        {
+          "id": "ja-u1-l1-e2-opt-1",
+          "exerciseId": "ja-u1-l1-e2",
+          "text": "おはよう (Ohayō)",
+          "matchPairKey": "morn",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "ja-u1-l1-e2-opt-2",
+          "exerciseId": "ja-u1-l1-e2",
+          "text": "Good morning",
+          "matchPairKey": "morn",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "ja-u1-l1-e2-opt-3",
+          "exerciseId": "ja-u1-l1-e2",
+          "text": "こんばんは (Konbanwa)",
+          "matchPairKey": "eve",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "ja-u1-l1-e2-opt-4",
+          "exerciseId": "ja-u1-l1-e2",
+          "text": "Good evening",
+          "matchPairKey": "eve",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "ja-u1-l1-e2-opt-5",
+          "exerciseId": "ja-u1-l1-e2",
+          "text": "はい (Hai)",
+          "matchPairKey": "yes",
+          "isCorrect": true,
+          "orderIndex": 5
+        },
+        {
+          "id": "ja-u1-l1-e2-opt-6",
+          "exerciseId": "ja-u1-l1-e2",
+          "text": "Yes",
+          "matchPairKey": "yes",
+          "isCorrect": true,
+          "orderIndex": 6
+        },
+        {
+          "id": "ja-u1-l1-e2-opt-7",
+          "exerciseId": "ja-u1-l1-e2",
+          "text": "いいえ (Iie)",
+          "matchPairKey": "no",
+          "isCorrect": true,
+          "orderIndex": 7
+        },
+        {
+          "id": "ja-u1-l1-e2-opt-8",
+          "exerciseId": "ja-u1-l1-e2",
+          "text": "No",
+          "matchPairKey": "no",
+          "isCorrect": true,
+          "orderIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "ja-u1-l1-e3",
+      "lessonId": "ja-u1-l1",
+      "orderIndex": 3,
+      "type": "listening",
+      "prompt": "Listen to the greeting:",
+      "sourceText": "おはようございます",
+      "targetLang": "ja-JP",
+      "correctAnswer": "おはようございます (Ohayō gozaimasu)",
+      "explanation": "Adding \"gozaimasu\" makes \"Good morning\" polite.",
+      "options": [
+        {
+          "id": "ja-u1-l1-e3-opt-1",
+          "exerciseId": "ja-u1-l1-e3",
+          "text": "おはようございます (Ohayō gozaimasu)",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "ja-u1-l1-e3-opt-2",
+          "exerciseId": "ja-u1-l1-e3",
+          "text": "おやすみなさい (Oyasuminasai)",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "ja-u1-l1-e3-opt-3",
+          "exerciseId": "ja-u1-l1-e3",
+          "text": "こんにちは (Konnichiwa)",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "ja-u1-l1-e3-opt-4",
+          "exerciseId": "ja-u1-l1-e3",
+          "text": "さようなら (Sayōnara)",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "ja-u1-l1-e4",
+      "lessonId": "ja-u1-l1",
+      "orderIndex": 4,
+      "type": "word_bank",
+      "prompt": "Translate into English:",
+      "sourceText": "またあした (Mata ashita)",
+      "targetLang": "ja-JP",
+      "correctAnswer": "See you tomorrow",
+      "explanation": "\"Mata\" = again; \"ashita\" = tomorrow.",
+      "options": [
+        {
+          "id": "ja-u1-l1-e4-opt-1",
+          "exerciseId": "ja-u1-l1-e4",
+          "text": "See",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "ja-u1-l1-e4-opt-2",
+          "exerciseId": "ja-u1-l1-e4",
+          "text": "you",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "ja-u1-l1-e4-opt-3",
+          "exerciseId": "ja-u1-l1-e4",
+          "text": "tomorrow",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "ja-u1-l1-e4-opt-4",
+          "exerciseId": "ja-u1-l1-e4",
+          "text": "morning",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "ja-u1-l1-e5",
+      "lessonId": "ja-u1-l1",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Type the romaji or English meaning for \"こんにちは\":",
+      "sourceText": "こんにちは",
+      "targetLang": "ja-JP",
+      "correctAnswer": "Hello",
+      "acceptedAnswers": [
+        "Konnichiwa",
+        "Good afternoon",
+        "Hi"
+      ],
+      "explanation": "\"Konnichiwa\" means Hello / Good afternoon.",
+      "options": []
+    },
+    {
+      "id": "ja-u1-l2-e1",
+      "lessonId": "ja-u1-l2",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "How do you say \"Thank you very much\" politely?",
+      "sourceText": "Thank you very much",
+      "targetLang": "ja-JP",
+      "correctAnswer": "ありがとうございます (Arigatō gozaimasu)",
+      "explanation": "Adding \"gozaimasu\" shows polite respect.",
+      "options": [
+        {
+          "id": "ja-u1-l2-e1-opt-1",
+          "exerciseId": "ja-u1-l2-e1",
+          "text": "ありがとうございます (Arigatō gozaimasu)",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "ja-u1-l2-e1-opt-2",
+          "exerciseId": "ja-u1-l2-e1",
+          "text": "すみません (Sumimasen)",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "ja-u1-l2-e1-opt-3",
+          "exerciseId": "ja-u1-l2-e1",
+          "text": "お願いします (Onegaishimasu)",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "ja-u1-l2-e1-opt-4",
+          "exerciseId": "ja-u1-l2-e1",
+          "text": "どういたしまして (Dōitashimashite)",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "ja-u1-l2-e2",
+      "lessonId": "ja-u1-l2",
+      "orderIndex": 2,
+      "type": "fill_blank",
+      "prompt": "Complete polite request: \"Mizu o ______.\" (Water, please.)",
+      "sourceText": "Mizu o ______.",
+      "targetLang": "ja-JP",
+      "correctAnswer": "onegaishimasu",
+      "acceptedAnswers": [
+        "onegaishimasu",
+        "kudasai"
+      ],
+      "explanation": "\"Onegaishimasu\" or \"kudasai\" politely asks for an item.",
+      "options": [
+        {
+          "id": "ja-u1-l2-e2-opt-1",
+          "exerciseId": "ja-u1-l2-e2",
+          "text": "onegaishimasu",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "ja-u1-l2-e2-opt-2",
+          "exerciseId": "ja-u1-l2-e2",
+          "text": "konnichiwa",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "ja-u1-l2-e2-opt-3",
+          "exerciseId": "ja-u1-l2-e2",
+          "text": "sayonara",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "ja-u1-l2-e2-opt-4",
+          "exerciseId": "ja-u1-l2-e2",
+          "text": "oyasumi",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "ja-u1-l2-e3",
+      "lessonId": "ja-u1-l2",
+      "orderIndex": 3,
+      "type": "listening",
+      "prompt": "Listen to the polite expression:",
+      "sourceText": "すみません",
+      "targetLang": "ja-JP",
+      "correctAnswer": "すみません (Sumimasen)",
+      "explanation": "\"Sumimasen\" means \"Excuse me\" or \"I am sorry\".",
+      "options": [
+        {
+          "id": "ja-u1-l2-e3-opt-1",
+          "exerciseId": "ja-u1-l2-e3",
+          "text": "すみません (Sumimasen)",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "ja-u1-l2-e3-opt-2",
+          "exerciseId": "ja-u1-l2-e3",
+          "text": "ありがとうございます (Arigatō gozaimasu)",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "ja-u1-l2-e3-opt-3",
+          "exerciseId": "ja-u1-l2-e3",
+          "text": "お元気ですか (Ogenki desu ka)",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "ja-u1-l2-e3-opt-4",
+          "exerciseId": "ja-u1-l2-e3",
+          "text": "はじめまして (Hajimemashite)",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "ja-u1-l2-e4",
+      "lessonId": "ja-u1-l2",
+      "orderIndex": 4,
+      "type": "word_bank",
+      "prompt": "Translate into English:",
+      "sourceText": "どういたしまして (Dōitashimashite)",
+      "targetLang": "ja-JP",
+      "correctAnswer": "You're welcome",
+      "explanation": "Polite response to \"Arigatō\".",
+      "options": [
+        {
+          "id": "ja-u1-l2-e4-opt-1",
+          "exerciseId": "ja-u1-l2-e4",
+          "text": "You're",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "ja-u1-l2-e4-opt-2",
+          "exerciseId": "ja-u1-l2-e4",
+          "text": "welcome",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "ja-u1-l2-e4-opt-3",
+          "exerciseId": "ja-u1-l2-e4",
+          "text": "Excuse",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "ja-u1-l2-e4-opt-4",
+          "exerciseId": "ja-u1-l2-e4",
+          "text": "me",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "ja-u1-l2-e5",
+      "lessonId": "ja-u1-l2",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "Sumimasen, mizu o kudasai",
+      "targetLang": "ja-JP",
+      "correctAnswer": "Excuse me, water please",
+      "acceptedAnswers": [
+        "Excuse me water please",
+        "Excuse me, please give me water"
+      ],
+      "explanation": "\"Mizu\" = water; \"kudasai\" = please give me.",
+      "options": []
+    },
+    {
+      "id": "ja-u1-l3-e1",
+      "lessonId": "ja-u1-l3",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "Which phrase means \"Nice to meet you\" when meeting for the first time?",
+      "sourceText": "Nice to meet you",
+      "targetLang": "ja-JP",
+      "correctAnswer": "はじめまして (Hajimemashite)",
+      "explanation": "\"Hajimemashite\" literally means \"for the first time\".",
+      "options": [
+        {
+          "id": "ja-u1-l3-e1-opt-1",
+          "exerciseId": "ja-u1-l3-e1",
+          "text": "はじめまして (Hajimemashite)",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "ja-u1-l3-e1-opt-2",
+          "exerciseId": "ja-u1-l3-e1",
+          "text": "さようなら (Sayōnara)",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "ja-u1-l3-e1-opt-3",
+          "exerciseId": "ja-u1-l3-e1",
+          "text": "おやすみ (Oyasumi)",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "ja-u1-l3-e1-opt-4",
+          "exerciseId": "ja-u1-l3-e1",
+          "text": "ありがとう (Arigatō)",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "ja-u1-l3-e2",
+      "lessonId": "ja-u1-l3",
+      "orderIndex": 2,
+      "type": "word_bank",
+      "prompt": "Build \"I am Ken\" in polite Japanese:",
+      "sourceText": "I am Ken",
+      "targetLang": "ja-JP",
+      "correctAnswer": "Watashi wa Ken desu",
+      "explanation": "\"Wa\" marks the topic and \"desu\" ends the sentence politely.",
+      "options": [
+        {
+          "id": "ja-u1-l3-e2-opt-1",
+          "exerciseId": "ja-u1-l3-e2",
+          "text": "Watashi",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "ja-u1-l3-e2-opt-2",
+          "exerciseId": "ja-u1-l3-e2",
+          "text": "wa",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "ja-u1-l3-e2-opt-3",
+          "exerciseId": "ja-u1-l3-e2",
+          "text": "Ken",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "ja-u1-l3-e2-opt-4",
+          "exerciseId": "ja-u1-l3-e2",
+          "text": "desu",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "ja-u1-l3-e2-opt-5",
+          "exerciseId": "ja-u1-l3-e2",
+          "text": "ka",
+          "isCorrect": false,
+          "orderIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "ja-u1-l3-e3",
+      "lessonId": "ja-u1-l3",
+      "orderIndex": 3,
+      "type": "fill_blank",
+      "prompt": "Complete: \"Ogenki ______ ka?\" (How are you?)",
+      "sourceText": "Ogenki ______ ka?",
+      "targetLang": "ja-JP",
+      "correctAnswer": "desu",
+      "acceptedAnswers": [
+        "desu"
+      ],
+      "explanation": "\"Ka\" turns a polite \"desu\" statement into a question.",
+      "options": [
+        {
+          "id": "ja-u1-l3-e3-opt-1",
+          "exerciseId": "ja-u1-l3-e3",
+          "text": "desu",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "ja-u1-l3-e3-opt-2",
+          "exerciseId": "ja-u1-l3-e3",
+          "text": "wa",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "ja-u1-l3-e3-opt-3",
+          "exerciseId": "ja-u1-l3-e3",
+          "text": "hai",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "ja-u1-l3-e3-opt-4",
+          "exerciseId": "ja-u1-l3-e3",
+          "text": "mizu",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "ja-u1-l3-e4",
+      "lessonId": "ja-u1-l3",
+      "orderIndex": 4,
+      "type": "listening",
+      "prompt": "Listen carefully:",
+      "sourceText": "元気です",
+      "targetLang": "ja-JP",
+      "correctAnswer": "元気です (Genki desu)",
+      "explanation": "\"Genki desu\" means \"I am well / energetic\".",
+      "options": [
+        {
+          "id": "ja-u1-l3-e4-opt-1",
+          "exerciseId": "ja-u1-l3-e4",
+          "text": "元気です (Genki desu)",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "ja-u1-l3-e4-opt-2",
+          "exerciseId": "ja-u1-l3-e4",
+          "text": "はじめまして (Hajimemashite)",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "ja-u1-l3-e4-opt-3",
+          "exerciseId": "ja-u1-l3-e4",
+          "text": "お名前は (Onamae wa)",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "ja-u1-l3-e4-opt-4",
+          "exerciseId": "ja-u1-l3-e4",
+          "text": "すみません (Sumimasen)",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "ja-u1-l3-e5",
+      "lessonId": "ja-u1-l3",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "Hajimemashite, watashi wa Maya desu",
+      "targetLang": "ja-JP",
+      "correctAnswer": "Nice to meet you, I am Maya",
+      "acceptedAnswers": [
+        "Nice to meet you I am Maya",
+        "Nice to meet you, I'm Maya"
+      ],
+      "explanation": "A natural, polite Japanese self-introduction.",
+      "options": []
+    },
+    {
+      "id": "de-u1-l1-e1",
+      "lessonId": "de-u1-l1",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "How do you say \"Good morning\" in German?",
+      "sourceText": "Good morning",
+      "targetLang": "de-DE",
+      "correctAnswer": "Guten Morgen",
+      "explanation": "In German, \"Morgen\" is capitalized because it is a noun.",
+      "options": [
+        {
+          "id": "de-u1-l1-e1-opt-1",
+          "exerciseId": "de-u1-l1-e1",
+          "text": "Guten Morgen",
+          "isCorrect": true,
+          "orderIndex": 1,
+          "audioText": "Guten Morgen"
+        },
+        {
+          "id": "de-u1-l1-e1-opt-2",
+          "exerciseId": "de-u1-l1-e1",
+          "text": "Gute Nacht",
+          "isCorrect": false,
+          "orderIndex": 2,
+          "audioText": "Gute Nacht"
+        },
+        {
+          "id": "de-u1-l1-e1-opt-3",
+          "exerciseId": "de-u1-l1-e1",
+          "text": "Auf Wiedersehen",
+          "isCorrect": false,
+          "orderIndex": 3,
+          "audioText": "Auf Wiedersehen"
+        },
+        {
+          "id": "de-u1-l1-e1-opt-4",
+          "exerciseId": "de-u1-l1-e1",
+          "text": "Danke schön",
+          "isCorrect": false,
+          "orderIndex": 4,
+          "audioText": "Danke schön"
+        }
+      ]
+    },
+    {
+      "id": "de-u1-l1-e2",
+      "lessonId": "de-u1-l1",
+      "orderIndex": 2,
+      "type": "matching_pairs",
+      "prompt": "Match each German greeting:",
+      "correctAnswer": "matched",
+      "explanation": "Both casual (\"Tschüss\") and formal (\"Auf Wiedersehen\") farewells are useful daily.",
+      "options": [
+        {
+          "id": "de-u1-l1-e2-opt-1",
+          "exerciseId": "de-u1-l1-e2",
+          "text": "Hallo",
+          "matchPairKey": "hi",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "de-u1-l1-e2-opt-2",
+          "exerciseId": "de-u1-l1-e2",
+          "text": "Hello",
+          "matchPairKey": "hi",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "de-u1-l1-e2-opt-3",
+          "exerciseId": "de-u1-l1-e2",
+          "text": "Tschüss",
+          "matchPairKey": "bye",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "de-u1-l1-e2-opt-4",
+          "exerciseId": "de-u1-l1-e2",
+          "text": "Bye",
+          "matchPairKey": "bye",
+          "isCorrect": true,
+          "orderIndex": 4
+        },
+        {
+          "id": "de-u1-l1-e2-opt-5",
+          "exerciseId": "de-u1-l1-e2",
+          "text": "Ja",
+          "matchPairKey": "yes",
+          "isCorrect": true,
+          "orderIndex": 5
+        },
+        {
+          "id": "de-u1-l1-e2-opt-6",
+          "exerciseId": "de-u1-l1-e2",
+          "text": "Yes",
+          "matchPairKey": "yes",
+          "isCorrect": true,
+          "orderIndex": 6
+        },
+        {
+          "id": "de-u1-l1-e2-opt-7",
+          "exerciseId": "de-u1-l1-e2",
+          "text": "Nein",
+          "matchPairKey": "no",
+          "isCorrect": true,
+          "orderIndex": 7
+        },
+        {
+          "id": "de-u1-l1-e2-opt-8",
+          "exerciseId": "de-u1-l1-e2",
+          "text": "No",
+          "matchPairKey": "no",
+          "isCorrect": true,
+          "orderIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "de-u1-l1-e3",
+      "lessonId": "de-u1-l1",
+      "orderIndex": 3,
+      "type": "word_bank",
+      "prompt": "Translate into English:",
+      "sourceText": "Bis bald",
+      "targetLang": "de-DE",
+      "correctAnswer": "See you soon",
+      "explanation": "\"Bis bald\" = See you soon.",
+      "options": [
+        {
+          "id": "de-u1-l1-e3-opt-1",
+          "exerciseId": "de-u1-l1-e3",
+          "text": "See",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "de-u1-l1-e3-opt-2",
+          "exerciseId": "de-u1-l1-e3",
+          "text": "you",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "de-u1-l1-e3-opt-3",
+          "exerciseId": "de-u1-l1-e3",
+          "text": "soon",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "de-u1-l1-e3-opt-4",
+          "exerciseId": "de-u1-l1-e3",
+          "text": "morning",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "de-u1-l1-e4",
+      "lessonId": "de-u1-l1",
+      "orderIndex": 4,
+      "type": "listening",
+      "prompt": "Listen carefully:",
+      "sourceText": "Guten Tag",
+      "targetLang": "de-DE",
+      "correctAnswer": "Guten Tag",
+      "explanation": "\"Guten Tag\" is the standard polite daytime greeting.",
+      "options": [
+        {
+          "id": "de-u1-l1-e4-opt-1",
+          "exerciseId": "de-u1-l1-e4",
+          "text": "Guten Tag",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "de-u1-l1-e4-opt-2",
+          "exerciseId": "de-u1-l1-e4",
+          "text": "Gute Nacht",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "de-u1-l1-e4-opt-3",
+          "exerciseId": "de-u1-l1-e4",
+          "text": "Guten Abend",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "de-u1-l1-e4-opt-4",
+          "exerciseId": "de-u1-l1-e4",
+          "text": "Auf Wiedersehen",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "de-u1-l1-e5",
+      "lessonId": "de-u1-l1",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "Hallo, guten Abend",
+      "targetLang": "de-DE",
+      "correctAnswer": "Hello, good evening",
+      "acceptedAnswers": [
+        "Hello good evening",
+        "Hi, good evening"
+      ],
+      "explanation": "\"Guten Abend\" means Good evening.",
+      "options": []
+    },
+    {
+      "id": "de-u1-l2-e1",
+      "lessonId": "de-u1-l2",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "What does \"Danke schön\" mean?",
+      "sourceText": "Danke schön",
+      "targetLang": "de-DE",
+      "correctAnswer": "Thank you very much",
+      "explanation": "\"Bitte\" = please / you’re welcome; \"Danke schön\" = thank you very much.",
+      "options": [
+        {
+          "id": "de-u1-l2-e1-opt-1",
+          "exerciseId": "de-u1-l2-e1",
+          "text": "Thank you very much",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "de-u1-l2-e1-opt-2",
+          "exerciseId": "de-u1-l2-e1",
+          "text": "Excuse me",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "de-u1-l2-e1-opt-3",
+          "exerciseId": "de-u1-l2-e1",
+          "text": "Good morning",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "de-u1-l2-e1-opt-4",
+          "exerciseId": "de-u1-l2-e1",
+          "text": "See you later",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "de-u1-l2-e2",
+      "lessonId": "de-u1-l2",
+      "orderIndex": 2,
+      "type": "word_bank",
+      "prompt": "Translate into German: \"My name is Lukas\"",
+      "sourceText": "My name is Lukas",
+      "targetLang": "de-DE",
+      "correctAnswer": "Ich heiße Lukas",
+      "explanation": "\"Ich heiße...\" literally means \"I am called...\".",
+      "options": [
+        {
+          "id": "de-u1-l2-e2-opt-1",
+          "exerciseId": "de-u1-l2-e2",
+          "text": "Ich",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "de-u1-l2-e2-opt-2",
+          "exerciseId": "de-u1-l2-e2",
+          "text": "heiße",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "de-u1-l2-e2-opt-3",
+          "exerciseId": "de-u1-l2-e2",
+          "text": "Lukas",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "de-u1-l2-e2-opt-4",
+          "exerciseId": "de-u1-l2-e2",
+          "text": "bitte",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "de-u1-l2-e3",
+      "lessonId": "de-u1-l2",
+      "orderIndex": 3,
+      "type": "fill_blank",
+      "prompt": "Complete: \"Mir geht es ______, danke.\" (I am doing well, thanks.)",
+      "sourceText": "Mir geht es ______, danke.",
+      "targetLang": "de-DE",
+      "correctAnswer": "gut",
+      "acceptedAnswers": [
+        "gut"
+      ],
+      "explanation": "\"Gut\" = good / well.",
+      "options": [
+        {
+          "id": "de-u1-l2-e3-opt-1",
+          "exerciseId": "de-u1-l2-e3",
+          "text": "gut",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "de-u1-l2-e3-opt-2",
+          "exerciseId": "de-u1-l2-e3",
+          "text": "nein",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "de-u1-l2-e3-opt-3",
+          "exerciseId": "de-u1-l2-e3",
+          "text": "wasser",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "de-u1-l2-e3-opt-4",
+          "exerciseId": "de-u1-l2-e3",
+          "text": "brot",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "de-u1-l2-e4",
+      "lessonId": "de-u1-l2",
+      "orderIndex": 4,
+      "type": "listening",
+      "prompt": "Listen carefully:",
+      "sourceText": "Entschuldigung",
+      "targetLang": "de-DE",
+      "correctAnswer": "Entschuldigung",
+      "explanation": "\"Entschuldigung\" means \"Excuse me\" or \"Sorry\".",
+      "options": [
+        {
+          "id": "de-u1-l2-e4-opt-1",
+          "exerciseId": "de-u1-l2-e4",
+          "text": "Entschuldigung",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "de-u1-l2-e4-opt-2",
+          "exerciseId": "de-u1-l2-e4",
+          "text": "Auf Wiedersehen",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "de-u1-l2-e4-opt-3",
+          "exerciseId": "de-u1-l2-e4",
+          "text": "Danke schön",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "de-u1-l2-e4-opt-4",
+          "exerciseId": "de-u1-l2-e4",
+          "text": "Willkommen",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "de-u1-l2-e5",
+      "lessonId": "de-u1-l2",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "Wie geht es dir?",
+      "targetLang": "de-DE",
+      "correctAnswer": "How are you?",
+      "acceptedAnswers": [
+        "How are you",
+        "How is it going?"
+      ],
+      "explanation": "\"Wie geht es dir?\" asks \"How are you?\" informally.",
+      "options": []
+    },
+    {
+      "id": "de-u1-l3-e1",
+      "lessonId": "de-u1-l3",
+      "orderIndex": 1,
+      "type": "multiple_choice",
+      "prompt": "How do you order \"A coffee, please\" in German?",
+      "sourceText": "A coffee, please",
+      "targetLang": "de-DE",
+      "correctAnswer": "Einen Kaffee, bitte",
+      "explanation": "\"Bitte\" is used for \"please\".",
+      "options": [
+        {
+          "id": "de-u1-l3-e1-opt-1",
+          "exerciseId": "de-u1-l3-e1",
+          "text": "Einen Kaffee, bitte",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "de-u1-l3-e1-opt-2",
+          "exerciseId": "de-u1-l3-e1",
+          "text": "Ein Wasser, danke",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "de-u1-l3-e1-opt-3",
+          "exerciseId": "de-u1-l3-e1",
+          "text": "Guten Abend, bitte",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "de-u1-l3-e1-opt-4",
+          "exerciseId": "de-u1-l3-e1",
+          "text": "Brot und Käse",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "de-u1-l3-e2",
+      "lessonId": "de-u1-l3",
+      "orderIndex": 2,
+      "type": "word_bank",
+      "prompt": "Translate into English:",
+      "sourceText": "Kaffee mit Milch",
+      "targetLang": "de-DE",
+      "correctAnswer": "Coffee with milk",
+      "explanation": "\"Mit\" means \"with\" and \"Milch\" means \"milk\".",
+      "options": [
+        {
+          "id": "de-u1-l3-e2-opt-1",
+          "exerciseId": "de-u1-l3-e2",
+          "text": "Coffee",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "de-u1-l3-e2-opt-2",
+          "exerciseId": "de-u1-l3-e2",
+          "text": "with",
+          "isCorrect": true,
+          "orderIndex": 2
+        },
+        {
+          "id": "de-u1-l3-e2-opt-3",
+          "exerciseId": "de-u1-l3-e2",
+          "text": "milk",
+          "isCorrect": true,
+          "orderIndex": 3
+        },
+        {
+          "id": "de-u1-l3-e2-opt-4",
+          "exerciseId": "de-u1-l3-e2",
+          "text": "tea",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "de-u1-l3-e3",
+      "lessonId": "de-u1-l3",
+      "orderIndex": 3,
+      "type": "fill_blank",
+      "prompt": "Complete: \"Ich möchte ein Glas ______, bitte.\" (I would like a glass of water, please.)",
+      "sourceText": "Ich möchte ein Glas ______, bitte.",
+      "targetLang": "de-DE",
+      "correctAnswer": "Wasser",
+      "acceptedAnswers": [
+        "Wasser",
+        "wasser"
+      ],
+      "explanation": "\"Das Wasser\" = water.",
+      "options": [
+        {
+          "id": "de-u1-l3-e3-opt-1",
+          "exerciseId": "de-u1-l3-e3",
+          "text": "Wasser",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "de-u1-l3-e3-opt-2",
+          "exerciseId": "de-u1-l3-e3",
+          "text": "Brot",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "de-u1-l3-e3-opt-3",
+          "exerciseId": "de-u1-l3-e3",
+          "text": "Zucker",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "de-u1-l3-e3-opt-4",
+          "exerciseId": "de-u1-l3-e3",
+          "text": "Tag",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "de-u1-l3-e4",
+      "lessonId": "de-u1-l3",
+      "orderIndex": 4,
+      "type": "listening",
+      "prompt": "Listen to the request:",
+      "sourceText": "Die Rechnung, bitte",
+      "targetLang": "de-DE",
+      "correctAnswer": "Die Rechnung, bitte",
+      "explanation": "\"Die Rechnung\" = the bill/check.",
+      "options": [
+        {
+          "id": "de-u1-l3-e4-opt-1",
+          "exerciseId": "de-u1-l3-e4",
+          "text": "Die Rechnung, bitte",
+          "isCorrect": true,
+          "orderIndex": 1
+        },
+        {
+          "id": "de-u1-l3-e4-opt-2",
+          "exerciseId": "de-u1-l3-e4",
+          "text": "Einen Tee, bitte",
+          "isCorrect": false,
+          "orderIndex": 2
+        },
+        {
+          "id": "de-u1-l3-e4-opt-3",
+          "exerciseId": "de-u1-l3-e4",
+          "text": "Ohne Zucker",
+          "isCorrect": false,
+          "orderIndex": 3
+        },
+        {
+          "id": "de-u1-l3-e4-opt-4",
+          "exerciseId": "de-u1-l3-e4",
+          "text": "Guten Appetit",
+          "isCorrect": false,
+          "orderIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "de-u1-l3-e5",
+      "lessonId": "de-u1-l3",
+      "orderIndex": 5,
+      "type": "translation",
+      "prompt": "Translate into English:",
+      "sourceText": "Brot und Käse, bitte",
+      "targetLang": "de-DE",
+      "correctAnswer": "Bread and cheese, please",
+      "acceptedAnswers": [
+        "Bread and cheese please"
+      ],
+      "explanation": "\"Brot\" = bread; \"Käse\" = cheese.",
+      "options": []
+    }
+  ],
+  "ACHIEVEMENT_CATALOG": [
+    {
+      "id": "ach-first-lesson",
+      "code": "first_splash",
+      "title": "First Splash",
+      "description": "Complete your very first Krillingo lesson.",
+      "iconName": "Sparkles",
+      "category": "lessons",
+      "targetValue": 1,
+      "rewardGems": 20
+    },
+    {
+      "id": "ach-xp-100",
+      "code": "xp_century",
+      "title": "XP Sprinter",
+      "description": "Earn 100 total XP across any course.",
+      "iconName": "Zap",
+      "category": "xp",
+      "targetValue": 100,
+      "rewardGems": 30
+    },
+    {
+      "id": "ach-xp-500",
+      "code": "xp_voyager",
+      "title": "Reef Voyager",
+      "description": "Earn 500 total XP and climb the leagues.",
+      "iconName": "Award",
+      "category": "xp",
+      "targetValue": 500,
+      "rewardGems": 60
+    },
+    {
+      "id": "ach-streak-3",
+      "code": "streak_3",
+      "title": "Spark Keeper",
+      "description": "Reach a 3-day learning streak.",
+      "iconName": "Flame",
+      "category": "streak",
+      "targetValue": 3,
+      "rewardGems": 35
+    },
+    {
+      "id": "ach-streak-7",
+      "code": "streak_7",
+      "title": "Tide Master",
+      "description": "Maintain a 7-day unbroken streak.",
+      "iconName": "Crown",
+      "category": "streak",
+      "targetValue": 7,
+      "rewardGems": 75
+    },
+    {
+      "id": "ach-perfect-1",
+      "code": "sharpshooter",
+      "title": "Sharpshooter",
+      "description": "Finish a lesson with 100% accuracy.",
+      "iconName": "Target",
+      "category": "accuracy",
+      "targetValue": 1,
+      "rewardGems": 25
+    },
+    {
+      "id": "ach-lessons-5",
+      "code": "scholar_5",
+      "title": "Steady Scholar",
+      "description": "Complete 5 lessons.",
+      "iconName": "BookOpen",
+      "category": "lessons",
+      "targetValue": 5,
+      "rewardGems": 40
+    },
+    {
+      "id": "ach-lessons-10",
+      "code": "polyglot_10",
+      "title": "Pathfinder",
+      "description": "Complete 10 lessons.",
+      "iconName": "Compass",
+      "category": "lessons",
+      "targetValue": 10,
+      "rewardGems": 80
+    }
+  ],
+  "QUEST_CATALOG": [
+    {
+      "id": "q-daily-xp",
+      "code": "daily_xp_30",
+      "title": "Earn 30 XP today",
+      "description": "Complete lessons to gather 30 XP before midnight.",
+      "cadence": "daily",
+      "metric": "xp",
+      "targetValue": 30,
+      "rewardGems": 20
+    },
+    {
+      "id": "q-daily-lessons",
+      "code": "daily_lessons_2",
+      "title": "Complete 2 lessons",
+      "description": "Finish any two lessons or practice sessions today.",
+      "cadence": "daily",
+      "metric": "lessons",
+      "targetValue": 2,
+      "rewardGems": 25
+    },
+    {
+      "id": "q-daily-perfect",
+      "code": "daily_perfect_1",
+      "title": "Score 100% in a lesson",
+      "description": "Finish one lesson with zero mistakes.",
+      "cadence": "daily",
+      "metric": "perfect_lessons",
+      "targetValue": 1,
+      "rewardGems": 30
+    },
+    {
+      "id": "q-weekly-xp",
+      "code": "weekly_xp_150",
+      "title": "Weekly Sprint: 150 XP",
+      "description": "Earn 150 XP this week to stay in the promotion zone.",
+      "cadence": "weekly",
+      "metric": "xp",
+      "targetValue": 150,
+      "rewardGems": 50
+    }
+  ]
+}
