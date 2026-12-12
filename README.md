@@ -100,8 +100,8 @@
 
 ### 1. Install Dependencies
 ```bash
-git clone <your-repo-url> krillingo
-cd krillingo
+git clone https://github.com/radhika-droid/krillingo_clone.git
+cd krillingo_clone
 npm install
 ```
 
@@ -136,8 +136,9 @@ npm run test:e2e
 
 ## 8. Deployment
 
-- `vercel.json` is configured with SPA fallback rewrites so deep routes (`/learn`, `/learn/unit/:unitId`, `/lesson/:lessonId/result`) resolve cleanly on Vercel.
-- Live deployment to a hosting account or pushing to a remote GitHub repository was intentionally left unexecuted because no remote repository URL or Vercel/GitHub account credentials were provided in this environment.
+- **Hosted Application URL (Render):** https://krillingo.onrender.com (configured via [render.yaml](render.yaml) with SPA fallback rewrite `/* → /index.html`, verified live in headless Chrome across `/`, `/login`, `/learn`, and direct route reload with 0 errors; running in Demo Persistence Mode until Supabase credentials are set).
+- **GitHub Repository:** https://github.com/radhika-droid/krillingo_clone
+- **Vercel Ready:** [vercel.json](vercel.json) is also included for single-click Vercel Static SPA deployment.
 
 ---
 
