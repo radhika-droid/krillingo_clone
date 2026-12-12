@@ -64,6 +64,7 @@ On startup, `backend/app/seed.py` seeds **4 courses** (Spanish Foundations: 3 un
 - `POST /api/auth/register` / `POST /api/auth/login` / `POST /api/auth/demo-login` — Account creation (including in-place guest upgrade) & authentication
 - `GET /api/courses` / `POST /api/users/me/course` — List and switch active courses
 - `GET /api/dashboard` / `GET /api/units/{unit_id}` — Learning path, progress rings/crowns, quests, achievements, and leaderboard
+- `GET /api/leaderboard` / `POST /api/leaderboard/pulse` — Dynamic multi-user standings (`weekly` / `all_time`) & live rival activity pulse
 - `GET /api/lessons/{lesson_id}` / `POST /api/lessons/{lesson_id}/complete` — Lesson session loading & idempotent reward persistence
 - `POST /api/hearts/deduct` / `POST /api/hearts/practice-recover` — Heart deduction and free practice recovery
 - `POST /api/shop/refill-hearts` / `POST /api/shop/streak-freeze` / `POST /api/quests/{quest_id}/claim` — Gem economy & quest rewards
@@ -75,11 +76,13 @@ On startup, `backend/app/seed.py` seeds **4 courses** (Spanish Foundations: 3 un
 ## 6. Implemented Features & Mocked / Coming Soon Placeholders
 
 - **Core Implemented Features:**
-  - Guest-first onboarding (`Name → Language → Reason → Daily Goal`) + optional Login/Register
-  - Serpentine Learning Path (`/learn`) with progress rings, crown levels, lock/unlock progression, Unit Guidebooks (`/learn/unit/[unitId]`), persistent top-bar XP/Streak/Gems/Hearts, global toast notifications, and full Dark Mode
-  - 6-mode Lesson Player (`/lesson/[lessonId]`): Multiple Choice, Word Bank, Matching Pairs, Fill in the Blank, Typed Translation, and Listening (TTS + slow playback + transcript), plus Timed Legendary Sprint challenge mode (+15 XP & crown level 5 reward)
-  - Hearts system (deduction on mistake, Out-of-Hearts modal with Quick Practice +1 Heart recovery, Gem refill, and time regeneration)
-  - Timezone-aware daily streaks (plus Simulate +1 Day test action in Settings), Streak Freezes, Daily/Weekly Quests, Achievements, Seeded Leaderboard, Profile, and Settings
+  - Guest-first onboarding (`Name → Language → Reason → Daily Goal`) + optional Login/Register & case-insensitive email/password login
+  - **Multi-Language Interface (`English` · `हिन्दी` · `Español`):** Switch the entire UI language from the homepage header, onboarding flow, sidebar footer, or Settings
+  - **Serpentine Learning Path (`/learn`):** Progress rings, crown levels, lock/unlock progression, Unit Guidebooks (`/learn/unit/[unitId]`), persistent top-bar XP/Streak/Gems/Hearts, global toast notifications, **interactive Kriko mascot** (hover or click Kriko on the trail to make him leap across to the opposite side, plus playful morph-jump animation on the homepage), and full **Dark Mode**
+  - **6-Mode Lesson Player (`/lesson/[lessonId]`):** Multiple Choice, Word Bank, Matching Pairs, Fill in the Blank, Typed Translation, and Listening (auto-speaking every exercise on display via Web Speech API + slow playback + transcript), plus **Timed Legendary Sprint** challenge mode (+15 XP & crown level 5 reward)
+  - Hearts system (deduction on mistake, Out-of-Hearts modal with Quick Practice `+1 Free Heart` recovery, Gem refill, and time regeneration)
+  - **Dynamic Leaderboard (`/leaderboard`):** Ranks all registered learners alongside seeded league peers with live auto-refresh, **This Week / All Time** views, Promotion Zone cutline, and **Simulate Live Rivals** pulse
+  - Timezone-aware daily streaks (plus **Simulate +1 Day** test action in Settings), Streak Freezes, Daily/Weekly Quests, Achievements, Profile, and Settings
 - **Intentional Placeholders ("Coming Soon"):**
   - Live microphone speech-recognition scoring (badge shown in lesson header; Web Speech TTS + typing available)
   - Super Krillingo paid subscription card in `/shop`

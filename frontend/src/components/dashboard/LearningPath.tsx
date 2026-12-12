@@ -3,6 +3,7 @@
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import { BookOpen, Check, Crown, Lock, Play, Star, Timer } from 'lucide-react';
+import { useUiTranslations } from '@/lib/i18n';
 import type { Lesson, Unit, UserProgress } from '@/types/domain';
 import { KrikoMascot } from '../mascot/KrikoMascot';
 import { Button } from '../ui/Button';
@@ -23,6 +24,7 @@ export const LearningPath: React.FC<LearningPathProps> = ({
   activeLessonId,
 }) => {
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(activeLessonId);
+  const { t } = useUiTranslations();
   const [mascotSide, setMascotSide] = useState<'left' | 'right'>('left');
   const [isTrailJumping, setIsTrailJumping] = useState(false);
   const jumpTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -119,7 +121,7 @@ export const LearningPath: React.FC<LearningPathProps> = ({
                           onMouseEnter={handleMascotHop}
                           onClick={handleMascotHop}
                           aria-label="Hover or click to make Kriko jump across the trail"
-                          className="cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58CC02]"
+                          className="flex flex-col items-center cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58CC02]"
                         >
                           <div
                             className={
@@ -138,6 +140,9 @@ export const LearningPath: React.FC<LearningPathProps> = ({
                               />
                             </div>
                           </div>
+                          <span className="mt-1 rounded-full border border-[#E5E7EB] bg-white px-2.5 py-0.5 text-[10px] font-extrabold text-slate-500 shadow-xs whitespace-nowrap">
+                            {t.learn.tapMascotHint}
+                          </span>
                         </button>
                       </div>
                     )}

@@ -78,6 +78,7 @@ export const UI_COPY = {
       refillHearts: 'Refill Hearts',
       goalSmashed: 'Goal smashed! Keep climbing for extra leaderboard XP.',
       xpLeft: 'XP left to hit today’s goal.',
+      tapMascotHint: 'Click or hover me!',
     },
     leaderboard: {
       badge: 'Live Weekly League',
@@ -192,6 +193,7 @@ export const UI_COPY = {
       refillHearts: 'दिल रीफ़िल करें',
       goalSmashed: 'आज का लक्ष्य पूरा हुआ! लीडरबोर्ड XP बढ़ाते रहें।',
       xpLeft: 'XP आज का लक्ष्य पूरा करने के लिए बाकी।',
+      tapMascotHint: 'होवर या क्लिक करें!',
     },
     leaderboard: {
       badge: 'लाइव साप्ताहिक लीग',
@@ -305,6 +307,7 @@ export const UI_COPY = {
       refillHearts: 'Recargar vidas',
       goalSmashed: '¡Meta superada! Sigue sumando XP para la liga.',
       xpLeft: 'XP restantes para tu meta de hoy.',
+      tapMascotHint: '¡Pasa o haz clic!',
     },
     leaderboard: {
       badge: 'Liga semanal en vivo',
