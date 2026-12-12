@@ -153,5 +153,5 @@ npm --prefix frontend run test:e2e
 ## 9. Deployment & Architecture Docs
 
 - **GitHub Repository:** https://github.com/radhika-droid/krillingo_clone
-- **Hosted Application URL (Render):** https://krillingo.onrender.com (multi-service [render.yaml](render.yaml) deploying `krillingo-api` Python FastAPI service + `krillingo` Next.js Web service)
+- **Hosted Application URL (Render):** https://krillingo-web.onrender.com (Next.js Web Service connected to `https://krillingo-api.onrender.com` FastAPI + SQLite via [render.yaml](render.yaml))
 - **Additional Docs:** [PRD](docs/PRD.md) · [Product Research](docs/RESEARCH.md) · [Design System](docs/DESIGN_SYSTEM.md) · [HLD](docs/HLD.md) · [LLD](docs/LLD.md) · [Database Schema](docs/DATABASE_SCHEMA.md) · [Testing](docs/TESTING.md)
