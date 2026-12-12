@@ -7,6 +7,9 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
 
   - type: web
     name: krillingo
@@ -16,8 +19,7 @@ services:
     buildCommand: npm install && npm run build
     startCommand: npx next start -H 0.0.0.0 -p $PORT
     envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
       - key: BACKEND_URL
-        fromService:
-          type: web
-          name: krillingo-api
-          property: hostport
+        value: https://krillingo-api.onrender.com
