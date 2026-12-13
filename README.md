@@ -5,6 +5,8 @@
 Learners experience a frictionless Duolingo-style guest-first flow—entering their name, picking a language, choosing a daily goal, and jumping straight into interactive lessons—with all XP, hearts, crowns, streaks, quests, achievements, and leaderboard standings persisted in SQLite.
 
 ---
+feel free to check docs to se how i approached this problem 
+and make sure to hover on the mascot once inside 😊
 
 ## 1. Project Introduction
 
